@@ -1,0 +1,96 @@
+import { format } from 'date-fns';
+import { Bell, Menu } from 'lucide-react';
+import React from 'react';
+import { useLocation } from 'react-router-dom';
+import { useHomeFinance } from '../../hooks/useHomeFinance';
+
+interface HeaderProps {
+  onMenuClick: () => void;
+}
+
+const ROUTE_TITLES: Record<string, { title: string; breadcrumb: string }> = {
+  '/': { title: 'Overview', breadcrumb: 'Home Finance / Overview' },
+  '/income': { title: 'Home Income', breadcrumb: 'Home Finance / Income' },
+  '/expenses': {
+    title: 'Home Expenses',
+    breadcrumb: 'Home Finance / Expenses',
+  },
+  '/categories': {
+    title: 'Categories',
+    breadcrumb: 'Home Finance / Categories',
+  },
+  '/reports': { title: 'Reports', breadcrumb: 'Home Finance / Reports' },
+  '/transactions': {
+    title: 'Transactions',
+    breadcrumb: 'Home Finance / Transactions',
+  },
+  '/settings': { title: 'Settings', breadcrumb: 'Home Finance / Settings' },
+};
+
+export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
+  const location = useLocation();
+  const { settings } = useHomeFinance();
+  const meta = ROUTE_TITLES[location.pathname] ?? {
+    title: 'Home Finance',
+    breadcrumb: 'Home Finance',
+  };
+
+  const todayFormatted = format(new Date(), 'EEE, dd MMM yyyy');
+  const initials = settings.profileName
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
+
+  return (
+    <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#E5E7E5] px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div className="flex items-center gap-3 min-w-0">
+        <button
+          onClick={onMenuClick}
+          className="p-2 -ml-2 text-[#333333] hover:bg-[#F7F8F7] rounded-[10px] lg:hidden"
+          aria-label="Open navigation"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        <div className="min-w-0">
+          <h1 className="text-base sm:text-lg font-semibold text-[#111111] truncate">
+            {meta.title}
+          </h1>
+          <p className="text-xs text-[#777777] hidden sm:block truncate">
+            {meta.breadcrumb}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+        <span className="hidden md:inline-block text-xs font-medium text-[#777777] bg-[#F7F8F7] px-3 py-1.5 rounded-[10px] border border-[#E5E7E5]">
+          {todayFormatted}
+        </span>
+
+        <button
+          type="button"
+          className="relative p-2 text-[#333333] hover:bg-[#F7F8F7] rounded-[10px] border border-transparent hover:border-[#E5E7E5] transition-colors"
+          aria-label="Notifications"
+          title="No new notifications"
+        >
+          <Bell className="w-4 h-4" />
+        </button>
+
+        <div className="flex items-center gap-2.5 pl-2 border-l border-[#E5E7E5]">
+          <div className="w-8 h-8 rounded-[10px] bg-[#1B4720] text-white text-xs font-semibold flex items-center justify-center">
+            {initials || 'AR'}
+          </div>
+          <div className="hidden sm:block text-left">
+            <p className="text-xs font-semibold text-[#111111] leading-tight">
+              {settings.profileName}
+            </p>
+            <p className="text-[11px] text-[#777777] leading-tight">
+              {settings.householdName}
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};

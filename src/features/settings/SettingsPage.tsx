@@ -1,0 +1,211 @@
+import { Check, RotateCcw } from 'lucide-react';
+import React, { useState } from 'react';
+import { Badge } from '../../components/common/Badge';
+import { Button } from '../../components/common/Button';
+import { Card } from '../../components/common/Card';
+import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { useHomeFinance } from '../../hooks/useHomeFinance';
+import type { UserSettings } from '../../types/finance';
+
+export const SettingsPage: React.FC = () => {
+  const { settings, categories, updateSettings, resetDemoData } =
+    useHomeFinance();
+
+  const [profileName, setProfileName] = useState(settings.profileName);
+  const [profileEmail, setProfileEmail] = useState(settings.profileEmail);
+  const [householdName, setHouseholdName] = useState(settings.householdName);
+  const [dateFormat, setDateFormat] = useState<UserSettings['dateFormat']>(
+    settings.dateFormat
+  );
+  const [saved, setSaved] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+
+  const incomeCategories = categories.filter((c) => c.type === 'income');
+  const expenseCategories = categories.filter((c) => c.type === 'expense');
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateSettings({
+      profileName,
+      profileEmail,
+      householdName,
+      dateFormat,
+    });
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2500);
+  };
+
+  return (
+    <div className="space-y-6 max-w-4xl">
+      <div>
+        <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+          Settings
+        </h2>
+        <p className="text-sm text-[#777777]">
+          Manage your profile, formatting preferences, and default categories.
+        </p>
+      </div>
+
+      <form onSubmit={handleSave} className="space-y-6">
+        {/* Profile Information */}
+        <Card>
+          <h3 className="text-base font-semibold text-[#111111] mb-4">
+            Profile Information
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                Full Name
+              </label>
+              <input
+                type="text"
+                value={profileName}
+                onChange={(e) => setProfileName(e.target.value)}
+                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={profileEmail}
+                onChange={(e) => setProfileEmail(e.target.value)}
+                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                Household Name
+              </label>
+              <input
+                type="text"
+                value={householdName}
+                onChange={(e) => setHouseholdName(e.target.value)}
+                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              />
+            </div>
+          </div>
+        </Card>
+
+        {/* Preferences */}
+        <Card>
+          <h3 className="text-base font-semibold text-[#111111] mb-4">
+            Preferences
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                Currency
+              </label>
+              <input
+                type="text"
+                value="Indian Rupee (₹)"
+                disabled
+                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] text-[#777777] border border-[#E5E7E5] rounded-[10px]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                Date Format
+              </label>
+              <select
+                value={dateFormat}
+                onChange={(e) =>
+                  setDateFormat(e.target.value as UserSettings['dateFormat'])
+                }
+                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              >
+                <option value="dd MMM yyyy">27 Dec 2026</option>
+                <option value="dd/MM/yyyy">27/12/2026</option>
+                <option value="yyyy-MM-dd">2026-12-27</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                Theme
+              </label>
+              <input
+                type="text"
+                value="Light (Finora Minimal)"
+                disabled
+                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] text-[#777777] border border-[#E5E7E5] rounded-[10px]"
+              />
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center gap-3">
+            <Button type="submit">
+              {saved ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  Saved
+                </>
+              ) : (
+                'Save Preferences'
+              )}
+            </Button>
+          </div>
+        </Card>
+      </form>
+
+      {/* Default Categories Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <h3 className="text-sm font-semibold text-[#111111] mb-3">
+            Income Categories ({incomeCategories.length})
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {incomeCategories.map((c) => (
+              <Badge key={c.id} variant="income">
+                {c.name}
+              </Badge>
+            ))}
+          </div>
+        </Card>
+
+        <Card>
+          <h3 className="text-sm font-semibold text-[#111111] mb-3">
+            Expense Categories ({expenseCategories.length})
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {expenseCategories.map((c) => (
+              <Badge key={c.id} variant="neutral">
+                {c.name}
+              </Badge>
+            ))}
+          </div>
+        </Card>
+      </div>
+
+      {/* Demo Data Reset */}
+      <Card>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 className="text-sm font-semibold text-[#111111]">
+              Clear Local Data
+            </h3>
+            <p className="text-xs text-[#777777] mt-0.5">
+              Remove all locally stored transactions and restore default
+              categories.
+            </p>
+          </div>
+          <Button variant="outline" onClick={() => setResetOpen(true)}>
+            <RotateCcw className="w-4 h-4" />
+            Clear Local Data
+          </Button>
+        </div>
+      </Card>
+
+      <ConfirmDialog
+        isOpen={resetOpen}
+        onClose={() => setResetOpen(false)}
+        onConfirm={resetDemoData}
+        title="Clear Local Data"
+        message="This will permanently delete all locally stored transactions and restore default categories."
+        confirmLabel="Clear Data"
+      />
+    </div>
+  );
+};

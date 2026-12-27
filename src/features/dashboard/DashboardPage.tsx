@@ -1,0 +1,566 @@
+import { format } from 'date-fns';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Award,
+  BarChart3,
+  Pencil,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { MonthlyTrendChart } from '../../components/charts/MonthlyTrendChart';
+import { Badge } from '../../components/common/Badge';
+import { Button } from '../../components/common/Button';
+import { Card } from '../../components/common/Card';
+import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { EmptyState } from '../../components/common/EmptyState';
+import { TransactionFormModal } from '../../components/forms/TransactionFormModal';
+import { useHomeFinance } from '../../hooks/useHomeFinance';
+import {
+  computeDashboardSummary,
+  computeMonthlyTrend,
+} from '../../services/local/analyticsService';
+import type { Transaction, TransactionType } from '../../types/finance';
+import { formatCurrency, formatDate, formatMonthLabel } from '../../utils/format';
+
+export const DashboardPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { transactions, categories, settings, deleteTransaction, getCategoryName } =
+    useHomeFinance();
+
+  const [selectedMonth, setSelectedMonth] = useState<string>(
+    format(new Date(), 'yyyy-MM')
+  );
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalType, setModalType] = useState<TransactionType>('income');
+  const [editingTx, setEditingTx] = useState<Transaction | null>(null);
+  const [deletingTx, setDeletingTx] = useState<Transaction | null>(null);
+
+  const summary = useMemo(
+    () => computeDashboardSummary(transactions, categories, selectedMonth),
+    [transactions, categories, selectedMonth]
+  );
+
+  const incomeTrend = useMemo(
+    () => computeMonthlyTrend(transactions, 'income', 6, selectedMonth),
+    [transactions, selectedMonth]
+  );
+
+  const expenseTrend = useMemo(
+    () => computeMonthlyTrend(transactions, 'expense', 6, selectedMonth),
+    [transactions, selectedMonth]
+  );
+
+  const recentTransactions = useMemo(
+    () => transactions.slice(0, 6),
+    [transactions]
+  );
+
+  const openAddModal = (type: TransactionType) => {
+    setEditingTx(null);
+    setModalType(type);
+    setModalOpen(true);
+  };
+
+  const openEditModal = (tx: Transaction) => {
+    setEditingTx(tx);
+    setModalType(tx.transactionType);
+    setModalOpen(true);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Dashboard Header */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#1B4720] bg-[#F2F7F3] px-2.5 py-0.5 rounded-[10px] border border-[#1B4720]/15">
+              Home Finance
+            </span>
+            <span className="text-xs text-[#777777]">
+              {format(new Date(), 'dd MMM yyyy')}
+            </span>
+          </div>
+          <h2 className="mt-1.5 text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+            Welcome back, {settings.profileName.split(' ')[0]}
+          </h2>
+          <p className="text-sm text-[#777777]">
+            Independent overview of household income and expenses for{' '}
+            <span className="font-medium text-[#333333]">
+              {formatMonthLabel(selectedMonth)}
+            </span>
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <input
+            type="month"
+            value={selectedMonth}
+            onChange={(e) => setSelectedMonth(e.target.value)}
+            className="h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] text-[#111111] focus:outline-none focus:border-[#1B4720]"
+            aria-label="Select month"
+          />
+          <Button onClick={() => openAddModal('income')}>
+            <Plus className="w-4 h-4" />
+            Add Income
+          </Button>
+          <Button variant="outline" onClick={() => openAddModal('expense')}>
+            <Plus className="w-4 h-4" />
+            Add Expense
+          </Button>
+        </div>
+      </div>
+
+      {/* 4 Independent Summary Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {/* Card 1: Total Home Income */}
+        <Card>
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-xs font-medium text-[#777777]">
+                Total Home Income
+              </p>
+              <p className="mt-2 text-2xl font-bold text-[#111111] tracking-tight">
+                {formatCurrency(summary.totalIncome)}
+              </p>
+            </div>
+            <div className="w-10 h-10 rounded-[10px] bg-[#F2F7F3] text-[#1B4720] flex items-center justify-center">
+              <TrendingUp className="w-5 h-5" />
+            </div>
+          </div>
+          <div className="mt-3 flex items-center gap-1.5 text-xs">
+            <span
+              className={`inline-flex items-center gap-0.5 font-medium ${
+                summary.incomeChangePercent >= 0
+                  ? 'text-[#1B4720]'
+                  : 'text-[#D14343]'
+              }`}
+            >
+              {summary.incomeChangePercent >= 0 ? (
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              ) : (
+                <ArrowDownRight className="w-3.5 h-3.5" />
+              )}
+              {Math.abs(summary.incomeChangePercent)}%
+            </span>
+            <span className="text-[#777777]">vs previous month</span>
+          </div>
+        </Card>
+
+        {/* Card 2: Total Home Expenses */}
+        <Card>
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-xs font-medium text-[#777777]">
+                Total Home Expenses
+              </p>
+              <p className="mt-2 text-2xl font-bold text-[#111111] tracking-tight">
+                {formatCurrency(summary.totalExpenses)}
+              </p>
+            </div>
+            <div className="w-10 h-10 rounded-[10px] bg-[#FDF2F2] text-[#D14343] flex items-center justify-center">
+              <TrendingDown className="w-5 h-5" />
+            </div>
+          </div>
+          <div className="mt-3 flex items-center gap-1.5 text-xs">
+            <span
+              className={`inline-flex items-center gap-0.5 font-medium ${
+                summary.expenseChangePercent <= 0
+                  ? 'text-[#1B4720]'
+                  : 'text-[#D14343]'
+              }`}
+            >
+              {summary.expenseChangePercent >= 0 ? (
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              ) : (
+                <ArrowDownRight className="w-3.5 h-3.5" />
+              )}
+              {Math.abs(summary.expenseChangePercent)}%
+            </span>
+            <span className="text-[#777777]">vs previous month</span>
+          </div>
+        </Card>
+
+        {/* Card 3: Top Income Source */}
+        <Card>
+          <div className="flex items-start justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-[#777777]">
+                Top Income Source
+              </p>
+              <p className="mt-2 text-lg font-bold text-[#111111] truncate">
+                {summary.topIncomeSource?.categoryName ?? 'No income yet'}
+              </p>
+            </div>
+            <div className="w-10 h-10 rounded-[10px] bg-[#F2F7F3] text-[#1B4720] flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5" />
+            </div>
+          </div>
+          <div className="mt-3 flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#111111]">
+              {summary.topIncomeSource
+                ? formatCurrency(summary.topIncomeSource.amount)
+                : '₹0'}
+            </span>
+            <span className="text-[#777777]">
+              {summary.topIncomeSource
+                ? `${summary.topIncomeSource.percentage}% of income`
+                : '0%'}
+            </span>
+          </div>
+        </Card>
+
+        {/* Card 4: Top Spending Category */}
+        <Card>
+          <div className="flex items-start justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-[#777777]">
+                Top Spending Category
+              </p>
+              <p className="mt-2 text-lg font-bold text-[#111111] truncate">
+                {summary.topSpendingCategory?.categoryName ?? 'No expenses yet'}
+              </p>
+            </div>
+            <div className="w-10 h-10 rounded-[10px] bg-[#F7F8F7] text-[#333333] border border-[#E5E7E5] flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-5 h-5" />
+            </div>
+          </div>
+          <div className="mt-3 flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#111111]">
+              {summary.topSpendingCategory
+                ? formatCurrency(summary.topSpendingCategory.amount)
+                : '₹0'}
+            </span>
+            <span className="text-[#777777]">
+              {summary.topSpendingCategory
+                ? `${summary.topSpendingCategory.percentage}% of expenses`
+                : '0%'}
+            </span>
+          </div>
+        </Card>
+      </div>
+
+      {/* Charts Row: Independent Income & Expense Overviews */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-base font-semibold text-[#111111]">
+                Monthly Income Overview
+              </h3>
+              <p className="text-xs text-[#777777]">
+                6-month household income trend
+              </p>
+            </div>
+            <Badge variant="income">Income</Badge>
+          </div>
+          <MonthlyTrendChart
+            data={incomeTrend}
+            color="#1B4720"
+            label="Income"
+          />
+        </Card>
+
+        <Card>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-base font-semibold text-[#111111]">
+                Monthly Expense Overview
+              </h3>
+              <p className="text-xs text-[#777777]">
+                6-month household expense trend
+              </p>
+            </div>
+            <Badge variant="neutral">Expenses</Badge>
+          </div>
+          <MonthlyTrendChart
+            data={expenseTrend}
+            color="#333333"
+            label="Expenses"
+          />
+        </Card>
+      </div>
+
+      {/* Breakdowns Row: Income Sources & Expense Categories */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Income Sources */}
+        <Card>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-base font-semibold text-[#111111]">
+                Income Sources
+              </h3>
+              <p className="text-xs text-[#777777]">
+                {formatMonthLabel(selectedMonth)} breakdown
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/income')}
+            >
+              View All
+            </Button>
+          </div>
+
+          {summary.incomeBreakdown.length === 0 ? (
+            <EmptyState
+              icon={<TrendingUp className="w-5 h-5" />}
+              title="No income recorded"
+              description={`No income transactions found for ${formatMonthLabel(selectedMonth)}.`}
+            />
+          ) : (
+            <div className="space-y-3.5">
+              {summary.incomeBreakdown.map((item) => (
+                <div key={item.categoryId}>
+                  <div className="flex items-center justify-between text-sm mb-1">
+                    <span className="font-medium text-[#111111]">
+                      {item.categoryName}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-[#111111]">
+                        {formatCurrency(item.amount)}
+                      </span>
+                      <span className="text-xs text-[#777777] w-11 text-right">
+                        {item.percentage}%
+                      </span>
+                    </div>
+                  </div>
+                  <div className="h-2 w-full bg-[#F7F8F7] rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#1B4720] rounded-full"
+                      style={{ width: `${Math.min(item.percentage, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+
+        {/* Expense Categories */}
+        <Card>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-base font-semibold text-[#111111]">
+                Expense Categories
+              </h3>
+              <p className="text-xs text-[#777777]">
+                {formatMonthLabel(selectedMonth)} breakdown
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/expenses')}
+            >
+              View All
+            </Button>
+          </div>
+
+          {summary.expenseBreakdown.length === 0 ? (
+            <EmptyState
+              icon={<TrendingDown className="w-5 h-5" />}
+              title="No expenses recorded"
+              description={`No expense transactions found for ${formatMonthLabel(selectedMonth)}.`}
+            />
+          ) : (
+            <div className="space-y-3.5">
+              {summary.expenseBreakdown.map((item) => (
+                <div key={item.categoryId}>
+                  <div className="flex items-center justify-between text-sm mb-1">
+                    <span className="font-medium text-[#111111]">
+                      {item.categoryName}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-[#111111]">
+                        {formatCurrency(item.amount)}
+                      </span>
+                      <span className="text-xs text-[#777777] w-11 text-right">
+                        {item.percentage}%
+                      </span>
+                    </div>
+                  </div>
+                  <div className="h-2 w-full bg-[#F7F8F7] rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#333333] rounded-full"
+                      style={{ width: `${Math.min(item.percentage, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+      </div>
+
+      {/* Recent Transactions & Quick Actions */}
+      <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
+        <Card className="xl:col-span-3" padding="none">
+          <div className="px-5 py-4 border-b border-[#E5E7E5] flex items-center justify-between">
+            <div>
+              <h3 className="text-base font-semibold text-[#111111]">
+                Recent Transactions
+              </h3>
+              <p className="text-xs text-[#777777]">
+                Latest household income and expense records
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/transactions')}
+            >
+              View All
+            </Button>
+          </div>
+
+          {recentTransactions.length === 0 ? (
+            <EmptyState
+              icon={<BarChart3 className="w-5 h-5" />}
+              title="No transactions yet"
+              description="Add your first household income or expense to get started."
+            />
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E5E7E5] bg-[#F7F8F7]/60 text-[11px] font-semibold uppercase tracking-wider text-[#777777]">
+                    <th className="py-3 px-5">Transaction</th>
+                    <th className="py-3 px-4">Category</th>
+                    <th className="py-3 px-4">Type</th>
+                    <th className="py-3 px-4">Date</th>
+                    <th className="py-3 px-4 text-right">Amount</th>
+                    <th className="py-3 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EFEFEF] text-sm">
+                  {recentTransactions.map((tx) => (
+                    <tr key={tx.id} className="hover:bg-[#F7F8F7]/60">
+                      <td className="py-3 px-5 font-medium text-[#111111] max-w-[220px] truncate">
+                        {tx.description || getCategoryName(tx.categoryId)}
+                      </td>
+                      <td className="py-3 px-4 text-[#333333]">
+                        {getCategoryName(tx.categoryId)}
+                      </td>
+                      <td className="py-3 px-4">
+                        <Badge
+                          variant={
+                            tx.transactionType === 'income'
+                              ? 'income'
+                              : 'expense'
+                          }
+                        >
+                          {tx.transactionType === 'income'
+                            ? 'Income'
+                            : 'Expense'}
+                        </Badge>
+                      </td>
+                      <td className="py-3 px-4 text-[#777777] whitespace-nowrap">
+                        {formatDate(tx.transactionDate, settings.dateFormat)}
+                      </td>
+                      <td
+                        className={`py-3 px-4 text-right font-semibold whitespace-nowrap ${
+                          tx.transactionType === 'income'
+                            ? 'text-[#1B4720]'
+                            : 'text-[#111111]'
+                        }`}
+                      >
+                        {formatCurrency(tx.amount)}
+                      </td>
+                      <td className="py-3 px-5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            onClick={() => openEditModal(tx)}
+                            className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px]"
+                            aria-label="Edit transaction"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => setDeletingTx(tx)}
+                            className="p-1.5 text-[#777777] hover:text-[#D14343] hover:bg-[#FDF2F2] rounded-[8px]"
+                            aria-label="Delete transaction"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+
+        {/* Quick Actions */}
+        <Card className="flex flex-col justify-between">
+          <div>
+            <h3 className="text-base font-semibold text-[#111111]">
+              Quick Actions
+            </h3>
+            <p className="text-xs text-[#777777] mt-0.5">
+              Common Home Finance tasks
+            </p>
+            <div className="mt-4 space-y-2.5">
+              <Button
+                className="w-full justify-start"
+                onClick={() => openAddModal('income')}
+              >
+                <Plus className="w-4 h-4" />
+                Add Home Income
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full justify-start"
+                onClick={() => openAddModal('expense')}
+              >
+                <Plus className="w-4 h-4" />
+                Add Home Expense
+              </Button>
+              <Button
+                variant="secondary"
+                className="w-full justify-start"
+                onClick={() => navigate('/reports')}
+              >
+                <BarChart3 className="w-4 h-4" />
+                View Reports
+              </Button>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-4 border-t border-[#E5E7E5]">
+            <p className="text-[11px] text-[#777777] leading-relaxed">
+              Income and expenses are tracked independently to give a clear
+              picture of household cashflow.
+            </p>
+          </div>
+        </Card>
+      </div>
+
+      {/* Modals */}
+      <TransactionFormModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        type={modalType}
+        editingTransaction={editingTx}
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(deletingTx)}
+        onClose={() => setDeletingTx(null)}
+        onConfirm={() => {
+          if (deletingTx) deleteTransaction(deletingTx.id);
+        }}
+        title="Delete Transaction"
+        message="Are you sure you want to delete this transaction? This action cannot be undone."
+      />
+    </div>
+  );
+};
