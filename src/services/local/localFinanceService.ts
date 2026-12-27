@@ -19,7 +19,28 @@ const STORAGE_KEYS = {
   TRANSACTIONS: 'finora_home_transactions_v1',
   CATEGORIES: 'finora_home_categories_v1',
   SETTINGS: 'finora_user_settings_v1',
+  DEMO_CLEANED: 'finora_demo_cleaned_v1',
 };
+
+function ensureDemoDataCleaned(): void {
+  try {
+    if (localStorage.getItem(STORAGE_KEYS.DEMO_CLEANED)) return;
+    const raw = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Transaction[];
+      const cleaned = parsed.filter(
+        (t) =>
+          !t.id.startsWith('tx-oct-') &&
+          !t.id.startsWith('tx-nov-') &&
+          !t.id.startsWith('tx-dec-')
+      );
+      localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(cleaned));
+    }
+    localStorage.setItem(STORAGE_KEYS.DEMO_CLEANED, '1');
+  } catch {
+    // ignore storage errors
+  }
+}
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -44,6 +65,7 @@ function generateId(prefix: string): string {
 
 export const localFinanceService: IFinanceService = {
   getTransactions(moduleType: ModuleType): Transaction[] {
+    ensureDemoDataCleaned();
     const all = readStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, []);
     return all
       .filter((t) => t.moduleType === moduleType)
@@ -175,6 +197,10 @@ export const localFinanceService: IFinanceService = {
     const next = { ...current, ...settings };
     writeStorage(STORAGE_KEYS.SETTINGS, next);
     return next;
+  },
+
+  deleteAllTransactions(): void {
+    writeStorage(STORAGE_KEYS.TRANSACTIONS, []);
   },
 
   resetDemoData(): void {

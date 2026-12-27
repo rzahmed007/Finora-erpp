@@ -6,6 +6,7 @@ import { Card } from '../../components/common/Card';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { EmptyState } from '../../components/common/EmptyState';
 import { Modal } from '../../components/common/Modal';
+import { MonthPicker } from '../../components/common/MonthPicker';
 import { TransactionFormModal } from '../../components/forms/TransactionFormModal';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
 import type { Transaction, TransactionType } from '../../types/finance';
@@ -150,12 +151,10 @@ export const TransactionsPage: React.FC = () => {
               ))}
             </select>
 
-            <input
-              type="month"
+            <MonthPicker
               value={monthFilter}
-              onChange={(e) => setMonthFilter(e.target.value)}
-              className="h-9 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px]"
-              aria-label="Filter by month"
+              onChange={setMonthFilter}
+              allowClear
             />
 
             <div className="inline-flex items-center gap-1.5">
@@ -178,7 +177,40 @@ export const TransactionsPage: React.FC = () => {
           <EmptyState
             icon={<Search className="w-5 h-5" />}
             title="No transactions found"
-            description="Try clearing or adjusting your filters."
+            description={
+              transactions.length === 0
+                ? 'Start by adding your first income or expense transaction.'
+                : 'Try clearing or adjusting your filters.'
+            }
+            action={
+              transactions.length === 0 ? (
+                <div className="flex items-center gap-2">
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      setEditingTx(null);
+                      setModalType('income');
+                      setModalOpen(true);
+                    }}
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Income
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setEditingTx(null);
+                      setModalType('expense');
+                      setModalOpen(true);
+                    }}
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Expense
+                  </Button>
+                </div>
+              ) : undefined
+            }
           />
         ) : (
           <div className="overflow-x-auto">

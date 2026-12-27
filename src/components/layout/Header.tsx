@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 import { Bell, Menu } from 'lucide-react';
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
 
 interface HeaderProps {
@@ -23,6 +23,10 @@ const ROUTE_TITLES: Record<string, { title: string; breadcrumb: string }> = {
   '/transactions': {
     title: 'Transactions',
     breadcrumb: 'Home Finance / Transactions',
+  },
+  '/profile': {
+    title: 'My Profile',
+    breadcrumb: 'Home Finance / My Profile',
   },
   '/settings': { title: 'Settings', breadcrumb: 'Home Finance / Settings' },
 };
@@ -77,10 +81,22 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           <Bell className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center gap-2.5 pl-2 border-l border-[#E5E7E5]">
-          <div className="w-8 h-8 rounded-[10px] bg-[#1B4720] text-white text-xs font-semibold flex items-center justify-center">
-            {initials || 'AR'}
-          </div>
+        <Link
+          to="/profile"
+          className="flex items-center gap-2.5 pl-2 border-l border-[#E5E7E5] hover:opacity-80 transition-opacity"
+          title="View My Profile"
+        >
+          {settings.avatarUrl ? (
+            <img
+              src={settings.avatarUrl}
+              alt={settings.profileName}
+              className="w-8 h-8 rounded-[10px] object-cover border border-[#E5E7E5]"
+            />
+          ) : (
+            <div className="w-8 h-8 rounded-[10px] bg-[#1B4720] text-white text-xs font-semibold flex items-center justify-center">
+              {initials || 'HU'}
+            </div>
+          )}
           <div className="hidden sm:block text-left">
             <p className="text-xs font-semibold text-[#111111] leading-tight">
               {settings.profileName}
@@ -89,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               {settings.householdName}
             </p>
           </div>
-        </div>
+        </Link>
       </div>
     </header>
   );

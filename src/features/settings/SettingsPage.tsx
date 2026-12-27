@@ -1,4 +1,4 @@
-import { Check, RotateCcw } from 'lucide-react';
+import { Check, Download, RotateCcw, Trash2 } from 'lucide-react';
 import React, { useState } from 'react';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
@@ -8,8 +8,14 @@ import { useHomeFinance } from '../../hooks/useHomeFinance';
 import type { UserSettings } from '../../types/finance';
 
 export const SettingsPage: React.FC = () => {
-  const { settings, categories, updateSettings, resetDemoData } =
-    useHomeFinance();
+  const {
+    settings,
+    categories,
+    transactions,
+    updateSettings,
+    deleteAllTransactions,
+    resetDemoData,
+  } = useHomeFinance();
 
   const [profileName, setProfileName] = useState(settings.profileName);
   const [profileEmail, setProfileEmail] = useState(settings.profileEmail);
@@ -18,7 +24,27 @@ export const SettingsPage: React.FC = () => {
     settings.dateFormat
   );
   const [saved, setSaved] = useState(false);
+  const [deleteTxOpen, setDeleteTxOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+
+  const handleExportData = () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      module: 'home',
+      settings,
+      categories,
+      transactions,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `finora-home-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const incomeCategories = categories.filter((c) => c.type === 'income');
   const expenseCategories = categories.filter((c) => c.type === 'expense');
@@ -179,32 +205,52 @@ export const SettingsPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Demo Data Reset */}
+      {/* Data Management */}
       <Card>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h3 className="text-sm font-semibold text-[#111111]">
-              Clear Local Data
-            </h3>
-            <p className="text-xs text-[#777777] mt-0.5">
-              Remove all locally stored transactions and restore default
-              categories.
-            </p>
-          </div>
-          <Button variant="outline" onClick={() => setResetOpen(true)}>
+        <h3 className="text-base font-semibold text-[#111111] mb-1">
+          Data Management
+        </h3>
+        <p className="text-xs text-[#777777] mb-4">
+          Export a backup of your local data, delete all transactions, or reset
+          everything to defaults.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="outline" onClick={handleExportData}>
+            <Download className="w-4 h-4" />
+            Export Data (JSON)
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => setDeleteTxOpen(true)}
+            disabled={transactions.length === 0}
+          >
+            <Trash2 className="w-4 h-4 text-[#D14343]" />
+            Delete All Transactions
+          </Button>
+          <Button variant="danger" onClick={() => setResetOpen(true)}>
             <RotateCcw className="w-4 h-4" />
-            Clear Local Data
+            Clear All Local Data
           </Button>
         </div>
       </Card>
 
       <ConfirmDialog
+        isOpen={deleteTxOpen}
+        onClose={() => setDeleteTxOpen(false)}
+        onConfirm={deleteAllTransactions}
+        title="Delete All Transactions"
+        message="This will permanently delete all income and expense transactions while keeping your custom categories and profile settings."
+        confirmLabel="Delete Transactions"
+      />
+
+      <ConfirmDialog
         isOpen={resetOpen}
         onClose={() => setResetOpen(false)}
         onConfirm={resetDemoData}
-        title="Clear Local Data"
-        message="This will permanently delete all locally stored transactions and restore default categories."
-        confirmLabel="Clear Data"
+        title="Clear All Local Data"
+        message="This will permanently delete all locally stored transactions and restore default categories and settings."
+        confirmLabel="Clear Everything"
       />
     </div>
   );

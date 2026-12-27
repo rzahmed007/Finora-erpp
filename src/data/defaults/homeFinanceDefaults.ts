@@ -1,9 +1,14 @@
 import type { Category, UserSettings } from '../../types/finance';
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
-  profileName: 'Ahmed Raza',
-  profileEmail: 'ahmed.raza@finora.in',
-  householdName: 'Raza Household',
+  profileName: 'Home User',
+  profileEmail: '',
+  householdName: 'My Household',
+  mobileNumber: '',
+  dateOfBirth: '',
+  gender: '',
+  avatarUrl: '',
+  accountCreatedAt: '2026-12-27T00:00:00.000Z',
   currency: 'INR',
   dateFormat: 'dd MMM yyyy',
   theme: 'light',

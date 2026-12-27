@@ -25,6 +25,11 @@ export interface UserSettings {
   profileName: string;
   profileEmail: string;
   householdName: string;
+  mobileNumber?: string;
+  dateOfBirth?: string;
+  gender?: '' | 'male' | 'female' | 'other' | 'prefer_not_to_say';
+  avatarUrl?: string;
+  accountCreatedAt?: string;
   currency: 'INR';
   dateFormat: 'dd MMM yyyy' | 'dd/MM/yyyy' | 'yyyy-MM-dd';
   theme: 'light';

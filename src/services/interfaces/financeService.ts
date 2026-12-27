@@ -42,5 +42,6 @@ export interface IFinanceService {
 
   getSettings(): UserSettings;
   updateSettings(settings: Partial<UserSettings>): UserSettings;
+  deleteAllTransactions(): void;
   resetDemoData(): void;
 }

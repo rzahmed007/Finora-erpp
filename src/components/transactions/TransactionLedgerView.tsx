@@ -18,6 +18,7 @@ import { Card } from '../common/Card';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { EmptyState } from '../common/EmptyState';
 import { Modal } from '../common/Modal';
+import { MonthPicker } from '../common/MonthPicker';
 import { TransactionFormModal } from '../forms/TransactionFormModal';
 
 interface TransactionLedgerViewProps {
@@ -207,12 +208,11 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
               ))}
             </select>
 
-            <input
-              type="month"
+            <MonthPicker
               value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
-              className="h-9 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
-              aria-label="Filter by month"
+              onChange={setSelectedMonth}
+              allowClear
+              className="h-9"
             />
 
             <div className="inline-flex items-center gap-1.5">
@@ -235,8 +235,34 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
         {filteredTransactions.length === 0 ? (
           <EmptyState
             icon={<Search className="w-5 h-5" />}
-            title="No matching records"
-            description="Try adjusting your search, category, or month filter."
+            title={
+              typeTransactions.length === 0
+                ? type === 'income'
+                  ? 'No income recorded yet'
+                  : 'No expenses recorded yet'
+                : 'No matching records'
+            }
+            description={
+              typeTransactions.length === 0
+                ? type === 'income'
+                  ? 'Add your first income transaction.'
+                  : 'Add your first expense transaction.'
+                : 'Try adjusting your search, category, or month filter.'
+            }
+            action={
+              typeTransactions.length === 0 ? (
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    setEditingTx(null);
+                    setModalOpen(true);
+                  }}
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  {addButtonLabel}
+                </Button>
+              ) : undefined
+            }
           />
         ) : (
           <div className="overflow-x-auto">

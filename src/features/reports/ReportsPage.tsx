@@ -6,10 +6,12 @@ import {
   startOfYear,
   subMonths,
 } from 'date-fns';
+import { BarChart3 } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { MonthlyTrendChart } from '../../components/charts/MonthlyTrendChart';
 import { Badge } from '../../components/common/Badge';
 import { Card } from '../../components/common/Card';
+import { EmptyState } from '../../components/common/EmptyState';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
 import {
   computeCategoryBreakdown,
@@ -198,11 +200,19 @@ export const ReportsPage: React.FC = () => {
               Month-to-Month Income Comparison
             </h4>
             <p className="text-xs text-[#777777] mb-4">Last 6 months</p>
-            <MonthlyTrendChart
-              data={incomeTrend}
-              color="#1B4720"
-              label="Income"
-            />
+            {incomeTrend.every((p) => p.total === 0) ? (
+              <EmptyState
+                icon={<BarChart3 className="w-5 h-5" />}
+                title="No reports available for this period"
+                description="Add income transactions to view monthly comparisons."
+              />
+            ) : (
+              <MonthlyTrendChart
+                data={incomeTrend}
+                color="#1B4720"
+                label="Income"
+              />
+            )}
           </Card>
 
           <Card>
@@ -279,11 +289,19 @@ export const ReportsPage: React.FC = () => {
               Month-to-Month Expense Comparison
             </h4>
             <p className="text-xs text-[#777777] mb-4">Last 6 months</p>
-            <MonthlyTrendChart
-              data={expenseTrend}
-              color="#333333"
-              label="Expenses"
-            />
+            {expenseTrend.every((p) => p.total === 0) ? (
+              <EmptyState
+                icon={<BarChart3 className="w-5 h-5" />}
+                title="No reports available for this period"
+                description="Add expense transactions to view monthly comparisons."
+              />
+            ) : (
+              <MonthlyTrendChart
+                data={expenseTrend}
+                color="#333333"
+                label="Expenses"
+              />
+            )}
           </Card>
 
           <Card>

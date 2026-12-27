@@ -7,6 +7,7 @@ import {
   Settings,
   TrendingDown,
   TrendingUp,
+  User,
   X,
 } from 'lucide-react';
 import React from 'react';
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
   { label: 'Categories', to: '/categories', icon: FolderKanban },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
+  { label: 'My Profile', to: '/profile', icon: User },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];
 

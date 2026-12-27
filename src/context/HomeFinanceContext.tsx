@@ -22,6 +22,7 @@ interface HomeFinanceContextValue {
   updateCategory: (id: string, name: string) => Category;
   deleteCategory: (id: string, reassignToCategoryId?: string) => void;
   updateSettings: (updates: Partial<UserSettings>) => void;
+  deleteAllTransactions: () => void;
   resetDemoData: () => void;
   getCategoryName: (categoryId: string) => string;
 }
@@ -110,6 +111,11 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
     setSettings(updated);
   }, []);
 
+  const deleteAllTransactions = useCallback(() => {
+    localFinanceService.deleteAllTransactions();
+    setTransactions([]);
+  }, []);
+
   const resetDemoData = useCallback(() => {
     localFinanceService.resetDemoData();
     loadAll();
@@ -136,6 +142,7 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
         updateCategory,
         deleteCategory,
         updateSettings,
+        deleteAllTransactions,
         resetDemoData,
         getCategoryName,
       }}

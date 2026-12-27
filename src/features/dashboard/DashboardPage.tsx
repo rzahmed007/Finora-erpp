@@ -19,6 +19,7 @@ import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { EmptyState } from '../../components/common/EmptyState';
+import { MonthPicker } from '../../components/common/MonthPicker';
 import { TransactionFormModal } from '../../components/forms/TransactionFormModal';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
 import {
@@ -98,13 +99,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <input
-            type="month"
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
-            className="h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] text-[#111111] focus:outline-none focus:border-[#1B4720]"
-            aria-label="Select month"
-          />
+          <MonthPicker value={selectedMonth} onChange={setSelectedMonth} />
           <Button onClick={() => openAddModal('income')}>
             <Plus className="w-4 h-4" />
             Add Income
@@ -259,11 +254,25 @@ export const DashboardPage: React.FC = () => {
             </div>
             <Badge variant="income">Income</Badge>
           </div>
-          <MonthlyTrendChart
-            data={incomeTrend}
-            color="#1B4720"
-            label="Income"
-          />
+          {incomeTrend.every((p) => p.total === 0) ? (
+            <EmptyState
+              icon={<TrendingUp className="w-5 h-5" />}
+              title="No income recorded yet"
+              description="Add your first income transaction to see monthly trends."
+              action={
+                <Button size="sm" onClick={() => openAddModal('income')}>
+                  <Plus className="w-3.5 h-3.5" />
+                  Add Income
+                </Button>
+              }
+            />
+          ) : (
+            <MonthlyTrendChart
+              data={incomeTrend}
+              color="#1B4720"
+              label="Income"
+            />
+          )}
         </Card>
 
         <Card>
@@ -278,11 +287,29 @@ export const DashboardPage: React.FC = () => {
             </div>
             <Badge variant="neutral">Expenses</Badge>
           </div>
-          <MonthlyTrendChart
-            data={expenseTrend}
-            color="#333333"
-            label="Expenses"
-          />
+          {expenseTrend.every((p) => p.total === 0) ? (
+            <EmptyState
+              icon={<TrendingDown className="w-5 h-5" />}
+              title="No expenses recorded yet"
+              description="Add your first expense transaction to see monthly trends."
+              action={
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => openAddModal('expense')}
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add Expense
+                </Button>
+              }
+            />
+          ) : (
+            <MonthlyTrendChart
+              data={expenseTrend}
+              color="#333333"
+              label="Expenses"
+            />
+          )}
         </Card>
       </div>
 
@@ -423,8 +450,24 @@ export const DashboardPage: React.FC = () => {
           {recentTransactions.length === 0 ? (
             <EmptyState
               icon={<BarChart3 className="w-5 h-5" />}
-              title="No transactions yet"
+              title="No transactions found"
               description="Add your first household income or expense to get started."
+              action={
+                <div className="flex items-center gap-2">
+                  <Button size="sm" onClick={() => openAddModal('income')}>
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Income
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => openAddModal('expense')}
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Expense
+                  </Button>
+                </div>
+              }
             />
           ) : (
             <div className="overflow-x-auto">
