@@ -72,13 +72,13 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
         {/* Module Switcher */}
-        <div className="inline-flex items-center p-0.5 bg-[#F7F8F7] border border-[#E5E7E5] rounded-[10px]">
+        <div className="inline-flex items-center p-0.5 bg-[#F7F8F7] border border-[#EAEAEA] rounded-[10px]">
           <button
             type="button"
             onClick={() => setActiveModule('home')}
-            className={`px-2.5 py-1 text-xs font-medium rounded-[8px] transition-colors ${
+            className={`px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-[8px] transition-colors ${
               activeModule === 'home'
                 ? 'bg-[#1B4720] text-white'
                 : 'text-[#777777] hover:text-[#111111]'
@@ -95,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
                 ? 'Switch to Personal Finance'
                 : 'Personal Finance is locked. Contact your administrator to request access.'
             }
-            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-[8px] transition-colors ${
+            className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-[8px] transition-colors ${
               !hasPersonalAccess
                 ? 'text-[#9CA3AF] cursor-not-allowed'
                 : activeModule === 'personal'
