@@ -2,7 +2,9 @@ import {
   DEFAULT_HOME_CATEGORIES,
   DEFAULT_USER_SETTINGS,
 } from '../../data/defaults/homeFinanceDefaults';
+import { DEFAULT_PERSONAL_CATEGORIES } from '../../data/defaults/personalFinanceDefaults';
 import type {
+  AuthUser,
   Category,
   ModuleType,
   Transaction,
@@ -15,31 +17,17 @@ import type {
   UpdateTransactionInput,
 } from '../interfaces/financeService';
 
-const STORAGE_KEYS = {
-  TRANSACTIONS: 'finora_home_transactions_v1',
-  CATEGORIES: 'finora_home_categories_v1',
-  SETTINGS: 'finora_user_settings_v1',
-  DEMO_CLEANED: 'finora_demo_cleaned_v1',
-};
+const ALL_DEFAULT_CATEGORIES: Category[] = [
+  ...DEFAULT_HOME_CATEGORIES,
+  ...DEFAULT_PERSONAL_CATEGORIES,
+];
 
-function ensureDemoDataCleaned(): void {
-  try {
-    if (localStorage.getItem(STORAGE_KEYS.DEMO_CLEANED)) return;
-    const raw = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Transaction[];
-      const cleaned = parsed.filter(
-        (t) =>
-          !t.id.startsWith('tx-oct-') &&
-          !t.id.startsWith('tx-nov-') &&
-          !t.id.startsWith('tx-dec-')
-      );
-      localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(cleaned));
-    }
-    localStorage.setItem(STORAGE_KEYS.DEMO_CLEANED, '1');
-  } catch {
-    // ignore storage errors
-  }
+function getKeys(userId: string = 'default') {
+  return {
+    TRANSACTIONS: `finora_transactions_${userId}_v1`,
+    CATEGORIES: `finora_categories_${userId}_v1`,
+    SETTINGS: `finora_settings_${userId}_v1`,
+  };
 }
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -64,9 +52,9 @@ function generateId(prefix: string): string {
 }
 
 export const localFinanceService: IFinanceService = {
-  getTransactions(moduleType: ModuleType): Transaction[] {
-    ensureDemoDataCleaned();
-    const all = readStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, []);
+  getTransactions(moduleType: ModuleType, userId?: string): Transaction[] {
+    const keys = getKeys(userId);
+    const all = readStorage<Transaction[]>(keys.TRANSACTIONS, []);
     return all
       .filter((t) => t.moduleType === moduleType)
       .sort(
@@ -77,10 +65,15 @@ export const localFinanceService: IFinanceService = {
       );
   },
 
-  addTransaction(input: CreateTransactionInput): Transaction {
-    const all = readStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, []);
+  addTransaction(
+    input: CreateTransactionInput,
+    userId?: string
+  ): Transaction {
+    const keys = getKeys(userId);
+    const all = readStorage<Transaction[]>(keys.TRANSACTIONS, []);
     const newTx: Transaction = {
       id: generateId('tx'),
+      userId: userId ?? 'default',
       moduleType: input.moduleType,
       transactionType: input.transactionType,
       categoryId: input.categoryId,
@@ -89,12 +82,17 @@ export const localFinanceService: IFinanceService = {
       transactionDate: input.transactionDate,
       createdAt: new Date().toISOString(),
     };
-    writeStorage(STORAGE_KEYS.TRANSACTIONS, [newTx, ...all]);
+    writeStorage(keys.TRANSACTIONS, [newTx, ...all]);
     return newTx;
   },
 
-  updateTransaction(id: string, updates: UpdateTransactionInput): Transaction {
-    const all = readStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, []);
+  updateTransaction(
+    id: string,
+    updates: UpdateTransactionInput,
+    userId?: string
+  ): Transaction {
+    const keys = getKeys(userId);
+    const all = readStorage<Transaction[]>(keys.TRANSACTIONS, []);
     let updatedTx: Transaction | null = null;
     const next = all.map((t) => {
       if (t.id !== id) return t;
@@ -111,55 +109,65 @@ export const localFinanceService: IFinanceService = {
     if (!updatedTx) {
       throw new Error(`Transaction ${id} not found`);
     }
-    writeStorage(STORAGE_KEYS.TRANSACTIONS, next);
+    writeStorage(keys.TRANSACTIONS, next);
     return updatedTx;
   },
 
-  deleteTransaction(id: string): void {
-    const all = readStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, []);
+  deleteTransaction(id: string, userId?: string): void {
+    const keys = getKeys(userId);
+    const all = readStorage<Transaction[]>(keys.TRANSACTIONS, []);
     writeStorage(
-      STORAGE_KEYS.TRANSACTIONS,
+      keys.TRANSACTIONS,
       all.filter((t) => t.id !== id)
     );
   },
 
-  reassignCategory(fromCategoryId: string, toCategoryId: string): void {
-    const all = readStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, []);
+  reassignCategory(
+    fromCategoryId: string,
+    toCategoryId: string,
+    userId?: string
+  ): void {
+    const keys = getKeys(userId);
+    const all = readStorage<Transaction[]>(keys.TRANSACTIONS, []);
     const next = all.map((t) =>
       t.categoryId === fromCategoryId ? { ...t, categoryId: toCategoryId } : t
     );
-    writeStorage(STORAGE_KEYS.TRANSACTIONS, next);
+    writeStorage(keys.TRANSACTIONS, next);
   },
 
-  getCategories(moduleType: ModuleType): Category[] {
+  getCategories(moduleType: ModuleType, userId?: string): Category[] {
+    const keys = getKeys(userId);
     const all = readStorage<Category[]>(
-      STORAGE_KEYS.CATEGORIES,
-      DEFAULT_HOME_CATEGORIES
+      keys.CATEGORIES,
+      ALL_DEFAULT_CATEGORIES
     );
     return all.filter((c) => c.moduleType === moduleType);
   },
 
-  addCategory(input: CreateCategoryInput): Category {
+  addCategory(input: CreateCategoryInput, userId?: string): Category {
+    const keys = getKeys(userId);
     const all = readStorage<Category[]>(
-      STORAGE_KEYS.CATEGORIES,
-      DEFAULT_HOME_CATEGORIES
+      keys.CATEGORIES,
+      ALL_DEFAULT_CATEGORIES
     );
     const newCat: Category = {
-      id: generateId(`cat-${input.type === 'income' ? 'inc' : 'exp'}`),
+      id: generateId(`cat-${input.moduleType}-${input.type === 'income' ? 'inc' : 'exp'}`),
+      userId: userId ?? 'default',
       moduleType: input.moduleType,
       type: input.type,
       name: input.name.trim(),
       isDefault: false,
       createdAt: new Date().toISOString(),
     };
-    writeStorage(STORAGE_KEYS.CATEGORIES, [...all, newCat]);
+    writeStorage(keys.CATEGORIES, [...all, newCat]);
     return newCat;
   },
 
-  updateCategory(id: string, name: string): Category {
+  updateCategory(id: string, name: string, userId?: string): Category {
+    const keys = getKeys(userId);
     const all = readStorage<Category[]>(
-      STORAGE_KEYS.CATEGORIES,
-      DEFAULT_HOME_CATEGORIES
+      keys.CATEGORIES,
+      ALL_DEFAULT_CATEGORIES
     );
     let updated: Category | null = null;
     const next = all.map((c) => {
@@ -170,42 +178,73 @@ export const localFinanceService: IFinanceService = {
     if (!updated) {
       throw new Error(`Category ${id} not found`);
     }
-    writeStorage(STORAGE_KEYS.CATEGORIES, next);
+    writeStorage(keys.CATEGORIES, next);
     return updated;
   },
 
-  deleteCategory(id: string): void {
+  deleteCategory(id: string, userId?: string): void {
+    const keys = getKeys(userId);
     const all = readStorage<Category[]>(
-      STORAGE_KEYS.CATEGORIES,
-      DEFAULT_HOME_CATEGORIES
+      keys.CATEGORIES,
+      ALL_DEFAULT_CATEGORIES
     );
     writeStorage(
-      STORAGE_KEYS.CATEGORIES,
+      keys.CATEGORIES,
       all.filter((c) => c.id !== id)
     );
   },
 
-  getSettings(): UserSettings {
-    return readStorage<UserSettings>(
-      STORAGE_KEYS.SETTINGS,
-      DEFAULT_USER_SETTINGS
-    );
+  getSettings(user?: AuthUser | null): UserSettings {
+    const keys = getKeys(user?.id);
+    const fallback: UserSettings = {
+      ...DEFAULT_USER_SETTINGS,
+      profileName: user?.fullName || DEFAULT_USER_SETTINGS.profileName,
+      profileEmail: user?.email || DEFAULT_USER_SETTINGS.profileEmail,
+      mobileNumber: user?.mobileNumber || '',
+      accountCreatedAt:
+        user?.createdAt || DEFAULT_USER_SETTINGS.accountCreatedAt,
+    };
+    return readStorage<UserSettings>(keys.SETTINGS, fallback);
   },
 
-  updateSettings(settings: Partial<UserSettings>): UserSettings {
-    const current = this.getSettings();
+  updateSettings(
+    settings: Partial<UserSettings>,
+    userId?: string
+  ): UserSettings {
+    const keys = getKeys(userId);
+    const current = readStorage<UserSettings>(
+      keys.SETTINGS,
+      DEFAULT_USER_SETTINGS
+    );
     const next = { ...current, ...settings };
-    writeStorage(STORAGE_KEYS.SETTINGS, next);
+    writeStorage(keys.SETTINGS, next);
     return next;
   },
 
-  deleteAllTransactions(): void {
-    writeStorage(STORAGE_KEYS.TRANSACTIONS, []);
+  deleteAllTransactions(moduleType?: ModuleType, userId?: string): void {
+    const keys = getKeys(userId);
+    if (!moduleType) {
+      writeStorage(keys.TRANSACTIONS, []);
+      return;
+    }
+    const all = readStorage<Transaction[]>(keys.TRANSACTIONS, []);
+    writeStorage(
+      keys.TRANSACTIONS,
+      all.filter((t) => t.moduleType !== moduleType)
+    );
   },
 
-  resetDemoData(): void {
-    writeStorage(STORAGE_KEYS.TRANSACTIONS, []);
-    writeStorage(STORAGE_KEYS.CATEGORIES, DEFAULT_HOME_CATEGORIES);
-    writeStorage(STORAGE_KEYS.SETTINGS, DEFAULT_USER_SETTINGS);
+  resetDemoData(user?: AuthUser | null): void {
+    const keys = getKeys(user?.id);
+    writeStorage(keys.TRANSACTIONS, []);
+    writeStorage(keys.CATEGORIES, ALL_DEFAULT_CATEGORIES);
+    writeStorage(keys.SETTINGS, {
+      ...DEFAULT_USER_SETTINGS,
+      profileName: user?.fullName || DEFAULT_USER_SETTINGS.profileName,
+      profileEmail: user?.email || DEFAULT_USER_SETTINGS.profileEmail,
+      mobileNumber: user?.mobileNumber || '',
+      accountCreatedAt:
+        user?.createdAt || DEFAULT_USER_SETTINGS.accountCreatedAt,
+    });
   },
 };

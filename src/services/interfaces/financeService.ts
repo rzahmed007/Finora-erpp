@@ -1,4 +1,5 @@
 import type {
+  AuthUser,
   Category,
   ModuleType,
   Transaction,
@@ -29,19 +30,33 @@ export interface CreateCategoryInput {
 }
 
 export interface IFinanceService {
-  getTransactions(moduleType: ModuleType): Transaction[];
-  addTransaction(input: CreateTransactionInput): Transaction;
-  updateTransaction(id: string, updates: UpdateTransactionInput): Transaction;
-  deleteTransaction(id: string): void;
-  reassignCategory(fromCategoryId: string, toCategoryId: string): void;
+  getTransactions(moduleType: ModuleType, userId?: string): Transaction[];
+  addTransaction(
+    input: CreateTransactionInput,
+    userId?: string
+  ): Transaction;
+  updateTransaction(
+    id: string,
+    updates: UpdateTransactionInput,
+    userId?: string
+  ): Transaction;
+  deleteTransaction(id: string, userId?: string): void;
+  reassignCategory(
+    fromCategoryId: string,
+    toCategoryId: string,
+    userId?: string
+  ): void;
 
-  getCategories(moduleType: ModuleType): Category[];
-  addCategory(input: CreateCategoryInput): Category;
-  updateCategory(id: string, name: string): Category;
-  deleteCategory(id: string): void;
+  getCategories(moduleType: ModuleType, userId?: string): Category[];
+  addCategory(input: CreateCategoryInput, userId?: string): Category;
+  updateCategory(id: string, name: string, userId?: string): Category;
+  deleteCategory(id: string, userId?: string): void;
 
-  getSettings(): UserSettings;
-  updateSettings(settings: Partial<UserSettings>): UserSettings;
-  deleteAllTransactions(): void;
-  resetDemoData(): void;
+  getSettings(user?: AuthUser | null): UserSettings;
+  updateSettings(
+    settings: Partial<UserSettings>,
+    userId?: string
+  ): UserSettings;
+  deleteAllTransactions(moduleType?: ModuleType, userId?: string): void;
+  resetDemoData(user?: AuthUser | null): void;
 }

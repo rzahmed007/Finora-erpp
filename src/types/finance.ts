@@ -1,8 +1,17 @@
-export type ModuleType = 'home'; // Future: 'home' | 'personal'
+export type ModuleType = 'home' | 'personal';
 export type TransactionType = 'income' | 'expense';
+
+export interface AuthUser {
+  id: string;
+  fullName: string;
+  email: string;
+  mobileNumber?: string;
+  createdAt: string;
+}
 
 export interface Transaction {
   id: string;
+  userId?: string;
   moduleType: ModuleType;
   transactionType: TransactionType;
   categoryId: string;
@@ -14,6 +23,7 @@ export interface Transaction {
 
 export interface Category {
   id: string;
+  userId?: string;
   moduleType: ModuleType;
   type: TransactionType;
   name: string;

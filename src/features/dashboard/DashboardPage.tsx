@@ -31,8 +31,16 @@ import { formatCurrency, formatDate, formatMonthLabel } from '../../utils/format
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
-  const { transactions, categories, settings, deleteTransaction, getCategoryName } =
-    useHomeFinance();
+  const {
+    activeModule,
+    transactions,
+    categories,
+    settings,
+    deleteTransaction,
+    getCategoryName,
+  } = useHomeFinance();
+  const isHome = activeModule === 'home';
+  const moduleLabel = isHome ? 'Home Finance' : 'Personal Finance';
 
   const [selectedMonth, setSelectedMonth] = useState<string>(
     format(new Date(), 'yyyy-MM')
@@ -81,7 +89,7 @@ export const DashboardPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#1B4720] bg-[#F2F7F3] px-2.5 py-0.5 rounded-[10px] border border-[#1B4720]/15">
-              Home Finance
+              {moduleLabel}
             </span>
             <span className="text-xs text-[#777777]">
               {format(new Date(), 'dd MMM yyyy')}
@@ -118,7 +126,7 @@ export const DashboardPage: React.FC = () => {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-medium text-[#777777]">
-                Total Home Income
+                {isHome ? 'Total Home Income' : 'Total Personal Income'}
               </p>
               <p className="mt-2 text-2xl font-bold text-[#111111] tracking-tight">
                 {formatCurrency(summary.totalIncome)}
@@ -152,7 +160,7 @@ export const DashboardPage: React.FC = () => {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-medium text-[#777777]">
-                Total Home Expenses
+                {isHome ? 'Total Home Expenses' : 'Total Personal Expenses'}
               </p>
               <p className="mt-2 text-2xl font-bold text-[#111111] tracking-tight">
                 {formatCurrency(summary.totalExpenses)}

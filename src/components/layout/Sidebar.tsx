@@ -4,6 +4,7 @@ import {
   FolderKanban,
   Home,
   LayoutDashboard,
+  LogOut,
   Settings,
   TrendingDown,
   TrendingUp,
@@ -11,7 +12,9 @@ import {
   X,
 } from 'lucide-react';
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
+import { useHomeFinance } from '../../hooks/useHomeFinance';
 import { cn } from '../../utils/cn';
 
 interface SidebarProps {
@@ -31,6 +34,11 @@ const NAV_ITEMS = [
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
+  const { activeModule } = useHomeFinance();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const isHome = activeModule === 'home';
+
   return (
     <>
       {/* Mobile backdrop */}
@@ -75,14 +83,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         <div className="px-4 pt-4 pb-2">
           <div className="px-3 py-2 rounded-[10px] bg-[#F7F8F7] border border-[#E5E7E5] flex items-center gap-2.5">
             <div className="w-6 h-6 rounded-[8px] bg-[#1B4720]/10 text-[#1B4720] flex items-center justify-center">
-              <Home className="w-3.5 h-3.5" />
+              {isHome ? (
+                <Home className="w-3.5 h-3.5" />
+              ) : (
+                <User className="w-3.5 h-3.5" />
+              )}
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-[#111111] truncate">
-                Home Finance
+                {isHome ? 'Home Finance' : 'Personal Finance'}
               </p>
               <p className="text-[11px] text-[#777777] truncate">
-                Module 01 • Active
+                {isHome ? 'Module 01 • Active' : 'Module 02 • Active'}
               </p>
             </div>
           </div>
@@ -115,9 +127,20 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </nav>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#E5E7E5]">
-          <p className="text-[11px] text-[#A0A0A0]">
-            FINORA v1.0 • Home Finance
+        <div className="p-3 border-t border-[#E5E7E5] space-y-2">
+          <button
+            type="button"
+            onClick={() => {
+              logout();
+              navigate('/login', { replace: true });
+            }}
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium text-[#D14343] hover:bg-[#FDF2F2] transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Logout</span>
+          </button>
+          <p className="px-3 text-[11px] text-[#A0A0A0]">
+            FINORA v2.0 • {isHome ? 'Home' : 'Personal'}
           </p>
         </div>
       </aside>

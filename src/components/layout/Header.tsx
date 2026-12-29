@@ -33,11 +33,15 @@ const ROUTE_TITLES: Record<string, { title: string; breadcrumb: string }> = {
 
 export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const location = useLocation();
-  const { settings } = useHomeFinance();
+  const { settings, activeModule, setActiveModule } = useHomeFinance();
+  const moduleLabel =
+    activeModule === 'home' ? 'Home Finance' : 'Personal Finance';
+
   const meta = ROUTE_TITLES[location.pathname] ?? {
-    title: 'Home Finance',
-    breadcrumb: 'Home Finance',
+    title: moduleLabel,
+    breadcrumb: moduleLabel,
   };
+  const dynamicBreadcrumb = meta.breadcrumb.replace('Home Finance', moduleLabel);
 
   const todayFormatted = format(new Date(), 'EEE, dd MMM yyyy');
   const initials = settings.profileName
@@ -62,12 +66,37 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
             {meta.title}
           </h1>
           <p className="text-xs text-[#777777] hidden sm:block truncate">
-            {meta.breadcrumb}
+            {dynamicBreadcrumb}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+      <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        {/* Module Switcher */}
+        <div className="inline-flex items-center p-0.5 bg-[#F7F8F7] border border-[#E5E7E5] rounded-[10px]">
+          <button
+            type="button"
+            onClick={() => setActiveModule('home')}
+            className={`px-2.5 py-1 text-xs font-medium rounded-[8px] transition-colors ${
+              activeModule === 'home'
+                ? 'bg-[#1B4720] text-white'
+                : 'text-[#777777] hover:text-[#111111]'
+            }`}
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveModule('personal')}
+            className={`px-2.5 py-1 text-xs font-medium rounded-[8px] transition-colors ${
+              activeModule === 'personal'
+                ? 'bg-[#1B4720] text-white'
+                : 'text-[#777777] hover:text-[#111111]'
+            }`}
+          >
+            Personal
+          </button>
+        </div>
         <span className="hidden md:inline-block text-xs font-medium text-[#777777] bg-[#F7F8F7] px-3 py-1.5 rounded-[10px] border border-[#E5E7E5]">
           {todayFormatted}
         </span>
