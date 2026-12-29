@@ -6,10 +6,11 @@ import {
   startOfYear,
   subMonths,
 } from 'date-fns';
-import { BarChart3 } from 'lucide-react';
+import { BarChart3, FileDown } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { MonthlyTrendChart } from '../../components/charts/MonthlyTrendChart';
 import { Badge } from '../../components/common/Badge';
+import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
 import { EmptyState } from '../../components/common/EmptyState';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
@@ -19,9 +20,12 @@ import {
 } from '../../services/local/analyticsService';
 import type { ReportRange } from '../../types/finance';
 import { formatCurrency } from '../../utils/format';
+import { generateMonthlyFinancialReportPdf } from '../../utils/pdfReportExport';
 
 export const ReportsPage: React.FC = () => {
-  const { transactions, categories } = useHomeFinance();
+  const { transactions, categories, activeModule, settings, getCategoryName } =
+    useHomeFinance();
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
   const [range, setRange] = useState<ReportRange>('this_month');
   const [customStart, setCustomStart] = useState(
     format(startOfMonth(new Date()), 'yyyy-MM-dd')
@@ -112,6 +116,39 @@ export const ReportsPage: React.FC = () => {
     [transactions]
   );
 
+  const handleExportPdf = () => {
+    if (isExportingPdf) return;
+    setIsExportingPdf(true);
+    try {
+      const startObj = new Date(`${startDate}T00:00:00`);
+      const periodLabel = `${startDate} to ${endDate}`;
+      const fileMonthLabel = format(startObj, 'MMMM_yyyy');
+      const totalExp = filteredTransactions
+        .filter((t) => t.transactionType === 'expense')
+        .reduce((sum, t) => sum + t.amount, 0);
+      const expBreakdown = computeCategoryBreakdown(
+        filteredTransactions,
+        categories,
+        'expense'
+      );
+
+      generateMonthlyFinancialReportPdf({
+        moduleType: activeModule,
+        periodLabel,
+        fileMonthLabel,
+        transactions: filteredTransactions,
+        expenseBreakdown: expBreakdown,
+        incomeBreakdown,
+        totalIncome,
+        totalExpenses: totalExp,
+        getCategoryName,
+        currency: settings.currency,
+      });
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header & Range Filter */}
@@ -157,6 +194,14 @@ export const ReportsPage: React.FC = () => {
               />
             </div>
           )}
+          <Button
+            variant="outline"
+            onClick={handleExportPdf}
+            disabled={isExportingPdf}
+          >
+            <FileDown className="w-4 h-4" />
+            {isExportingPdf ? 'Exporting...' : 'Export PDF'}
+          </Button>
         </div>
       </div>
 
