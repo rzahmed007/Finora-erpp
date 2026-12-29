@@ -154,10 +154,10 @@ export const ReportsPage: React.FC = () => {
       {/* Header & Range Filter */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
             Reports & Analytics
           </h2>
-          <p className="text-sm text-[#777777]">
+          <p className="text-sm text-[#666666]">
             Independent income and expense analytics for Home Finance.
           </p>
         </div>
@@ -166,7 +166,7 @@ export const ReportsPage: React.FC = () => {
           <select
             value={range}
             onChange={(e) => setRange(e.target.value as ReportRange)}
-            className="h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+            className="h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
             aria-label="Report date range"
           >
             <option value="this_month">This Month</option>
@@ -183,14 +183,14 @@ export const ReportsPage: React.FC = () => {
                 type="date"
                 value={customStart}
                 onChange={(e) => setCustomStart(e.target.value)}
-                className="h-10 px-2.5 text-sm bg-white border border-[#E5E7E5] rounded-[10px]"
+                className="h-10 px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
               />
-              <span className="text-xs text-[#777777]">to</span>
+              <span className="text-xs text-[#666666]">to</span>
               <input
                 type="date"
                 value={customEnd}
                 onChange={(e) => setCustomEnd(e.target.value)}
-                className="h-10 px-2.5 text-sm bg-white border border-[#E5E7E5] rounded-[10px]"
+                className="h-10 px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
               />
             </div>
           )}
@@ -208,7 +208,7 @@ export const ReportsPage: React.FC = () => {
       {/* INCOME REPORTS SECTION */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <h3 className="text-base font-semibold text-[#111111]">
+          <h3 className="text-base font-semibold text-[#252323]">
             Income Reports
           </h3>
           <Badge variant="income">Independent</Badge>
@@ -216,22 +216,22 @@ export const ReportsPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Card>
-            <p className="text-xs font-medium text-[#777777]">
+            <p className="text-xs font-medium text-[#666666]">
               Total Income (Selected Period)
             </p>
-            <p className="mt-2 text-2xl font-bold text-[#1B4720]">
+            <p className="mt-2 text-2xl font-bold text-[#1E7E45]">
               {formatCurrency(totalIncome)}
             </p>
           </Card>
           <Card>
-            <p className="text-xs font-medium text-[#777777]">
+            <p className="text-xs font-medium text-[#666666]">
               Highest Income Source
             </p>
-            <p className="mt-2 text-lg font-bold text-[#111111]">
+            <p className="mt-2 text-lg font-bold text-[#252323]">
               {incomeBreakdown[0]?.categoryName ?? '—'}
             </p>
             {incomeBreakdown[0] && (
-              <p className="text-xs text-[#777777] mt-0.5">
+              <p className="text-xs text-[#666666] mt-0.5">
                 {formatCurrency(incomeBreakdown[0].amount)} (
                 {incomeBreakdown[0].percentage}%)
               </p>
@@ -241,10 +241,10 @@ export const ReportsPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
-            <h4 className="text-sm font-semibold text-[#111111] mb-1">
+            <h4 className="text-sm font-semibold text-[#252323] mb-1">
               Month-to-Month Income Comparison
             </h4>
-            <p className="text-xs text-[#777777] mb-4">Last 6 months</p>
+            <p className="text-xs text-[#666666] mb-4">Last 6 months</p>
             {incomeTrend.every((p) => p.total === 0) ? (
               <EmptyState
                 icon={<BarChart3 className="w-5 h-5" />}
@@ -254,18 +254,18 @@ export const ReportsPage: React.FC = () => {
             ) : (
               <MonthlyTrendChart
                 data={incomeTrend}
-                color="#1B4720"
+                color="#252323"
                 label="Income"
               />
             )}
           </Card>
 
           <Card>
-            <h4 className="text-sm font-semibold text-[#111111] mb-4">
+            <h4 className="text-sm font-semibold text-[#252323] mb-4">
               Income Source Breakdown
             </h4>
             {incomeBreakdown.length === 0 ? (
-              <p className="text-sm text-[#777777] py-8 text-center">
+              <p className="text-sm text-[#666666] py-8 text-center">
                 No income data for this period.
               </p>
             ) : (
@@ -273,16 +273,16 @@ export const ReportsPage: React.FC = () => {
                 {incomeBreakdown.map((item) => (
                   <div key={item.categoryId}>
                     <div className="flex justify-between text-sm mb-1">
-                      <span className="font-medium text-[#111111]">
+                      <span className="font-medium text-[#252323]">
                         {item.categoryName}
                       </span>
-                      <span className="font-semibold text-[#111111]">
+                      <span className="font-semibold text-[#252323]">
                         {formatCurrency(item.amount)} ({item.percentage}%)
                       </span>
                     </div>
-                    <div className="h-2 bg-[#F7F8F7] rounded-full overflow-hidden">
+                    <div className="h-2 bg-[#F5F5F5] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#1B4720] rounded-full"
+                        className="h-full bg-[#252323] rounded-full"
                         style={{ width: `${Math.min(item.percentage, 100)}%` }}
                       />
                     </div>
@@ -297,7 +297,7 @@ export const ReportsPage: React.FC = () => {
       {/* EXPENSE REPORTS SECTION */}
       <section className="space-y-4 pt-2">
         <div className="flex items-center gap-2">
-          <h3 className="text-base font-semibold text-[#111111]">
+          <h3 className="text-base font-semibold text-[#252323]">
             Expense Reports
           </h3>
           <Badge variant="neutral">Independent</Badge>
@@ -305,22 +305,22 @@ export const ReportsPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Card>
-            <p className="text-xs font-medium text-[#777777]">
+            <p className="text-xs font-medium text-[#666666]">
               Total Expenses (Selected Period)
             </p>
-            <p className="mt-2 text-2xl font-bold text-[#111111]">
+            <p className="mt-2 text-2xl font-bold text-[#252323]">
               {formatCurrency(totalExpenses)}
             </p>
           </Card>
           <Card>
-            <p className="text-xs font-medium text-[#777777]">
+            <p className="text-xs font-medium text-[#666666]">
               Highest Spending Category
             </p>
-            <p className="mt-2 text-lg font-bold text-[#111111]">
+            <p className="mt-2 text-lg font-bold text-[#252323]">
               {expenseBreakdown[0]?.categoryName ?? '—'}
             </p>
             {expenseBreakdown[0] && (
-              <p className="text-xs text-[#777777] mt-0.5">
+              <p className="text-xs text-[#666666] mt-0.5">
                 {formatCurrency(expenseBreakdown[0].amount)} (
                 {expenseBreakdown[0].percentage}%)
               </p>
@@ -330,10 +330,10 @@ export const ReportsPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
-            <h4 className="text-sm font-semibold text-[#111111] mb-1">
+            <h4 className="text-sm font-semibold text-[#252323] mb-1">
               Month-to-Month Expense Comparison
             </h4>
-            <p className="text-xs text-[#777777] mb-4">Last 6 months</p>
+            <p className="text-xs text-[#666666] mb-4">Last 6 months</p>
             {expenseTrend.every((p) => p.total === 0) ? (
               <EmptyState
                 icon={<BarChart3 className="w-5 h-5" />}
@@ -343,18 +343,18 @@ export const ReportsPage: React.FC = () => {
             ) : (
               <MonthlyTrendChart
                 data={expenseTrend}
-                color="#333333"
+                color="#252323"
                 label="Expenses"
               />
             )}
           </Card>
 
           <Card>
-            <h4 className="text-sm font-semibold text-[#111111] mb-4">
+            <h4 className="text-sm font-semibold text-[#252323] mb-4">
               Expense Category Breakdown
             </h4>
             {expenseBreakdown.length === 0 ? (
-              <p className="text-sm text-[#777777] py-8 text-center">
+              <p className="text-sm text-[#666666] py-8 text-center">
                 No expense data for this period.
               </p>
             ) : (
@@ -362,16 +362,16 @@ export const ReportsPage: React.FC = () => {
                 {expenseBreakdown.map((item) => (
                   <div key={item.categoryId}>
                     <div className="flex justify-between text-sm mb-1">
-                      <span className="font-medium text-[#111111]">
+                      <span className="font-medium text-[#252323]">
                         {item.categoryName}
                       </span>
-                      <span className="font-semibold text-[#111111]">
+                      <span className="font-semibold text-[#252323]">
                         {formatCurrency(item.amount)} ({item.percentage}%)
                       </span>
                     </div>
-                    <div className="h-2 bg-[#F7F8F7] rounded-full overflow-hidden">
+                    <div className="h-2 bg-[#F5F5F5] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#333333] rounded-full"
+                        className="h-full bg-[#252323] rounded-full"
                         style={{ width: `${Math.min(item.percentage, 100)}%` }}
                       />
                     </div>

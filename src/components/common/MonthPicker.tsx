@@ -87,41 +87,41 @@ export const MonthPicker: React.FC<MonthPickerProps> = ({
         className={cn(
           'h-10 px-3.5 bg-white border rounded-[10px] inline-flex items-center gap-2.5 text-sm font-medium transition-colors',
           isOpen
-            ? 'border-[#1B4720] ring-2 ring-[#1B4720]/15 text-[#111111]'
-            : 'border-[#E5E7E5] text-[#111111] hover:bg-[#F7F8F7]'
+            ? 'border-[#252323] ring-2 ring-[#252323]/15 text-[#252323]'
+            : 'border-[#EAEAEA] text-[#252323] hover:bg-[#F5F5F5]'
         )}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
       >
-        <Calendar className="w-4 h-4 text-[#1B4720] shrink-0" />
+        <Calendar className="w-4 h-4 text-[#252323] shrink-0" />
         <span className="whitespace-nowrap">{displayLabel}</span>
         <ChevronDown
           className={cn(
-            'w-3.5 h-3.5 text-[#777777] transition-transform',
+            'w-3.5 h-3.5 text-[#666666] transition-transform',
             isOpen && 'rotate-180'
           )}
         />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-64 bg-white border border-[#E5E7E5] rounded-[12px] shadow-[0_10px_25px_-5px_rgba(17,17,17,0.12)] p-3 z-50">
+        <div className="absolute right-0 mt-2 w-64 bg-white border border-[#EAEAEA] rounded-[12px] shadow-[0_10px_25px_-5px_rgba(37,35,35,0.12)] p-3 z-50">
           {/* Year Header */}
-          <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#EFEFEF]">
+          <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#EAEAEA]">
             <button
               type="button"
               onClick={() => setViewYear((y) => y - 1)}
-              className="p-1.5 text-[#333333] hover:bg-[#F7F8F7] rounded-[8px] transition-colors"
+              className="p-1.5 text-[#252323] hover:bg-[#F5F5F5] rounded-[8px] transition-colors"
               aria-label="Previous year"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-sm font-semibold text-[#111111]">
+            <span className="text-sm font-semibold text-[#252323]">
               {viewYear}
             </span>
             <button
               type="button"
               onClick={() => setViewYear((y) => y + 1)}
-              className="p-1.5 text-[#333333] hover:bg-[#F7F8F7] rounded-[8px] transition-colors"
+              className="p-1.5 text-[#252323] hover:bg-[#F5F5F5] rounded-[8px] transition-colors"
               aria-label="Next year"
             >
               <ChevronRight className="w-4 h-4" />
@@ -142,8 +142,8 @@ export const MonthPicker: React.FC<MonthPickerProps> = ({
                   className={cn(
                     'py-2 text-xs font-medium rounded-[8px] transition-colors',
                     isSelected
-                      ? 'bg-[#1B4720] text-white'
-                      : 'text-[#333333] hover:bg-[#F7F8F7] hover:text-[#111111]'
+                      ? 'bg-[#252323] text-white'
+                      : 'text-[#252323] hover:bg-[#F5F5F5] hover:text-[#252323]'
                   )}
                 >
                   {m}
@@ -153,14 +153,14 @@ export const MonthPicker: React.FC<MonthPickerProps> = ({
           </div>
 
           {allowClear && value && (
-            <div className="mt-2.5 pt-2 border-t border-[#EFEFEF]">
+            <div className="mt-2.5 pt-2 border-t border-[#EAEAEA]">
               <button
                 type="button"
                 onClick={() => {
                   onChange('');
                   setIsOpen(false);
                 }}
-                className="w-full py-1.5 text-xs font-medium text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px] transition-colors"
+                className="w-full py-1.5 text-xs font-medium text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px] transition-colors"
               >
                 Show All Months
               </button>

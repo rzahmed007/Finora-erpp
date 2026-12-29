@@ -4,7 +4,7 @@
 html,
 body {
   background-color: #FFFFFF;
-  color: #111111;
+  color: #252323;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -37,10 +37,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D5D8D5;
+  background: #D6D6D6;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B5B9B5;
+  background: #B8B8B8;
 }

@@ -60,13 +60,13 @@ export const LoginPage: React.FC = () => {
     <div className="min-h-screen bg-white flex flex-col justify-center items-center p-4 sm:p-6">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-6">
-          <div className="w-11 h-11 rounded-[12px] bg-[#1B4720] text-white font-bold text-lg flex items-center justify-center shadow-sm">
+          <div className="w-11 h-11 rounded-[12px] bg-[#252323] text-white font-bold text-lg flex items-center justify-center shadow-sm">
             F
           </div>
-          <h1 className="mt-3 text-2xl font-bold text-[#111111] tracking-tight">
+          <h1 className="mt-3 text-2xl font-bold text-[#252323] tracking-tight">
             FINORA
           </h1>
-          <p className="mt-1 text-sm text-[#777777] text-center">
+          <p className="mt-1 text-sm text-[#666666] text-center">
             Sign in with your mobile number to manage your finances
           </p>
         </div>
@@ -80,11 +80,11 @@ export const LoginPage: React.FC = () => {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Mobile Number
               </label>
               <div className="relative flex items-center">
-                <Phone className="w-4 h-4 text-[#777777] absolute left-3" />
+                <Phone className="w-4 h-4 text-[#666666] absolute left-3" />
                 <span className="absolute left-9 text-sm font-medium text-[#556173] select-none">
                   +91
                 </span>
@@ -94,7 +94,7 @@ export const LoginPage: React.FC = () => {
                   maxLength={10}
                   placeholder="9876543210"
                   {...register('mobileNumber')}
-                  className="w-full h-10 pl-[4.25rem] pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                  className="w-full h-10 pl-[4.25rem] pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                 />
               </div>
               {errors.mobileNumber && (
@@ -106,28 +106,28 @@ export const LoginPage: React.FC = () => {
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-medium text-[#333333]">
+                <label className="block text-xs font-medium text-[#252323]">
                   Password
                 </label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-medium text-[#1B4720] hover:underline"
+                  className="text-xs font-medium text-[#252323] hover:underline"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
                   {...register('password')}
-                  className="w-full h-10 pl-9 pr-10 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                  className="w-full h-10 pl-9 pr-10 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777777] hover:text-[#111111]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] hover:text-[#252323]"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? (
@@ -148,7 +148,7 @@ export const LoginPage: React.FC = () => {
               <input
                 type="checkbox"
                 {...register('rememberMe')}
-                className="rounded border-[#D1D5DB] text-[#1B4720] focus:ring-[#1B4720]"
+                className="rounded border-[#D6D6D6] text-[#252323] focus:ring-[#252323]"
               />
               Keep me signed in
             </label>
@@ -158,11 +158,11 @@ export const LoginPage: React.FC = () => {
             </Button>
           </form>
 
-          <p className="mt-5 text-center text-xs text-[#777777]">
+          <p className="mt-5 text-center text-xs text-[#666666]">
             Don&apos;t have an account?{' '}
             <Link
               to="/register"
-              className="font-semibold text-[#1B4720] hover:underline"
+              className="font-semibold text-[#252323] hover:underline"
             >
               Create Account
             </Link>

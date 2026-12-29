@@ -121,18 +121,18 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-[#333333] mb-1.5">
-            Amount (₹) <span className="text-[#D14343]">*</span>
+          <label className="block text-xs font-medium text-[#252323] mb-1.5">
+            Amount (₹) <span className="text-[#C93B3B]">*</span>
           </label>
           <input
             type="number"
             step="any"
             placeholder="e.g. 5000"
             {...register('amount', { valueAsNumber: true })}
-            className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720] focus:ring-2 focus:ring-[#1B4720]/15"
+            className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323] focus:ring-2 focus:ring-[#252323]/15"
           />
           {errors.amount && (
-            <p className="mt-1 text-xs text-[#D14343]">
+            <p className="mt-1 text-xs text-[#C93B3B]">
               {errors.amount.message}
             </p>
           )}
@@ -140,14 +140,14 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="block text-xs font-medium text-[#333333]">
+            <label className="block text-xs font-medium text-[#252323]">
               {isIncome ? 'Income Source' : 'Expense Category'}{' '}
-              <span className="text-[#D14343]">*</span>
+              <span className="text-[#C93B3B]">*</span>
             </label>
             <button
               type="button"
               onClick={() => setIsAddingCategory((prev) => !prev)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#1B4720] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#252323] hover:underline"
             >
               <Plus className="w-3 h-3" />
               New Category
@@ -161,7 +161,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
                 placeholder={`New ${isIncome ? 'income' : 'expense'} category`}
-                className="flex-1 h-9 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                className="flex-1 h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
               />
               <Button
                 type="button"
@@ -176,7 +176,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
 
           <select
             {...register('categoryId')}
-            className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720] focus:ring-2 focus:ring-[#1B4720]/15"
+            className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323] focus:ring-2 focus:ring-[#252323]/15"
           >
             <option value="">Select a category</option>
             {filteredCategories.map((cat) => (
@@ -186,30 +186,30 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
             ))}
           </select>
           {errors.categoryId && (
-            <p className="mt-1 text-xs text-[#D14343]">
+            <p className="mt-1 text-xs text-[#C93B3B]">
               {errors.categoryId.message}
             </p>
           )}
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-[#333333] mb-1.5">
-            Date <span className="text-[#D14343]">*</span>
+          <label className="block text-xs font-medium text-[#252323] mb-1.5">
+            Date <span className="text-[#C93B3B]">*</span>
           </label>
           <input
             type="date"
             {...register('transactionDate')}
-            className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720] focus:ring-2 focus:ring-[#1B4720]/15"
+            className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323] focus:ring-2 focus:ring-[#252323]/15"
           />
           {errors.transactionDate && (
-            <p className="mt-1 text-xs text-[#D14343]">
+            <p className="mt-1 text-xs text-[#C93B3B]">
               {errors.transactionDate.message}
             </p>
           )}
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-[#333333] mb-1.5">
+          <label className="block text-xs font-medium text-[#252323] mb-1.5">
             Description <span className="text-[#A0A0A0]">(Optional)</span>
           </label>
           <input
@@ -220,10 +220,10 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
                 : 'e.g. Monthly Grocery at D-Mart'
             }
             {...register('description')}
-            className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720] focus:ring-2 focus:ring-[#1B4720]/15"
+            className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323] focus:ring-2 focus:ring-[#252323]/15"
           />
           {errors.description && (
-            <p className="mt-1 text-xs text-[#D14343]">
+            <p className="mt-1 text-xs text-[#C93B3B]">
               {errors.description.message}
             </p>
           )}

@@ -44,35 +44,35 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {/* Mobile backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#111111]/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#252323]/40 lg:hidden"
           onClick={onClose}
         />
       )}
 
       <aside
         className={cn(
-          'fixed top-0 left-0 z-50 h-screen w-64 bg-white border-r border-[#E5E7E5] flex flex-col transition-transform duration-200 ease-out lg:translate-x-0',
+          'fixed top-0 left-0 z-50 h-screen w-64 bg-white border-r border-[#EAEAEA] flex flex-col transition-transform duration-200 ease-out lg:translate-x-0',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
         {/* Brand */}
-        <div className="h-16 px-5 flex items-center justify-between border-b border-[#E5E7E5]">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#EAEAEA]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-[10px] bg-[#1B4720] flex items-center justify-center text-white font-bold text-sm">
+            <div className="w-8 h-8 rounded-[10px] bg-[#252323] flex items-center justify-center text-white font-bold text-sm">
               F
             </div>
             <div>
-              <span className="text-base font-bold tracking-tight text-[#111111] block leading-none">
+              <span className="text-base font-bold tracking-tight text-[#252323] block leading-none">
                 FINORA
               </span>
-              <span className="text-[11px] font-medium text-[#777777] mt-0.5 block">
+              <span className="text-[11px] font-medium text-[#666666] mt-0.5 block">
                 Financial Suite
               </span>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#777777] hover:text-[#111111] rounded-[10px] lg:hidden"
+            className="p-1.5 text-[#666666] hover:text-[#252323] rounded-[10px] lg:hidden"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -81,8 +81,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
         {/* Active Module Indicator */}
         <div className="px-4 pt-4 pb-2">
-          <div className="px-3 py-2 rounded-[10px] bg-[#F7F8F7] border border-[#E5E7E5] flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded-[8px] bg-[#1B4720]/10 text-[#1B4720] flex items-center justify-center">
+          <div className="px-3 py-2 rounded-[10px] bg-[#F5F5F5] border border-[#EAEAEA] flex items-center gap-2.5">
+            <div className="w-6 h-6 rounded-[8px] bg-[#252323]/10 text-[#252323] flex items-center justify-center">
               {isHome ? (
                 <Home className="w-3.5 h-3.5" />
               ) : (
@@ -90,10 +90,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               )}
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#111111] truncate">
+              <p className="text-xs font-semibold text-[#252323] truncate">
                 {isHome ? 'Home Finance' : 'Personal Finance'}
               </p>
-              <p className="text-[11px] text-[#777777] truncate">
+              <p className="text-[11px] text-[#666666] truncate">
                 {isHome ? 'Module 01 • Active' : 'Module 02 • Active'}
               </p>
             </div>
@@ -114,8 +114,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                   cn(
                     'flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-[#1B4720] text-white'
-                      : 'text-[#333333] hover:bg-[#F7F8F7] hover:text-[#111111]'
+                      ? 'bg-[#252323] text-white'
+                      : 'text-[#252323] hover:bg-[#F5F5F5] hover:text-[#252323]'
                   )
                 }
               >
@@ -127,19 +127,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </nav>
 
         {/* Footer */}
-        <div className="p-3 border-t border-[#E5E7E5] space-y-2">
+        <div className="p-3 border-t border-[#EAEAEA] space-y-2">
           <button
             type="button"
             onClick={() => {
               logout();
               navigate('/login', { replace: true });
             }}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium text-[#D14343] hover:bg-[#FDF2F2] transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium text-[#C93B3B] hover:bg-[#FDF2F2] transition-colors"
           >
             <LogOut className="w-4 h-4" />
             <span>Logout</span>
           </button>
-          <p className="px-3 text-[11px] text-[#A0A0A0]">
+          <p className="px-3 text-[11px] text-[#666666]">
             FINORA v2.0 • {isHome ? 'Home' : 'Personal'}
           </p>
         </div>

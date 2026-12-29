@@ -53,20 +53,20 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
     .slice(0, 2);
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#E5E7E5] px-4 sm:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#EAEAEA] px-4 sm:px-6 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onMenuClick}
-          className="p-2 -ml-2 text-[#333333] hover:bg-[#F7F8F7] rounded-[10px] lg:hidden"
+          className="p-2 -ml-2 text-[#252323] hover:bg-[#F5F5F5] rounded-[10px] lg:hidden"
           aria-label="Open navigation"
         >
           <Menu className="w-5 h-5" />
         </button>
         <div className="min-w-0">
-          <h1 className="text-base sm:text-lg font-semibold text-[#111111] truncate">
+          <h1 className="text-base sm:text-lg font-semibold text-[#252323] truncate">
             {meta.title}
           </h1>
-          <p className="text-xs text-[#777777] hidden sm:block truncate">
+          <p className="text-xs text-[#666666] hidden sm:block truncate">
             {dynamicBreadcrumb}
           </p>
         </div>
@@ -74,14 +74,14 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
       <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
         {/* Module Switcher */}
-        <div className="inline-flex items-center p-0.5 bg-[#F7F8F7] border border-[#EAEAEA] rounded-[10px]">
+        <div className="inline-flex items-center p-0.5 bg-[#F5F5F5] border border-[#EAEAEA] rounded-[10px]">
           <button
             type="button"
             onClick={() => setActiveModule('home')}
             className={`px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-[8px] transition-colors ${
               activeModule === 'home'
-                ? 'bg-[#1B4720] text-white'
-                : 'text-[#777777] hover:text-[#111111]'
+                ? 'bg-[#252323] text-white'
+                : 'text-[#666666] hover:text-[#252323]'
             }`}
           >
             Home
@@ -97,23 +97,23 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
             }
             className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-[8px] transition-colors ${
               !hasPersonalAccess
-                ? 'text-[#9CA3AF] cursor-not-allowed'
+                ? 'text-[#D6D6D6] cursor-not-allowed'
                 : activeModule === 'personal'
-                ? 'bg-[#1B4720] text-white'
-                : 'text-[#777777] hover:text-[#111111]'
+                ? 'bg-[#252323] text-white'
+                : 'text-[#666666] hover:text-[#252323]'
             }`}
           >
             {!hasPersonalAccess && <Lock className="w-3 h-3" />}
             Personal
           </button>
         </div>
-        <span className="hidden md:inline-block text-xs font-medium text-[#777777] bg-[#F7F8F7] px-3 py-1.5 rounded-[10px] border border-[#E5E7E5]">
+        <span className="hidden md:inline-block text-xs font-medium text-[#666666] bg-[#F5F5F5] px-3 py-1.5 rounded-[10px] border border-[#EAEAEA]">
           {todayFormatted}
         </span>
 
         <button
           type="button"
-          className="relative p-2 text-[#333333] hover:bg-[#F7F8F7] rounded-[10px] border border-transparent hover:border-[#E5E7E5] transition-colors"
+          className="relative p-2 text-[#252323] hover:bg-[#F5F5F5] rounded-[10px] border border-transparent hover:border-[#EAEAEA] transition-colors"
           aria-label="Notifications"
           title="No new notifications"
         >
@@ -122,25 +122,25 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
         <Link
           to="/profile"
-          className="flex items-center gap-2.5 pl-2 border-l border-[#E5E7E5] hover:opacity-80 transition-opacity"
+          className="flex items-center gap-2.5 pl-2 border-l border-[#EAEAEA] hover:opacity-80 transition-opacity"
           title="View My Profile"
         >
           {settings.avatarUrl ? (
             <img
               src={settings.avatarUrl}
               alt={settings.profileName}
-              className="w-8 h-8 rounded-[10px] object-cover border border-[#E5E7E5]"
+              className="w-8 h-8 rounded-[10px] object-cover border border-[#EAEAEA]"
             />
           ) : (
-            <div className="w-8 h-8 rounded-[10px] bg-[#1B4720] text-white text-xs font-semibold flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-[#252323] text-white text-xs font-semibold flex items-center justify-center">
               {initials || 'HU'}
             </div>
           )}
           <div className="hidden sm:block text-left">
-            <p className="text-xs font-semibold text-[#111111] leading-tight">
+            <p className="text-xs font-semibold text-[#252323] leading-tight">
               {settings.profileName}
             </p>
-            <p className="text-[11px] text-[#777777] leading-tight">
+            <p className="text-[11px] text-[#666666] leading-tight">
               {settings.householdName}
             </p>
           </div>

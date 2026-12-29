@@ -34,8 +34,8 @@ export const MobileBottomNav: React.FC = () => {
               cn(
                 'flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-[10px] text-[11px] font-medium transition-all min-w-[58px] min-h-[48px]',
                 isActive
-                  ? 'text-[#1B4720] bg-[#F2F7F3] font-semibold'
-                  : 'text-[#666666] hover:text-[#111111] active:scale-95'
+                  ? 'text-[#252323] bg-[#F5F5F5] font-semibold'
+                  : 'text-[#666666] hover:text-[#252323] active:scale-95'
               )
             }
           >

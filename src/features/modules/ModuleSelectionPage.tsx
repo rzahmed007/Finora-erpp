@@ -27,22 +27,22 @@ export const ModuleSelectionPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8F7] flex flex-col justify-center items-center p-4 sm:p-6">
+    <div className="min-h-screen bg-[#F5F5F5] flex flex-col justify-center items-center p-4 sm:p-6">
       <div className="w-full max-w-3xl">
         {/* Top bar */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-[10px] bg-[#1B4720] text-white font-bold text-base flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[10px] bg-[#252323] text-white font-bold text-base flex items-center justify-center">
               F
             </div>
-            <span className="text-lg font-bold text-[#111111] tracking-tight">
+            <span className="text-lg font-bold text-[#252323] tracking-tight">
               FINORA
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-[#777777] hidden sm:inline">
-              Signed in as <strong className="text-[#111111]">{user?.fullName}</strong>
+            <span className="text-xs text-[#666666] hidden sm:inline">
+              Signed in as <strong className="text-[#252323]">{user?.fullName}</strong>
             </span>
             <Button
               variant="outline"
@@ -60,10 +60,10 @@ export const ModuleSelectionPage: React.FC = () => {
 
         {/* Title */}
         <div className="text-center mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#252323] tracking-tight">
             Welcome to Finora
           </h1>
-          <p className="mt-2 text-sm text-[#777777]">
+          <p className="mt-2 text-sm text-[#666666]">
             Choose how you want to manage your finances. Both modules are
             completely independent.
           </p>
@@ -74,14 +74,14 @@ export const ModuleSelectionPage: React.FC = () => {
           {/* Card 1 — Home Finance */}
           <Card
             padding="lg"
-            className="flex flex-col justify-between hover:border-[#1B4720]/40 transition-colors"
+            className="flex flex-col justify-between hover:border-[#252323]/40 transition-colors"
           >
             <div>
-              <div className="w-12 h-12 rounded-[12px] bg-[#F2F7F3] text-[#1B4720] flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-[12px] bg-[#F5F5F5] text-[#252323] flex items-center justify-center mb-4">
                 <Home className="w-6 h-6" />
               </div>
-              <h2 className="text-lg font-bold text-[#111111]">Home Finance</h2>
-              <p className="mt-2 text-sm text-[#777777] leading-relaxed">
+              <h2 className="text-lg font-bold text-[#252323]">Home Finance</h2>
+              <p className="mt-2 text-sm text-[#666666] leading-relaxed">
                 Manage household income, expenses and financial activities.
               </p>
             </div>
@@ -102,8 +102,8 @@ export const ModuleSelectionPage: React.FC = () => {
             padding="lg"
             className={`flex flex-col justify-between transition-colors ${
               hasPersonalAccess
-                ? 'hover:border-[#1B4720]/40'
-                : 'opacity-90 border-[#E5E7EB]'
+                ? 'hover:border-[#252323]/40'
+                : 'opacity-90 border-[#EAEAEA]'
             }`}
           >
             <div>
@@ -111,7 +111,7 @@ export const ModuleSelectionPage: React.FC = () => {
                 <div
                   className={`w-12 h-12 rounded-[12px] flex items-center justify-center ${
                     hasPersonalAccess
-                      ? 'bg-[#F2F7F3] text-[#1B4720]'
+                      ? 'bg-[#F5F5F5] text-[#252323]'
                       : 'bg-[#F3F4F6] text-[#6B7280]'
                   }`}
                 >
@@ -128,16 +128,16 @@ export const ModuleSelectionPage: React.FC = () => {
                   </span>
                 )}
               </div>
-              <h2 className="text-lg font-bold text-[#111111]">
+              <h2 className="text-lg font-bold text-[#252323]">
                 Personal Finance
               </h2>
-              <p className="mt-2 text-sm text-[#777777] leading-relaxed">
+              <p className="mt-2 text-sm text-[#666666] leading-relaxed">
                 {hasPersonalAccess
                   ? 'Manage your personal income, spending and financial activities.'
                   : 'Personal Finance access requires administrator approval.'}
               </p>
               {!hasPersonalAccess && requestSent && (
-                <p className="mt-2 text-xs text-[#1B4720] bg-[#F2F7F3] p-2.5 rounded-[8px]">
+                <p className="mt-2 text-xs text-[#252323] bg-[#F5F5F5] p-2.5 rounded-[8px]">
                   Access request noted. Please contact your administrator with
                   your registered mobile number ({user?.mobileNumber || user?.id})
                   to enable Personal Finance.

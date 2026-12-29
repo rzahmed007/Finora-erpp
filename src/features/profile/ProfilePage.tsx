@@ -179,10 +179,10 @@ export const ProfilePage: React.FC = () => {
     <div className="space-y-6 max-w-5xl">
       {/* Page Header */}
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
           My Profile
         </h2>
-        <p className="text-sm text-[#777777]">
+        <p className="text-sm text-[#666666]">
           Manage your personal information and account preferences.
         </p>
       </div>
@@ -192,8 +192,8 @@ export const ProfilePage: React.FC = () => {
         <div
           className={`px-4 py-3 rounded-[10px] border text-sm flex items-center gap-2 ${
             feedback.type === 'success'
-              ? 'bg-[#F2F7F3] border-[#1B4720]/20 text-[#1B4720]'
-              : 'bg-[#FDF2F2] border-[#D14343]/20 text-[#D14343]'
+              ? 'bg-[#F5F5F5] border-[#252323]/20 text-[#252323]'
+              : 'bg-[#FDF2F2] border-[#C93B3B]/20 text-[#C93B3B]'
           }`}
         >
           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -210,10 +210,10 @@ export const ProfilePage: React.FC = () => {
                 <img
                   src={settings.avatarUrl}
                   alt={settings.profileName}
-                  className="w-20 h-20 rounded-[14px] object-cover border border-[#E5E7E5]"
+                  className="w-20 h-20 rounded-[14px] object-cover border border-[#EAEAEA]"
                 />
               ) : (
-                <div className="w-20 h-20 rounded-[14px] bg-[#1B4720] text-white text-2xl font-bold flex items-center justify-center">
+                <div className="w-20 h-20 rounded-[14px] bg-[#252323] text-white text-2xl font-bold flex items-center justify-center">
                   {initials || 'HU'}
                 </div>
               )}
@@ -221,7 +221,7 @@ export const ProfilePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-[8px] bg-white border border-[#E5E7E5] text-[#111111] hover:bg-[#F7F8F7] flex items-center justify-center shadow-sm"
+                className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-[8px] bg-white border border-[#EAEAEA] text-[#252323] hover:bg-[#F5F5F5] flex items-center justify-center shadow-sm"
                 title="Upload profile picture"
                 aria-label="Upload profile picture"
               >
@@ -238,12 +238,12 @@ export const ProfilePage: React.FC = () => {
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-lg font-bold text-[#111111] truncate">
+                <h3 className="text-lg font-bold text-[#252323] truncate">
                   {settings.profileName}
                 </h3>
                 <Badge variant="income">Active</Badge>
               </div>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#777777]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#666666]">
                 <span className="inline-flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5" />
                   {settings.profileEmail || 'No email added'}
@@ -257,7 +257,7 @@ export const ProfilePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRemoveAvatar}
-                  className="mt-2 inline-flex items-center gap-1 text-xs text-[#D14343] hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-xs text-[#C93B3B] hover:underline"
                 >
                   <Trash2 className="w-3 h-3" />
                   Remove photo
@@ -284,8 +284,8 @@ export const ProfilePage: React.FC = () => {
         <Card className="lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <UserIcon className="w-4 h-4 text-[#1B4720]" />
-              <h3 className="text-base font-semibold text-[#111111]">
+              <UserIcon className="w-4 h-4 text-[#252323]" />
+              <h3 className="text-base font-semibold text-[#252323]">
                 Personal Information
               </h3>
             </div>
@@ -297,24 +297,24 @@ export const ProfilePage: React.FC = () => {
           <form onSubmit={handleSubmit(onSaveProfile)} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
-                  Full Name <span className="text-[#D14343]">*</span>
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
+                  Full Name <span className="text-[#C93B3B]">*</span>
                 </label>
                 <input
                   type="text"
                   disabled={!isEditing}
                   {...register('profileName')}
-                  className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] disabled:bg-[#F7F8F7] disabled:text-[#333333] focus:outline-none focus:border-[#1B4720]"
+                  className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] disabled:bg-[#F5F5F5] disabled:text-[#252323] focus:outline-none focus:border-[#252323]"
                 />
                 {errors.profileName && (
-                  <p className="mt-1 text-xs text-[#D14343]">
+                  <p className="mt-1 text-xs text-[#C93B3B]">
                     {errors.profileName.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -322,17 +322,17 @@ export const ProfilePage: React.FC = () => {
                   disabled={!isEditing}
                   placeholder="name@example.com"
                   {...register('profileEmail')}
-                  className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] disabled:bg-[#F7F8F7] disabled:text-[#333333] focus:outline-none focus:border-[#1B4720]"
+                  className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] disabled:bg-[#F5F5F5] disabled:text-[#252323] focus:outline-none focus:border-[#252323]"
                 />
                 {errors.profileEmail && (
-                  <p className="mt-1 text-xs text-[#D14343]">
+                  <p className="mt-1 text-xs text-[#C93B3B]">
                     {errors.profileEmail.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Mobile Number
                 </label>
                 <input
@@ -340,35 +340,35 @@ export const ProfilePage: React.FC = () => {
                   disabled={!isEditing}
                   placeholder="+91 98765 43210"
                   {...register('mobileNumber')}
-                  className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] disabled:bg-[#F7F8F7] disabled:text-[#333333] focus:outline-none focus:border-[#1B4720]"
+                  className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] disabled:bg-[#F5F5F5] disabled:text-[#252323] focus:outline-none focus:border-[#252323]"
                 />
                 {errors.mobileNumber && (
-                  <p className="mt-1 text-xs text-[#D14343]">
+                  <p className="mt-1 text-xs text-[#C93B3B]">
                     {errors.mobileNumber.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Date of Birth <span className="text-[#A0A0A0]">(Optional)</span>
                 </label>
                 <input
                   type="date"
                   disabled={!isEditing}
                   {...register('dateOfBirth')}
-                  className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] disabled:bg-[#F7F8F7] disabled:text-[#333333] focus:outline-none focus:border-[#1B4720]"
+                  className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] disabled:bg-[#F5F5F5] disabled:text-[#252323] focus:outline-none focus:border-[#252323]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Gender <span className="text-[#A0A0A0]">(Optional)</span>
                 </label>
                 <select
                   disabled={!isEditing}
                   {...register('gender')}
-                  className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] disabled:bg-[#F7F8F7] disabled:text-[#333333] focus:outline-none focus:border-[#1B4720]"
+                  className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] disabled:bg-[#F5F5F5] disabled:text-[#252323] focus:outline-none focus:border-[#252323]"
                 >
                   <option value="">Prefer not to specify</option>
                   <option value="male">Male</option>
@@ -397,27 +397,27 @@ export const ProfilePage: React.FC = () => {
         {/* C. Account Information */}
         <Card>
           <div className="flex items-center gap-2 mb-4">
-            <ShieldCheck className="w-4 h-4 text-[#1B4720]" />
-            <h3 className="text-base font-semibold text-[#111111]">
+            <ShieldCheck className="w-4 h-4 text-[#252323]" />
+            <h3 className="text-base font-semibold text-[#252323]">
               Account Information
             </h3>
           </div>
 
           <div className="space-y-3 text-sm">
             <div className="py-2 border-b border-[#EFEFEF] flex justify-between gap-2">
-              <span className="text-[#777777]">Account Type</span>
-              <span className="font-medium text-[#111111]">
+              <span className="text-[#666666]">Account Type</span>
+              <span className="font-medium text-[#252323]">
                 Local Workspace
               </span>
             </div>
             <div className="py-2 border-b border-[#EFEFEF] flex justify-between gap-2">
-              <span className="text-[#777777]">Active Module</span>
+              <span className="text-[#666666]">Active Module</span>
               <Badge variant="income">Home Finance</Badge>
             </div>
             {settings.accountCreatedAt && (
               <div className="py-2 flex justify-between gap-2">
-                <span className="text-[#777777]">Created On</span>
-                <span className="font-medium text-[#111111]">
+                <span className="text-[#666666]">Created On</span>
+                <span className="font-medium text-[#252323]">
                   {formatDate(
                     settings.accountCreatedAt.slice(0, 10),
                     settings.dateFormat
@@ -432,24 +432,24 @@ export const ProfilePage: React.FC = () => {
       {/* D. Preferences & E. Security */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
-          <h3 className="text-base font-semibold text-[#111111] mb-4">
+          <h3 className="text-base font-semibold text-[#252323] mb-4">
             Preferences
           </h3>
           <form onSubmit={handleSavePreferences} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Preferred Currency
               </label>
               <input
                 type="text"
                 value="Indian Rupee (₹)"
                 disabled
-                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] text-[#777777] border border-[#E5E7E5] rounded-[10px]"
+                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] text-[#666666] border border-[#EAEAEA] rounded-[10px]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Date Format
               </label>
               <select
@@ -457,7 +457,7 @@ export const ProfilePage: React.FC = () => {
                 onChange={(e) =>
                   setDateFormat(e.target.value as UserSettings['dateFormat'])
                 }
-                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
               >
                 <option value="dd MMM yyyy">27 Dec 2026</option>
                 <option value="dd/MM/yyyy">27/12/2026</option>
@@ -466,14 +466,14 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Theme Preference
               </label>
               <input
                 type="text"
                 value="Light (Finora Minimal)"
                 disabled
-                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] text-[#777777] border border-[#E5E7E5] rounded-[10px]"
+                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] text-[#666666] border border-[#EAEAEA] rounded-[10px]"
               />
             </div>
 
@@ -486,15 +486,15 @@ export const ProfilePage: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Lock className="w-4 h-4 text-[#1B4720]" />
-              <h3 className="text-base font-semibold text-[#111111]">
+              <Lock className="w-4 h-4 text-[#252323]" />
+              <h3 className="text-base font-semibold text-[#252323]">
                 Security
               </h3>
             </div>
             <Badge variant="neutral">Local Mode</Badge>
           </div>
 
-          <p className="text-xs text-[#777777] mb-4 leading-relaxed">
+          <p className="text-xs text-[#666666] mb-4 leading-relaxed">
             Password management will be enabled once backend authentication
             (JWT) is connected. Your data is currently stored locally in your
             browser.
@@ -502,25 +502,25 @@ export const ProfilePage: React.FC = () => {
 
           <div className="space-y-3 opacity-60 pointer-events-none">
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1">
+              <label className="block text-xs font-medium text-[#252323] mb-1">
                 Current Password
               </label>
               <input
                 type="password"
                 disabled
                 placeholder="••••••••"
-                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] border border-[#E5E7E5] rounded-[10px]"
+                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] border border-[#EAEAEA] rounded-[10px]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1">
+              <label className="block text-xs font-medium text-[#252323] mb-1">
                 New Password
               </label>
               <input
                 type="password"
                 disabled
                 placeholder="••••••••"
-                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] border border-[#E5E7E5] rounded-[10px]"
+                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] border border-[#EAEAEA] rounded-[10px]"
               />
             </div>
             <Button type="button" variant="outline" disabled>

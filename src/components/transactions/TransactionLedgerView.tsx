@@ -130,10 +130,10 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
             {title}
           </h2>
-          <p className="text-sm text-[#777777]">{subtitle}</p>
+          <p className="text-sm text-[#666666]">{subtitle}</p>
         </div>
         <Button
           onClick={() => {
@@ -149,31 +149,31 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card>
-          <p className="text-xs font-medium text-[#777777]">
+          <p className="text-xs font-medium text-[#666666]">
             {summaryTotalLabel}
           </p>
-          <p className="mt-2 text-2xl font-bold text-[#111111]">
+          <p className="mt-2 text-2xl font-bold text-[#252323]">
             {formatCurrency(monthTotal)}
           </p>
         </Card>
         <Card>
-          <p className="text-xs font-medium text-[#777777]">
+          <p className="text-xs font-medium text-[#666666]">
             {summaryTopLabel}
           </p>
-          <p className="mt-2 text-lg font-bold text-[#111111] truncate">
+          <p className="mt-2 text-lg font-bold text-[#252323] truncate">
             {topCategory ? topCategory.categoryName : '—'}
           </p>
           {topCategory && (
-            <p className="text-xs text-[#777777] mt-0.5">
+            <p className="text-xs text-[#666666] mt-0.5">
               {formatCurrency(topCategory.amount)} ({topCategory.percentage}%)
             </p>
           )}
         </Card>
         <Card>
-          <p className="text-xs font-medium text-[#777777]">
+          <p className="text-xs font-medium text-[#666666]">
             {summaryCountLabel}
           </p>
-          <p className="mt-2 text-2xl font-bold text-[#111111]">
+          <p className="mt-2 text-2xl font-bold text-[#252323]">
             {monthTransactions.length}
           </p>
         </Card>
@@ -181,15 +181,15 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
 
       {/* Filters & Table */}
       <Card padding="none">
-        <div className="p-4 border-b border-[#E5E7E5] flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+        <div className="p-4 border-b border-[#EAEAEA] flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by description or category..."
-              className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
             />
           </div>
 
@@ -197,7 +197,7 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="h-9 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              className="h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
               aria-label="Filter by category"
             >
               <option value="all">All Categories</option>
@@ -216,11 +216,11 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
             />
 
             <div className="inline-flex items-center gap-1.5">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#777777]" />
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#666666]" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="h-9 px-2.5 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                className="h-9 px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
                 aria-label="Sort transactions"
               >
                 <option value="date_desc">Newest First</option>
@@ -268,7 +268,7 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E5E7E5] bg-[#F7F8F7]/60 text-[11px] font-semibold uppercase tracking-wider text-[#777777]">
+                <tr className="border-b border-[#EAEAEA] bg-[#F5F5F5]/60 text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
                   <th className="py-3 px-5">{categoryColumnLabel}</th>
                   <th className="py-3 px-4">{nameColumnLabel}</th>
                   <th className="py-3 px-4">Date</th>
@@ -278,21 +278,21 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
               </thead>
               <tbody className="divide-y divide-[#EFEFEF] text-sm">
                 {filteredTransactions.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-[#F7F8F7]/60">
+                  <tr key={tx.id} className="hover:bg-[#F5F5F5]/60">
                     <td className="py-3 px-5">
                       <Badge variant={type === 'income' ? 'income' : 'neutral'}>
                         {getCategoryName(tx.categoryId)}
                       </Badge>
                     </td>
-                    <td className="py-3 px-4 text-[#111111] font-medium max-w-[260px] truncate">
+                    <td className="py-3 px-4 text-[#252323] font-medium max-w-[260px] truncate">
                       {tx.description || '—'}
                     </td>
-                    <td className="py-3 px-4 text-[#777777] whitespace-nowrap">
+                    <td className="py-3 px-4 text-[#666666] whitespace-nowrap">
                       {formatDate(tx.transactionDate, settings.dateFormat)}
                     </td>
                     <td
                       className={`py-3 px-4 text-right font-semibold whitespace-nowrap ${
-                        type === 'income' ? 'text-[#1B4720]' : 'text-[#111111]'
+                        type === 'income' ? 'text-[#1E7E45]' : 'text-[#252323]'
                       }`}
                     >
                       {formatCurrency(tx.amount)}
@@ -301,7 +301,7 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
                       <div className="inline-flex items-center gap-1">
                         <button
                           onClick={() => setViewingTx(tx)}
-                          className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px]"
+                          className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
                           aria-label="View details"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -311,14 +311,14 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
                             setEditingTx(tx);
                             setModalOpen(true);
                           }}
-                          className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px]"
+                          className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
                           aria-label="Edit"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => setDeletingTx(tx)}
-                          className="p-1.5 text-[#777777] hover:text-[#D14343] hover:bg-[#FDF2F2] rounded-[8px]"
+                          className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
                           aria-label="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -351,26 +351,26 @@ export const TransactionLedgerView: React.FC<TransactionLedgerViewProps> = ({
         {viewingTx && (
           <div className="space-y-3 text-sm">
             <div className="flex justify-between py-2 border-b border-[#EFEFEF]">
-              <span className="text-[#777777]">Amount</span>
-              <span className="font-bold text-[#111111]">
+              <span className="text-[#666666]">Amount</span>
+              <span className="font-bold text-[#252323]">
                 {formatCurrency(viewingTx.amount)}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-[#EFEFEF]">
-              <span className="text-[#777777]">{categoryColumnLabel}</span>
-              <span className="font-medium text-[#111111]">
+              <span className="text-[#666666]">{categoryColumnLabel}</span>
+              <span className="font-medium text-[#252323]">
                 {getCategoryName(viewingTx.categoryId)}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-[#EFEFEF]">
-              <span className="text-[#777777]">Date</span>
-              <span className="text-[#111111]">
+              <span className="text-[#666666]">Date</span>
+              <span className="text-[#252323]">
                 {formatDate(viewingTx.transactionDate, settings.dateFormat)}
               </span>
             </div>
             <div className="py-2">
-              <span className="text-[#777777] block mb-1">Description</span>
-              <p className="text-[#111111]">
+              <span className="text-[#666666] block mb-1">Description</span>
+              <p className="text-[#252323]">
                 {viewingTx.description || 'No description provided'}
               </p>
             </div>

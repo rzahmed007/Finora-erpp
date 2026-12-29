@@ -29,15 +29,15 @@ export const MonthlyTrendChart: React.FC<MonthlyTrendChartProps> = ({
           data={data}
           margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="#EFEFEF" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#EAEAEA" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fill: '#777777', fontSize: 12 }}
-            axisLine={{ stroke: '#E5E7E5' }}
+            tick={{ fill: '#666666', fontSize: 12 }}
+            axisLine={{ stroke: '#EAEAEA' }}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: '#777777', fontSize: 12 }}
+            tick={{ fill: '#666666', fontSize: 12 }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(val) =>
@@ -46,13 +46,13 @@ export const MonthlyTrendChart: React.FC<MonthlyTrendChartProps> = ({
             width={52}
           />
           <Tooltip
-            cursor={{ fill: '#F7F8F7' }}
+            cursor={{ fill: '#F5F5F5' }}
             contentStyle={{
               backgroundColor: '#FFFFFF',
-              border: '1px solid #E5E7E5',
+              border: '1px solid #EAEAEA',
               borderRadius: '10px',
               fontSize: '12px',
-              boxShadow: '0 4px 12px rgba(17,17,17,0.08)',
+              boxShadow: '0 4px 12px rgba(37,35,35,0.08)',
             }}
             formatter={(value) => [formatCurrency(Number(value ?? 0)), label]}
           />

@@ -88,19 +88,19 @@ export const DashboardPage: React.FC = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1B4720] bg-[#F2F7F3] px-2.5 py-0.5 rounded-[10px] border border-[#1B4720]/15">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#252323] bg-[#F5F5F5] px-2.5 py-0.5 rounded-[10px] border border-[#252323]/15">
               {moduleLabel}
             </span>
-            <span className="text-xs text-[#777777]">
+            <span className="text-xs text-[#666666]">
               {format(new Date(), 'dd MMM yyyy')}
             </span>
           </div>
-          <h2 className="mt-1.5 text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+          <h2 className="mt-1.5 text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
             Welcome back, {settings.profileName.split(' ')[0]}
           </h2>
-          <p className="text-sm text-[#777777]">
+          <p className="text-sm text-[#666666]">
             Independent overview of household income and expenses for{' '}
-            <span className="font-medium text-[#333333]">
+            <span className="font-medium text-[#252323]">
               {formatMonthLabel(selectedMonth)}
             </span>
           </p>
@@ -125,14 +125,14 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-medium text-[#777777]">
+              <p className="text-xs font-medium text-[#666666]">
                 {isHome ? 'Total Home Income' : 'Total Personal Income'}
               </p>
-              <p className="mt-2 text-2xl font-bold text-[#111111] tracking-tight">
+              <p className="mt-2 text-2xl font-bold text-[#252323] tracking-tight">
                 {formatCurrency(summary.totalIncome)}
               </p>
             </div>
-            <div className="w-10 h-10 rounded-[10px] bg-[#F2F7F3] text-[#1B4720] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[10px] bg-[#F5F5F5] text-[#252323] flex items-center justify-center">
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
@@ -140,8 +140,8 @@ export const DashboardPage: React.FC = () => {
             <span
               className={`inline-flex items-center gap-0.5 font-medium ${
                 summary.incomeChangePercent >= 0
-                  ? 'text-[#1B4720]'
-                  : 'text-[#D14343]'
+                  ? 'text-[#252323]'
+                  : 'text-[#C93B3B]'
               }`}
             >
               {summary.incomeChangePercent >= 0 ? (
@@ -151,7 +151,7 @@ export const DashboardPage: React.FC = () => {
               )}
               {Math.abs(summary.incomeChangePercent)}%
             </span>
-            <span className="text-[#777777]">vs previous month</span>
+            <span className="text-[#666666]">vs previous month</span>
           </div>
         </Card>
 
@@ -159,14 +159,14 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-medium text-[#777777]">
+              <p className="text-xs font-medium text-[#666666]">
                 {isHome ? 'Total Home Expenses' : 'Total Personal Expenses'}
               </p>
-              <p className="mt-2 text-2xl font-bold text-[#111111] tracking-tight">
+              <p className="mt-2 text-2xl font-bold text-[#252323] tracking-tight">
                 {formatCurrency(summary.totalExpenses)}
               </p>
             </div>
-            <div className="w-10 h-10 rounded-[10px] bg-[#FDF2F2] text-[#D14343] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[10px] bg-[#FDF2F2] text-[#C93B3B] flex items-center justify-center">
               <TrendingDown className="w-5 h-5" />
             </div>
           </div>
@@ -174,8 +174,8 @@ export const DashboardPage: React.FC = () => {
             <span
               className={`inline-flex items-center gap-0.5 font-medium ${
                 summary.expenseChangePercent <= 0
-                  ? 'text-[#1B4720]'
-                  : 'text-[#D14343]'
+                  ? 'text-[#252323]'
+                  : 'text-[#C93B3B]'
               }`}
             >
               {summary.expenseChangePercent >= 0 ? (
@@ -185,7 +185,7 @@ export const DashboardPage: React.FC = () => {
               )}
               {Math.abs(summary.expenseChangePercent)}%
             </span>
-            <span className="text-[#777777]">vs previous month</span>
+            <span className="text-[#666666]">vs previous month</span>
           </div>
         </Card>
 
@@ -193,24 +193,24 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-start justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#777777]">
+              <p className="text-xs font-medium text-[#666666]">
                 Top Income Source
               </p>
-              <p className="mt-2 text-lg font-bold text-[#111111] truncate">
+              <p className="mt-2 text-lg font-bold text-[#252323] truncate">
                 {summary.topIncomeSource?.categoryName ?? 'No income yet'}
               </p>
             </div>
-            <div className="w-10 h-10 rounded-[10px] bg-[#F2F7F3] text-[#1B4720] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-[10px] bg-[#F5F5F5] text-[#252323] flex items-center justify-center shrink-0">
               <Award className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#111111]">
+            <span className="font-semibold text-[#252323]">
               {summary.topIncomeSource
                 ? formatCurrency(summary.topIncomeSource.amount)
                 : '₹0'}
             </span>
-            <span className="text-[#777777]">
+            <span className="text-[#666666]">
               {summary.topIncomeSource
                 ? `${summary.topIncomeSource.percentage}% of income`
                 : '0%'}
@@ -222,24 +222,24 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-start justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#777777]">
+              <p className="text-xs font-medium text-[#666666]">
                 Top Spending Category
               </p>
-              <p className="mt-2 text-lg font-bold text-[#111111] truncate">
+              <p className="mt-2 text-lg font-bold text-[#252323] truncate">
                 {summary.topSpendingCategory?.categoryName ?? 'No expenses yet'}
               </p>
             </div>
-            <div className="w-10 h-10 rounded-[10px] bg-[#F7F8F7] text-[#333333] border border-[#E5E7E5] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-[10px] bg-[#F5F5F5] text-[#252323] border border-[#EAEAEA] flex items-center justify-center shrink-0">
               <ShoppingBag className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#111111]">
+            <span className="font-semibold text-[#252323]">
               {summary.topSpendingCategory
                 ? formatCurrency(summary.topSpendingCategory.amount)
                 : '₹0'}
             </span>
-            <span className="text-[#777777]">
+            <span className="text-[#666666]">
               {summary.topSpendingCategory
                 ? `${summary.topSpendingCategory.percentage}% of expenses`
                 : '0%'}
@@ -253,10 +253,10 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-semibold text-[#111111]">
+              <h3 className="text-base font-semibold text-[#252323]">
                 Monthly Income Overview
               </h3>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-[#666666]">
                 6-month household income trend
               </p>
             </div>
@@ -277,7 +277,7 @@ export const DashboardPage: React.FC = () => {
           ) : (
             <MonthlyTrendChart
               data={incomeTrend}
-              color="#1B4720"
+              color="#252323"
               label="Income"
             />
           )}
@@ -286,10 +286,10 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-semibold text-[#111111]">
+              <h3 className="text-base font-semibold text-[#252323]">
                 Monthly Expense Overview
               </h3>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-[#666666]">
                 6-month household expense trend
               </p>
             </div>
@@ -314,7 +314,7 @@ export const DashboardPage: React.FC = () => {
           ) : (
             <MonthlyTrendChart
               data={expenseTrend}
-              color="#333333"
+              color="#252323"
               label="Expenses"
             />
           )}
@@ -327,10 +327,10 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-semibold text-[#111111]">
+              <h3 className="text-base font-semibold text-[#252323]">
                 Income Sources
               </h3>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-[#666666]">
                 {formatMonthLabel(selectedMonth)} breakdown
               </p>
             </div>
@@ -354,21 +354,21 @@ export const DashboardPage: React.FC = () => {
               {summary.incomeBreakdown.map((item) => (
                 <div key={item.categoryId}>
                   <div className="flex items-center justify-between text-sm mb-1">
-                    <span className="font-medium text-[#111111]">
+                    <span className="font-medium text-[#252323]">
                       {item.categoryName}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#111111]">
+                      <span className="font-semibold text-[#252323]">
                         {formatCurrency(item.amount)}
                       </span>
-                      <span className="text-xs text-[#777777] w-11 text-right">
+                      <span className="text-xs text-[#666666] w-11 text-right">
                         {item.percentage}%
                       </span>
                     </div>
                   </div>
-                  <div className="h-2 w-full bg-[#F7F8F7] rounded-full overflow-hidden">
+                  <div className="h-2 w-full bg-[#F5F5F5] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#1B4720] rounded-full"
+                      className="h-full bg-[#252323] rounded-full"
                       style={{ width: `${Math.min(item.percentage, 100)}%` }}
                     />
                   </div>
@@ -382,10 +382,10 @@ export const DashboardPage: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-semibold text-[#111111]">
+              <h3 className="text-base font-semibold text-[#252323]">
                 Expense Categories
               </h3>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-[#666666]">
                 {formatMonthLabel(selectedMonth)} breakdown
               </p>
             </div>
@@ -409,21 +409,21 @@ export const DashboardPage: React.FC = () => {
               {summary.expenseBreakdown.map((item) => (
                 <div key={item.categoryId}>
                   <div className="flex items-center justify-between text-sm mb-1">
-                    <span className="font-medium text-[#111111]">
+                    <span className="font-medium text-[#252323]">
                       {item.categoryName}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#111111]">
+                      <span className="font-semibold text-[#252323]">
                         {formatCurrency(item.amount)}
                       </span>
-                      <span className="text-xs text-[#777777] w-11 text-right">
+                      <span className="text-xs text-[#666666] w-11 text-right">
                         {item.percentage}%
                       </span>
                     </div>
                   </div>
-                  <div className="h-2 w-full bg-[#F7F8F7] rounded-full overflow-hidden">
+                  <div className="h-2 w-full bg-[#F5F5F5] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#333333] rounded-full"
+                      className="h-full bg-[#252323] rounded-full"
                       style={{ width: `${Math.min(item.percentage, 100)}%` }}
                     />
                   </div>
@@ -437,12 +437,12 @@ export const DashboardPage: React.FC = () => {
       {/* Recent Transactions & Quick Actions */}
       <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
         <Card className="xl:col-span-3" padding="none">
-          <div className="px-5 py-4 border-b border-[#E5E7E5] flex items-center justify-between">
+          <div className="px-5 py-4 border-b border-[#EAEAEA] flex items-center justify-between">
             <div>
-              <h3 className="text-base font-semibold text-[#111111]">
+              <h3 className="text-base font-semibold text-[#252323]">
                 Recent Transactions
               </h3>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-[#666666]">
                 Latest household income and expense records
               </p>
             </div>
@@ -481,7 +481,7 @@ export const DashboardPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E5E7E5] bg-[#F7F8F7]/60 text-[11px] font-semibold uppercase tracking-wider text-[#777777]">
+                  <tr className="border-b border-[#EAEAEA] bg-[#F5F5F5]/60 text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
                     <th className="py-3 px-5">Transaction</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4">Type</th>
@@ -492,11 +492,11 @@ export const DashboardPage: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-[#EFEFEF] text-sm">
                   {recentTransactions.map((tx) => (
-                    <tr key={tx.id} className="hover:bg-[#F7F8F7]/60">
-                      <td className="py-3 px-5 font-medium text-[#111111] max-w-[220px] truncate">
+                    <tr key={tx.id} className="hover:bg-[#F5F5F5]/60">
+                      <td className="py-3 px-5 font-medium text-[#252323] max-w-[220px] truncate">
                         {tx.description || getCategoryName(tx.categoryId)}
                       </td>
-                      <td className="py-3 px-4 text-[#333333]">
+                      <td className="py-3 px-4 text-[#252323]">
                         {getCategoryName(tx.categoryId)}
                       </td>
                       <td className="py-3 px-4">
@@ -512,14 +512,14 @@ export const DashboardPage: React.FC = () => {
                             : 'Expense'}
                         </Badge>
                       </td>
-                      <td className="py-3 px-4 text-[#777777] whitespace-nowrap">
+                      <td className="py-3 px-4 text-[#666666] whitespace-nowrap">
                         {formatDate(tx.transactionDate, settings.dateFormat)}
                       </td>
                       <td
                         className={`py-3 px-4 text-right font-semibold whitespace-nowrap ${
                           tx.transactionType === 'income'
-                            ? 'text-[#1B4720]'
-                            : 'text-[#111111]'
+                            ? 'text-[#252323]'
+                            : 'text-[#252323]'
                         }`}
                       >
                         {formatCurrency(tx.amount)}
@@ -528,14 +528,14 @@ export const DashboardPage: React.FC = () => {
                         <div className="inline-flex items-center gap-1">
                           <button
                             onClick={() => openEditModal(tx)}
-                            className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px]"
+                            className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
                             aria-label="Edit transaction"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => setDeletingTx(tx)}
-                            className="p-1.5 text-[#777777] hover:text-[#D14343] hover:bg-[#FDF2F2] rounded-[8px]"
+                            className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
                             aria-label="Delete transaction"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -553,10 +553,10 @@ export const DashboardPage: React.FC = () => {
         {/* Quick Actions */}
         <Card className="flex flex-col justify-between">
           <div>
-            <h3 className="text-base font-semibold text-[#111111]">
+            <h3 className="text-base font-semibold text-[#252323]">
               Quick Actions
             </h3>
-            <p className="text-xs text-[#777777] mt-0.5">
+            <p className="text-xs text-[#666666] mt-0.5">
               Common Home Finance tasks
             </p>
             <div className="mt-4 space-y-2.5">
@@ -586,8 +586,8 @@ export const DashboardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#E5E7E5]">
-            <p className="text-[11px] text-[#777777] leading-relaxed">
+          <div className="mt-6 pt-4 border-t border-[#EAEAEA]">
+            <p className="text-[11px] text-[#666666] leading-relaxed">
               Income and expenses are tracked independently to give a clear
               picture of household cashflow.
             </p>

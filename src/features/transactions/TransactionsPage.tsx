@@ -77,10 +77,10 @@ export const TransactionsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
             Transactions
           </h2>
-          <p className="text-sm text-[#777777]">
+          <p className="text-sm text-[#666666]">
             Complete transaction history for Home Finance.
           </p>
         </div>
@@ -111,15 +111,15 @@ export const TransactionsPage: React.FC = () => {
       </div>
 
       <Card padding="none">
-        <div className="p-4 border-b border-[#E5E7E5] flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+        <div className="p-4 border-b border-[#EAEAEA] flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search transactions..."
-              className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
             />
           </div>
 
@@ -129,7 +129,7 @@ export const TransactionsPage: React.FC = () => {
               onChange={(e) =>
                 setTypeFilter(e.target.value as typeof typeFilter)
               }
-              className="h-9 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px]"
+              className="h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
               aria-label="Filter by type"
             >
               <option value="all">All Types</option>
@@ -140,7 +140,7 @@ export const TransactionsPage: React.FC = () => {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="h-9 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px]"
+              className="h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
               aria-label="Filter by category"
             >
               <option value="all">All Categories</option>
@@ -158,11 +158,11 @@ export const TransactionsPage: React.FC = () => {
             />
 
             <div className="inline-flex items-center gap-1.5">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#777777]" />
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#666666]" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="h-9 px-2.5 text-sm bg-white border border-[#E5E7E5] rounded-[10px]"
+                className="h-9 px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
                 aria-label="Sort transactions"
               >
                 <option value="date_desc">Newest First</option>
@@ -216,7 +216,7 @@ export const TransactionsPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E5E7E5] bg-[#F7F8F7]/60 text-[11px] font-semibold uppercase tracking-wider text-[#777777]">
+                <tr className="border-b border-[#EAEAEA] bg-[#F5F5F5]/60 text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
                   <th className="py-3 px-5">Transaction Name</th>
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4">Type</th>
@@ -227,11 +227,11 @@ export const TransactionsPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-[#EFEFEF] text-sm">
                 {filtered.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-[#F7F8F7]/60">
-                    <td className="py-3 px-5 font-medium text-[#111111] max-w-[240px] truncate">
+                  <tr key={tx.id} className="hover:bg-[#F5F5F5]/60">
+                    <td className="py-3 px-5 font-medium text-[#252323] max-w-[240px] truncate">
                       {tx.description || getCategoryName(tx.categoryId)}
                     </td>
-                    <td className="py-3 px-4 text-[#333333]">
+                    <td className="py-3 px-4 text-[#252323]">
                       {getCategoryName(tx.categoryId)}
                     </td>
                     <td className="py-3 px-4">
@@ -243,14 +243,14 @@ export const TransactionsPage: React.FC = () => {
                         {tx.transactionType === 'income' ? 'Income' : 'Expense'}
                       </Badge>
                     </td>
-                    <td className="py-3 px-4 text-[#777777] whitespace-nowrap">
+                    <td className="py-3 px-4 text-[#666666] whitespace-nowrap">
                       {formatDate(tx.transactionDate, settings.dateFormat)}
                     </td>
                     <td
                       className={`py-3 px-4 text-right font-semibold whitespace-nowrap ${
                         tx.transactionType === 'income'
-                          ? 'text-[#1B4720]'
-                          : 'text-[#111111]'
+                          ? 'text-[#252323]'
+                          : 'text-[#252323]'
                       }`}
                     >
                       {formatCurrency(tx.amount)}
@@ -259,7 +259,7 @@ export const TransactionsPage: React.FC = () => {
                       <div className="inline-flex items-center gap-1">
                         <button
                           onClick={() => setViewingTx(tx)}
-                          className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px]"
+                          className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
                           aria-label="View details"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -270,14 +270,14 @@ export const TransactionsPage: React.FC = () => {
                             setModalType(tx.transactionType);
                             setModalOpen(true);
                           }}
-                          className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px]"
+                          className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
                           aria-label="Edit"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => setDeletingTx(tx)}
-                          className="p-1.5 text-[#777777] hover:text-[#D14343] hover:bg-[#FDF2F2] rounded-[8px]"
+                          className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
                           aria-label="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -308,7 +308,7 @@ export const TransactionsPage: React.FC = () => {
         {viewingTx && (
           <div className="space-y-3 text-sm">
             <div className="flex justify-between py-2 border-b border-[#EFEFEF]">
-              <span className="text-[#777777]">Type</span>
+              <span className="text-[#666666]">Type</span>
               <Badge
                 variant={
                   viewingTx.transactionType === 'income' ? 'income' : 'expense'
@@ -318,26 +318,26 @@ export const TransactionsPage: React.FC = () => {
               </Badge>
             </div>
             <div className="flex justify-between py-2 border-b border-[#EFEFEF]">
-              <span className="text-[#777777]">Amount</span>
-              <span className="font-bold text-[#111111]">
+              <span className="text-[#666666]">Amount</span>
+              <span className="font-bold text-[#252323]">
                 {formatCurrency(viewingTx.amount)}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-[#EFEFEF]">
-              <span className="text-[#777777]">Category</span>
-              <span className="font-medium text-[#111111]">
+              <span className="text-[#666666]">Category</span>
+              <span className="font-medium text-[#252323]">
                 {getCategoryName(viewingTx.categoryId)}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-[#EFEFEF]">
-              <span className="text-[#777777]">Date</span>
-              <span className="text-[#111111]">
+              <span className="text-[#666666]">Date</span>
+              <span className="text-[#252323]">
                 {formatDate(viewingTx.transactionDate, settings.dateFormat)}
               </span>
             </div>
             <div className="py-2">
-              <span className="text-[#777777] block mb-1">Description</span>
-              <p className="text-[#111111]">
+              <span className="text-[#666666] block mb-1">Description</span>
+              <p className="text-[#252323]">
                 {viewingTx.description || 'No description provided'}
               </p>
             </div>

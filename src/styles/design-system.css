@@ -1,36 +1,43 @@
 :root {
   /* Brand Colors */
-  --color-primary: #1B4720;
-  --color-primary-dark: #143719;
-  --color-primary-light: #EAF1EB;
-  --color-primary-subtle: #F2F7F3;
+  --color-primary: #252323;
+  --color-primary-hover: #383535;
+  --color-primary-dark: #1A1818;
+  --color-primary-light: #F5F5F5;
+  --color-primary-subtle: #F5F5F5;
 
   /* Neutrals */
-  --color-black: #111111;
-  --color-secondary-black: #333333;
+  --color-black: #252323;
+  --color-secondary-black: #3D3A3A;
   --color-white: #FFFFFF;
   --color-bg-main: #FFFFFF;
   --color-bg-card: #FFFFFF;
+  --color-bg-hover: #F5F5F5;
   --color-border: #EAEAEA;
   --color-border-subtle: #F2F2F2;
-  --color-text-secondary: #777777;
-  --color-text-muted: #A0A0A0;
+  --color-text-primary: #252323;
+  --color-text-secondary: #666666;
+  --color-text-muted: #8C8C8C;
+  --color-disabled: #D6D6D6;
 
-  /* Semantic */
-  --color-danger: #D14343;
+  /* Financial Semantic (only for financial status & destructive actions) */
+  --color-income: #1E7E45;
+  --color-income-subtle: #F1F8F4;
+  --color-danger: #C93B3B;
+  --color-danger-hover: #B23030;
   --color-danger-light: #FDF2F2;
-  --color-warning: #D99B35;
+  --color-warning: #B87D1E;
   --color-warning-light: #FEF8EC;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Radius */
-  --radius-sm: 10px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 
   /* Shadows */
-  --shadow-card: 0 1px 2px 0 rgba(17, 17, 17, 0.04);
-  --shadow-modal: 0 10px 25px -5px rgba(17, 17, 17, 0.1), 0 8px 10px -6px rgba(17, 17, 17, 0.05);
+  --shadow-card: 0 1px 2px 0 rgba(37, 35, 35, 0.04);
+  --shadow-modal: 0 10px 25px -5px rgba(37, 35, 35, 0.1), 0 8px 10px -6px rgba(37, 35, 35, 0.05);
 }

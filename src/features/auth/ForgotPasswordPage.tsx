@@ -90,13 +90,13 @@ export const ForgotPasswordPage: React.FC = () => {
     <div className="min-h-screen bg-white flex flex-col justify-center items-center p-4 sm:p-6">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-6">
-          <div className="w-11 h-11 rounded-[12px] bg-[#1B4720] text-white font-bold text-lg flex items-center justify-center shadow-sm">
+          <div className="w-11 h-11 rounded-[12px] bg-[#252323] text-white font-bold text-lg flex items-center justify-center shadow-sm">
             F
           </div>
-          <h1 className="mt-3 text-2xl font-bold text-[#111111] tracking-tight">
+          <h1 className="mt-3 text-2xl font-bold text-[#252323] tracking-tight">
             Reset Password
           </h1>
-          <p className="mt-1 text-sm text-[#777777] text-center">
+          <p className="mt-1 text-sm text-[#666666] text-center">
             {step === 'phone' && 'Enter your registered mobile number to receive an OTP'}
             {step === 'otp' && `Enter the OTP sent to +91${mobileNumber}`}
             {step === 'password' && 'Set your new account password'}
@@ -113,14 +113,14 @@ export const ForgotPasswordPage: React.FC = () => {
 
           {step === 'done' && (
             <div className="text-center space-y-4">
-              <div className="w-12 h-12 rounded-[12px] bg-[#F2F7F3] text-[#1B4720] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-[12px] bg-[#F5F5F5] text-[#252323] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-[#111111]">
+                <h2 className="text-base font-semibold text-[#252323]">
                   Password Updated
                 </h2>
-                <p className="mt-1 text-xs text-[#777777]">
+                <p className="mt-1 text-xs text-[#666666]">
                   Redirecting to sign in...
                 </p>
               </div>
@@ -130,11 +130,11 @@ export const ForgotPasswordPage: React.FC = () => {
           {step === 'phone' && (
             <form onSubmit={handleSendOtp} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Registered Mobile Number
                 </label>
                 <div className="relative flex items-center">
-                  <Phone className="w-4 h-4 text-[#777777] absolute left-3" />
+                  <Phone className="w-4 h-4 text-[#666666] absolute left-3" />
                   <span className="absolute left-9 text-sm font-medium text-[#556173] select-none">
                     +91
                   </span>
@@ -146,7 +146,7 @@ export const ForgotPasswordPage: React.FC = () => {
                     value={mobileNumber}
                     onChange={(e) => setMobileNumber(e.target.value)}
                     placeholder="9876543210"
-                    className="w-full h-10 pl-[4.25rem] pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-[4.25rem] pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
               </div>
@@ -155,7 +155,7 @@ export const ForgotPasswordPage: React.FC = () => {
               </Button>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#777777] hover:text-[#111111]"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#666666] hover:text-[#252323]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back to Sign In
@@ -166,11 +166,11 @@ export const ForgotPasswordPage: React.FC = () => {
           {step === 'otp' && (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   OTP Code
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     inputMode="numeric"
@@ -179,7 +179,7 @@ export const ForgotPasswordPage: React.FC = () => {
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
                     placeholder="Enter 6-digit OTP"
-                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
               </div>
@@ -192,34 +192,34 @@ export const ForgotPasswordPage: React.FC = () => {
           {step === 'password' && (
             <form onSubmit={handleUpdatePassword} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   New Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="At least 6 characters"
-                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Confirm New Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat new password"
-                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
               </div>

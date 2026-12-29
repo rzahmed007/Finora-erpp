@@ -98,10 +98,10 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
           Settings
         </h2>
-        <p className="text-sm text-[#777777]">
+        <p className="text-sm text-[#666666]">
           Manage your profile, formatting preferences, and default categories.
         </p>
       </div>
@@ -109,41 +109,41 @@ export const SettingsPage: React.FC = () => {
       <form onSubmit={handleSave} className="space-y-6">
         {/* Profile Information */}
         <Card>
-          <h3 className="text-base font-semibold text-[#111111] mb-4">
+          <h3 className="text-base font-semibold text-[#252323] mb-4">
             Profile Information
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Full Name
               </label>
               <input
                 type="text"
                 value={profileName}
                 onChange={(e) => setProfileName(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Email Address
               </label>
               <input
                 type="email"
                 value={profileEmail}
                 onChange={(e) => setProfileEmail(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Household Name
               </label>
               <input
                 type="text"
                 value={householdName}
                 onChange={(e) => setHouseholdName(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
               />
             </div>
           </div>
@@ -151,23 +151,23 @@ export const SettingsPage: React.FC = () => {
 
         {/* Preferences */}
         <Card>
-          <h3 className="text-base font-semibold text-[#111111] mb-4">
+          <h3 className="text-base font-semibold text-[#252323] mb-4">
             Preferences
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Currency
               </label>
               <input
                 type="text"
                 value="Indian Rupee (₹)"
                 disabled
-                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] text-[#777777] border border-[#E5E7E5] rounded-[10px]"
+                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] text-[#666666] border border-[#EAEAEA] rounded-[10px]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Date Format
               </label>
               <select
@@ -175,7 +175,7 @@ export const SettingsPage: React.FC = () => {
                 onChange={(e) =>
                   setDateFormat(e.target.value as UserSettings['dateFormat'])
                 }
-                className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
               >
                 <option value="dd MMM yyyy">27 Dec 2026</option>
                 <option value="dd/MM/yyyy">27/12/2026</option>
@@ -183,14 +183,14 @@ export const SettingsPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Theme
               </label>
               <input
                 type="text"
                 value="Light (Finora Minimal)"
                 disabled
-                className="w-full h-10 px-3 text-sm bg-[#F7F8F7] text-[#777777] border border-[#E5E7E5] rounded-[10px]"
+                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] text-[#666666] border border-[#EAEAEA] rounded-[10px]"
               />
             </div>
           </div>
@@ -213,7 +213,7 @@ export const SettingsPage: React.FC = () => {
       {/* Default Categories Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card>
-          <h3 className="text-sm font-semibold text-[#111111] mb-3">
+          <h3 className="text-sm font-semibold text-[#252323] mb-3">
             Income Categories ({incomeCategories.length})
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -226,7 +226,7 @@ export const SettingsPage: React.FC = () => {
         </Card>
 
         <Card>
-          <h3 className="text-sm font-semibold text-[#111111] mb-3">
+          <h3 className="text-sm font-semibold text-[#252323] mb-3">
             Expense Categories ({expenseCategories.length})
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -241,10 +241,10 @@ export const SettingsPage: React.FC = () => {
 
       {/* Data Management */}
       <Card>
-        <h3 className="text-base font-semibold text-[#111111] mb-1">
+        <h3 className="text-base font-semibold text-[#252323] mb-1">
           Data Management
         </h3>
-        <p className="text-xs text-[#777777] mb-4">
+        <p className="text-xs text-[#666666] mb-4">
           Export a backup of your local data, delete all transactions, or reset
           everything to defaults.
         </p>
@@ -259,7 +259,7 @@ export const SettingsPage: React.FC = () => {
             onClick={() => setDeleteTxOpen(true)}
             disabled={transactions.length === 0}
           >
-            <Trash2 className="w-4 h-4 text-[#D14343]" />
+            <Trash2 className="w-4 h-4 text-[#C93B3B]" />
             Delete All Transactions
           </Button>
           <Button variant="danger" onClick={() => setResetOpen(true)}>
@@ -280,7 +280,7 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         {clearSuccess && (
-          <div className="mt-4 p-3 rounded-[10px] bg-[#F2F7F3] border border-[#1B4720]/20 text-xs text-[#1B4720]">
+          <div className="mt-4 p-3 rounded-[10px] bg-[#F5F5F5] border border-[#252323]/20 text-xs text-[#252323]">
             {clearSuccess}
           </div>
         )}
@@ -322,8 +322,8 @@ export const SettingsPage: React.FC = () => {
           </p>
 
           <div>
-            <label className="block text-xs font-medium text-[#333333] mb-1.5">
-              Type <strong className="text-[#111111]">{requiredClearPhrase}</strong>{' '}
+            <label className="block text-xs font-medium text-[#252323] mb-1.5">
+              Type <strong className="text-[#252323]">{requiredClearPhrase}</strong>{' '}
               to confirm
             </label>
             <input
@@ -332,7 +332,7 @@ export const SettingsPage: React.FC = () => {
               onChange={(e) => setClearConfirmText(e.target.value)}
               placeholder={requiredClearPhrase}
               disabled={isClearingModule}
-              className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#D14343]"
+              className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#C93B3B]"
             />
           </div>
 

@@ -15,14 +15,14 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variants = {
     primary:
-      'bg-[#1B4720] text-white hover:bg-[#143719] focus-visible:ring-2 focus-visible:ring-[#1B4720]/30',
+      'bg-[#252323] text-white hover:bg-[#383535] focus-visible:ring-2 focus-visible:ring-[#252323]/25',
     secondary:
-      'bg-[#F2F7F3] text-[#1B4720] hover:bg-[#EAF1EB] border border-[#1B4720]/15',
+      'bg-white text-[#252323] hover:bg-[#F5F5F5] border border-[#EAEAEA]',
     outline:
-      'bg-white text-[#111111] border border-[#E5E7E5] hover:bg-[#F7F8F7]',
-    ghost: 'bg-transparent text-[#333333] hover:bg-[#F7F8F7]',
+      'bg-white text-[#252323] border border-[#EAEAEA] hover:bg-[#F5F5F5]',
+    ghost: 'bg-transparent text-[#252323] hover:bg-[#F5F5F5]',
     danger:
-      'bg-[#D14343] text-white hover:bg-[#B83232] focus-visible:ring-2 focus-visible:ring-[#D14343]/30',
+      'bg-[#C93B3B] text-white hover:bg-[#B23030] focus-visible:ring-2 focus-visible:ring-[#C93B3B]/30',
   };
 
   const sizes = {

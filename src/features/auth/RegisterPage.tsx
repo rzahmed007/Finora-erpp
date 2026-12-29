@@ -96,13 +96,13 @@ export const RegisterPage: React.FC = () => {
     <div className="min-h-screen bg-white flex flex-col justify-center items-center p-4 py-8 sm:p-6">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-6">
-          <div className="w-11 h-11 rounded-[12px] bg-[#1B4720] text-white font-bold text-lg flex items-center justify-center shadow-sm">
+          <div className="w-11 h-11 rounded-[12px] bg-[#252323] text-white font-bold text-lg flex items-center justify-center shadow-sm">
             F
           </div>
-          <h1 className="mt-3 text-2xl font-bold text-[#111111] tracking-tight">
+          <h1 className="mt-3 text-2xl font-bold text-[#252323] tracking-tight">
             {pendingPhone ? 'Verify Mobile Number' : 'Create FINORA Account'}
           </h1>
-          <p className="mt-1 text-sm text-[#777777] text-center">
+          <p className="mt-1 text-sm text-[#666666] text-center">
             {pendingPhone
               ? `Enter the 6-digit OTP sent to ${pendingPhone}`
               : 'Register with your mobile number to get started'}
@@ -119,11 +119,11 @@ export const RegisterPage: React.FC = () => {
           {pendingPhone ? (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   OTP Code
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     inputMode="numeric"
@@ -132,7 +132,7 @@ export const RegisterPage: React.FC = () => {
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value)}
                     placeholder="Enter 6-digit OTP"
-                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
               </div>
@@ -147,16 +147,16 @@ export const RegisterPage: React.FC = () => {
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Ahmed Raza"
                     {...register('fullName')}
-                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
                 {errors.fullName && (
@@ -167,11 +167,11 @@ export const RegisterPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Mobile Number
                 </label>
                 <div className="relative flex items-center">
-                  <Phone className="w-4 h-4 text-[#777777] absolute left-3" />
+                  <Phone className="w-4 h-4 text-[#666666] absolute left-3" />
                   <span className="absolute left-9 text-sm font-medium text-[#556173] select-none">
                     +91
                   </span>
@@ -181,7 +181,7 @@ export const RegisterPage: React.FC = () => {
                     maxLength={10}
                     placeholder="9876543210"
                     {...register('mobileNumber')}
-                    className="w-full h-10 pl-[4.25rem] pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-[4.25rem] pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
                 {errors.mobileNumber && (
@@ -192,21 +192,21 @@ export const RegisterPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     placeholder="At least 6 characters"
                     {...register('password')}
-                    className="w-full h-10 pl-9 pr-10 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-9 pr-10 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777777] hover:text-[#111111]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] hover:text-[#252323]"
                     aria-label="Toggle password visibility"
                   >
                     {showPassword ? (
@@ -224,16 +224,16 @@ export const RegisterPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                <label className="block text-xs font-medium text-[#252323] mb-1.5">
                   Confirm Password
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     placeholder="Repeat your password"
                     {...register('confirmPassword')}
-                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
+                    className="w-full h-10 pl-9 pr-3 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-[#252323]/20 focus:border-[#252323]"
                   />
                 </div>
                 {errors.confirmPassword && (
@@ -248,7 +248,7 @@ export const RegisterPage: React.FC = () => {
                   <input
                     type="checkbox"
                     {...register('acceptTerms')}
-                    className="mt-0.5 rounded border-[#D1D5DB] text-[#1B4720] focus:ring-[#1B4720]"
+                    className="mt-0.5 rounded border-[#D6D6D6] text-[#252323] focus:ring-[#252323]"
                   />
                   <span>
                     I agree to FINORA&apos;s Terms of Service and Privacy Policy
@@ -267,11 +267,11 @@ export const RegisterPage: React.FC = () => {
             </form>
           )}
 
-          <p className="mt-5 text-center text-xs text-[#777777]">
+          <p className="mt-5 text-center text-xs text-[#666666]">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-semibold text-[#1B4720] hover:underline"
+              className="font-semibold text-[#252323] hover:underline"
             >
               Sign In
             </Link>

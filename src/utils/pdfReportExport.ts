@@ -55,7 +55,7 @@ export function generateMonthlyFinancialReportPdf(
   const generatedAt = format(new Date(), 'dd MMM yyyy, hh:mm a');
 
   // 1. Header Banner
-  doc.setFillColor(27, 71, 32); // #1B4720
+  doc.setFillColor(37, 35, 35); // #252323
   doc.roundedRect(margin, 12, 10, 10, 2, 2, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
@@ -95,7 +95,7 @@ export function generateMonthlyFinancialReportPdf(
     {
       label: 'Total Income',
       value: formatInr(totalIncome, currency),
-      color: [27, 71, 32] as [number, number, number],
+      color: [37, 35, 35] as [number, number, number],
     },
     {
       label: 'Total Expenses',
@@ -107,7 +107,7 @@ export function generateMonthlyFinancialReportPdf(
       value: formatInr(netBalance, currency),
       color:
         netBalance >= 0
-          ? ([27, 71, 32] as [number, number, number])
+          ? ([37, 35, 35] as [number, number, number])
           : ([209, 67, 67] as [number, number, number]),
     },
     {
@@ -200,7 +200,7 @@ export function generateMonthlyFinancialReportPdf(
           ])
         : [['No income records for this period', '0', formatInr(0, currency), '0.0%']],
     headStyles: {
-      fillColor: [27, 71, 32],
+      fillColor: [37, 35, 35],
       textColor: 255,
       fontSize: 8.5,
       fontStyle: 'bold',
@@ -255,7 +255,7 @@ export function generateMonthlyFinancialReportPdf(
         const rawRow = hookData.row.raw as unknown[];
         const typeVal = Array.isArray(rawRow) ? rawRow[3] : undefined;
         if (typeVal === 'Income') {
-          hookData.cell.styles.textColor = [27, 71, 32];
+          hookData.cell.styles.textColor = [37, 35, 35];
           hookData.cell.styles.fontStyle = 'bold';
         } else if (typeVal === 'Expense') {
           hookData.cell.styles.textColor = [209, 67, 67];

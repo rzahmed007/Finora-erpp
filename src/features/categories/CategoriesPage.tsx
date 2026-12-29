@@ -100,9 +100,9 @@ export const CategoriesPage: React.FC = () => {
     items: Category[]
   ) => (
     <Card padding="none">
-      <div className="px-5 py-4 border-b border-[#E5E7E5] flex items-center justify-between gap-3">
+      <div className="px-5 py-4 border-b border-[#EAEAEA] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <h3 className="text-base font-semibold text-[#111111]">
+          <h3 className="text-base font-semibold text-[#252323]">
             {sectionTitle}
           </h3>
           <Badge variant={type === 'income' ? 'income' : 'neutral'}>
@@ -136,13 +136,13 @@ export const CategoriesPage: React.FC = () => {
             return (
               <div
                 key={cat.id}
-                className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-[#F7F8F7]/60"
+                className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-[#F5F5F5]/60"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#111111] truncate">
+                  <p className="text-sm font-medium text-[#252323] truncate">
                     {cat.name}
                   </p>
-                  <p className="text-xs text-[#777777]">
+                  <p className="text-xs text-[#666666]">
                     {stats.count}{' '}
                     {stats.count === 1 ? 'transaction' : 'transactions'}
                   </p>
@@ -151,7 +151,7 @@ export const CategoriesPage: React.FC = () => {
                 <div className="flex items-center gap-4 shrink-0">
                   <span
                     className={`text-sm font-semibold ${
-                      type === 'income' ? 'text-[#1B4720]' : 'text-[#111111]'
+                      type === 'income' ? 'text-[#1E7E45]' : 'text-[#252323]'
                     }`}
                   >
                     {formatCurrency(stats.total)}
@@ -160,14 +160,14 @@ export const CategoriesPage: React.FC = () => {
                   <div className="inline-flex items-center gap-1">
                     <button
                       onClick={() => openEdit(cat)}
-                      className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[8px]"
+                      className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
                       aria-label="Edit category"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => openDelete(cat)}
-                      className="p-1.5 text-[#777777] hover:text-[#D14343] hover:bg-[#FDF2F2] rounded-[8px]"
+                      className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
                       aria-label="Delete category"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -193,23 +193,23 @@ export const CategoriesPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
             Categories
           </h2>
-          <p className="text-sm text-[#777777]">
+          <p className="text-sm text-[#666666]">
             Manage separate income sources and expense categories for Home
             Finance.
           </p>
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#666666] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search categories..."
-            className="w-full h-10 pl-9 pr-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+            className="w-full h-10 pl-9 pr-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
           />
         </div>
       </div>
@@ -232,8 +232,8 @@ export const CategoriesPage: React.FC = () => {
       >
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#333333] mb-1.5">
-              Category Name <span className="text-[#D14343]">*</span>
+            <label className="block text-xs font-medium text-[#252323] mb-1.5">
+              Category Name <span className="text-[#C93B3B]">*</span>
             </label>
             <input
               type="text"
@@ -241,7 +241,7 @@ export const CategoriesPage: React.FC = () => {
               onChange={(e) => setCatName(e.target.value)}
               placeholder="e.g. Rental Income"
               required
-              className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+              className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
             />
           </div>
           <div className="flex justify-end gap-3 pt-2">
@@ -270,7 +270,7 @@ export const CategoriesPage: React.FC = () => {
           <div className="space-y-4">
             {deletingStats && deletingStats.count > 0 ? (
               <>
-                <p className="text-sm text-[#333333]">
+                <p className="text-sm text-[#252323]">
                   <strong>{deletingCat.name}</strong> is currently used by{' '}
                   <strong>{deletingStats.count}</strong>{' '}
                   {deletingStats.count === 1 ? 'transaction' : 'transactions'}.
@@ -280,13 +280,13 @@ export const CategoriesPage: React.FC = () => {
                 </p>
                 {reassignOptions.length > 0 ? (
                   <div>
-                    <label className="block text-xs font-medium text-[#333333] mb-1.5">
+                    <label className="block text-xs font-medium text-[#252323] mb-1.5">
                       Reassign transactions to
                     </label>
                     <select
                       value={reassignToId}
                       onChange={(e) => setReassignToId(e.target.value)}
-                      className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720]"
+                      className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
                     >
                       {reassignOptions.map((opt) => (
                         <option key={opt.id} value={opt.id}>
@@ -296,14 +296,14 @@ export const CategoriesPage: React.FC = () => {
                     </select>
                   </div>
                 ) : (
-                  <p className="text-xs text-[#D14343]">
+                  <p className="text-xs text-[#C93B3B]">
                     No other {deletingCat.type} category available to reassign
                     to. Create another category first.
                   </p>
                 )}
               </>
             ) : (
-              <p className="text-sm text-[#333333]">
+              <p className="text-sm text-[#252323]">
                 Are you sure you want to delete{' '}
                 <strong>{deletingCat.name}</strong>?
               </p>

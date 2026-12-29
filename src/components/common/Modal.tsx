@@ -41,22 +41,22 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111111]/40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#252323]/40">
       <div
-        className={`w-full ${widths[maxWidth]} bg-white border border-[#E5E7E5] rounded-[14px] shadow-[0_10px_25px_-5px_rgba(17,17,17,0.12)] overflow-hidden`}
+        className={`w-full ${widths[maxWidth]} bg-white border border-[#EAEAEA] rounded-[12px] shadow-[0_10px_25px_-5px_rgba(37,35,35,0.12)] overflow-hidden`}
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-start justify-between px-6 py-4 border-b border-[#E5E7E5]">
+        <div className="flex items-start justify-between px-6 py-4 border-b border-[#EAEAEA]">
           <div>
-            <h2 className="text-base font-semibold text-[#111111]">{title}</h2>
+            <h2 className="text-base font-semibold text-[#252323]">{title}</h2>
             {subtitle && (
-              <p className="mt-0.5 text-xs text-[#777777]">{subtitle}</p>
+              <p className="mt-0.5 text-xs text-[#666666]">{subtitle}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#777777] hover:text-[#111111] hover:bg-[#F7F8F7] rounded-[10px] transition-colors"
+            className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[10px] transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
