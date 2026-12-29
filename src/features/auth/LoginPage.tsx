@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { Eye, EyeOff, Lock, Phone } from 'lucide-react';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
@@ -9,8 +9,11 @@ import { Card } from '../../components/common/Card';
 import { useAuth } from '../../hooks/useAuth';
 
 const loginSchema = z.object({
-  email: z.string().trim().email('Please enter a valid email address'),
-  password: z.string().min(1, 'Password is required'),
+  mobileNumber: z
+    .string()
+    .trim()
+    .regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
   rememberMe: z.boolean().optional(),
 });
 
@@ -29,7 +32,7 @@ export const LoginPage: React.FC = () => {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
+      mobileNumber: '',
       password: '',
       rememberMe: true,
     },
@@ -39,14 +42,16 @@ export const LoginPage: React.FC = () => {
     setAuthError(null);
     try {
       await login({
-        email: data.email,
+        mobileNumber: `+91${data.mobileNumber}`,
         password: data.password,
         rememberMe: data.rememberMe,
       });
       navigate('/modules', { replace: true });
     } catch (err) {
       setAuthError(
-        err instanceof Error ? err.message : 'Unable to sign in. Please try again.'
+        err instanceof Error
+          ? err.message
+          : 'Unable to sign in. Please try again.'
       );
     }
   };
@@ -54,22 +59,21 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7F8F7] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md">
-        {/* Brand */}
         <div className="flex flex-col items-center mb-6">
           <div className="w-11 h-11 rounded-[12px] bg-[#1B4720] text-white font-bold text-lg flex items-center justify-center shadow-sm">
             F
           </div>
           <h1 className="mt-3 text-2xl font-bold text-[#111111] tracking-tight">
-            Sign in to FINORA
+            FINORA
           </h1>
-          <p className="mt-1 text-sm text-[#777777]">
-            Home & Personal Finance Management
+          <p className="mt-1 text-sm text-[#777777] text-center">
+            Sign in with your mobile number to manage your finances
           </p>
         </div>
 
         <Card padding="lg">
           {authError && (
-            <div className="mb-4 px-3.5 py-2.5 rounded-[10px] bg-[#FDF2F2] border border-[#D14343]/20 text-xs text-[#D14343]">
+            <div className="mb-4 p-3 rounded-[10px] bg-red-50 border border-red-200 text-xs text-red-700">
               {authError}
             </div>
           )}
@@ -77,20 +81,25 @@ export const LoginPage: React.FC = () => {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-[#333333] mb-1.5">
-                Email Address
+                Mobile Number
               </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
+              <div className="relative flex items-center">
+                <Phone className="w-4 h-4 text-[#777777] absolute left-3" />
+                <span className="absolute left-9 text-sm font-medium text-[#556173] select-none">
+                  +91
+                </span>
                 <input
-                  type="email"
-                  placeholder="you@example.com"
-                  {...register('email')}
-                  className="w-full h-10 pl-9 pr-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720] focus:ring-2 focus:ring-[#1B4720]/15"
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  placeholder="9876543210"
+                  {...register('mobileNumber')}
+                  className="w-full h-10 pl-[4.25rem] pr-3 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
                 />
               </div>
-              {errors.email && (
-                <p className="mt-1 text-xs text-[#D14343]">
-                  {errors.email.message}
+              {errors.mobileNumber && (
+                <p className="mt-1 text-xs text-red-600">
+                  {errors.mobileNumber.message}
                 </p>
               )}
             </div>
@@ -111,15 +120,15 @@ export const LoginPage: React.FC = () => {
                 <Lock className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="••••••••"
+                  placeholder="Enter your password"
                   {...register('password')}
-                  className="w-full h-10 pl-9 pr-10 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#1B4720] focus:ring-2 focus:ring-[#1B4720]/15"
+                  className="w-full h-10 pl-9 pr-10 text-sm rounded-[10px] border border-[#E5E7EB] bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4720]/20 focus:border-[#1B4720]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777777] hover:text-[#111111]"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label="Toggle password visibility"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -129,53 +138,36 @@ export const LoginPage: React.FC = () => {
                 </button>
               </div>
               {errors.password && (
-                <p className="mt-1 text-xs text-[#D14343]">
+                <p className="mt-1 text-xs text-red-600">
                   {errors.password.message}
                 </p>
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <label className="flex items-center gap-2 text-xs text-[#555555] cursor-pointer">
               <input
-                id="rememberMe"
                 type="checkbox"
                 {...register('rememberMe')}
-                className="w-4 h-4 rounded border-[#E5E7E5] text-[#1B4720] focus:ring-[#1B4720]"
+                className="rounded border-[#D1D5DB] text-[#1B4720] focus:ring-[#1B4720]"
               />
-              <label
-                htmlFor="rememberMe"
-                className="text-xs text-[#333333] select-none"
-              >
-                Remember me on this device
-              </label>
-            </div>
+              Keep me signed in
+            </label>
 
-            <Button
-              type="submit"
-              className="w-full"
-              size="lg"
-              disabled={isSubmitting}
-            >
-              Sign In
+            <Button type="submit" disabled={isSubmitting} className="w-full">
+              {isSubmitting ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
 
-          <div className="mt-5 pt-4 border-t border-[#EFEFEF] text-center">
-            <p className="text-xs text-[#777777]">
-              Don&apos;t have an account?{' '}
-              <Link
-                to="/register"
-                className="font-semibold text-[#1B4720] hover:underline"
-              >
-                Create an account
-              </Link>
-            </p>
-          </div>
+          <p className="mt-5 text-center text-xs text-[#777777]">
+            Don&apos;t have an account?{' '}
+            <Link
+              to="/register"
+              className="font-semibold text-[#1B4720] hover:underline"
+            >
+              Create Account
+            </Link>
+          </p>
         </Card>
-
-        <p className="mt-4 text-center text-[11px] text-[#A0A0A0]">
-          Local frontend prototype • Data stored in your browser
-        </p>
       </div>
     </div>
   );

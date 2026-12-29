@@ -50,17 +50,17 @@ export const localAuthService = {
 
   register(input: RegisterInput): AuthUser {
     const users = readUsers();
-    const normalizedEmail = input.email.trim().toLowerCase();
+    const normalizedPhone = input.mobileNumber.trim();
 
-    if (users.some((u) => u.email.toLowerCase() === normalizedEmail)) {
-      throw new Error('An account with this email address already exists.');
+    if (users.some((u) => u.mobileNumber === normalizedPhone)) {
+      throw new Error('An account with this mobile number already exists.');
     }
 
     const newRecord: StoredUserRecord = {
       id: `usr-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       fullName: input.fullName.trim(),
-      email: normalizedEmail,
-      mobileNumber: input.mobileNumber?.trim() || '',
+      email: '',
+      mobileNumber: normalizedPhone,
       password: input.password,
       createdAt: new Date().toISOString(),
     };
@@ -73,13 +73,11 @@ export const localAuthService = {
 
   login(input: LoginInput): AuthUser {
     const users = readUsers();
-    const normalizedEmail = input.email.trim().toLowerCase();
-    const found = users.find(
-      (u) => u.email.toLowerCase() === normalizedEmail
-    );
+    const normalizedPhone = input.mobileNumber.trim();
+    const found = users.find((u) => u.mobileNumber === normalizedPhone);
 
     if (!found || found.password !== input.password) {
-      throw new Error('Invalid email address or password.');
+      throw new Error('Invalid mobile number or password.');
     }
 
     const authUser = toAuthUser(found);

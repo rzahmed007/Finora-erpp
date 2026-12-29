@@ -13,8 +13,13 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   login: (input: LoginInput) => Promise<AuthUser>;
   register: (input: RegisterInput) => Promise<RegisterResult>;
+  verifyPhoneOtp: (mobileNumber: string, token: string) => Promise<AuthUser>;
   logout: () => Promise<void>;
-  resetPasswordForEmail: (email: string, redirectTo?: string) => Promise<void>;
+  sendPasswordResetOtp: (mobileNumber: string) => Promise<void>;
+  verifyPasswordResetOtp: (
+    mobileNumber: string,
+    token: string
+  ) => Promise<void>;
   updatePassword: (newPassword: string) => Promise<void>;
 }
 
@@ -71,14 +76,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     return result;
   }, []);
 
+  const verifyPhoneOtp = useCallback(
+    async (mobileNumber: string, token: string) => {
+      const verifiedUser = await supabaseAuthService.verifyPhoneOtp(
+        mobileNumber,
+        token
+      );
+      setUser(verifiedUser);
+      return verifiedUser;
+    },
+    []
+  );
+
   const logout = useCallback(async () => {
     await supabaseAuthService.logout();
     setUser(null);
   }, []);
 
-  const resetPasswordForEmail = useCallback(
-    async (email: string, redirectTo?: string) => {
-      await supabaseAuthService.resetPasswordForEmail(email, redirectTo);
+  const sendPasswordResetOtp = useCallback(async (mobileNumber: string) => {
+    await supabaseAuthService.sendPasswordResetOtp(mobileNumber);
+  }, []);
+
+  const verifyPasswordResetOtp = useCallback(
+    async (mobileNumber: string, token: string) => {
+      await supabaseAuthService.verifyPasswordResetOtp(mobileNumber, token);
     },
     []
   );
@@ -95,8 +116,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         isAuthenticated: Boolean(user),
         login,
         register,
+        verifyPhoneOtp,
         logout,
-        resetPasswordForEmail,
+        sendPasswordResetOtp,
+        verifyPasswordResetOtp,
         updatePassword,
       }}
     >

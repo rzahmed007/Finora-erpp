@@ -1,5 +1,9 @@
 import type { User } from '@supabase/supabase-js';
-import { assertSupabaseConfigured, isSupabaseConfigured, supabase } from '../../lib/supabase';
+import {
+  assertSupabaseConfigured,
+  isSupabaseConfigured,
+  supabase,
+} from '../../lib/supabase';
 import type { AuthUser } from '../../types/finance';
 import type {
   IAuthService,
@@ -8,33 +12,52 @@ import type {
   RegisterResult,
 } from '../interfaces/authService';
 
+export function normalizeIndianPhone(raw: string): string {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.startsWith('91') && digits.length === 12) {
+    return `+${digits}`;
+  }
+  if (digits.length === 10) {
+    return `+91${digits}`;
+  }
+  if (raw.trim().startsWith('+')) {
+    return raw.trim();
+  }
+  return `+91${digits}`;
+}
+
 function mapSupabaseUser(user: User): AuthUser {
   const metadata = user.user_metadata || {};
+  const phone = user.phone || (metadata.mobile_number as string) || '';
   return {
     id: user.id,
     fullName:
       (metadata.full_name as string) ||
       (metadata.name as string) ||
-      user.email?.split('@')[0] ||
+      phone ||
       'Finora User',
     email: user.email || '',
-    mobileNumber: (metadata.mobile_number as string) || undefined,
+    mobileNumber: phone || undefined,
     createdAt: user.created_at || new Date().toISOString(),
   };
 }
 
-function normalizeAuthError(error: { message?: string; status?: number }): Error {
+function normalizeAuthError(error: { message?: string }): Error {
   const msg = error.message || 'Authentication failed.';
-  if (msg.toLowerCase().includes('invalid login credentials')) {
-    return new Error('Invalid email or password.');
+  const lower = msg.toLowerCase();
+  if (lower.includes('invalid login credentials')) {
+    return new Error('Invalid mobile number or password.');
   }
-  if (msg.toLowerCase().includes('email not confirmed')) {
+  if (lower.includes('phone not confirmed')) {
     return new Error(
-      'Your email address has not been verified yet. Please check your inbox for the confirmation link.'
+      'Your mobile number has not been verified yet. Please verify with OTP.'
     );
   }
-  if (msg.toLowerCase().includes('user already registered')) {
-    return new Error('An account with this email already exists.');
+  if (lower.includes('user already registered')) {
+    return new Error('An account with this mobile number already exists.');
+  }
+  if (lower.includes('token has expired') || lower.includes('invalid')) {
+    return new Error('Invalid or expired OTP. Please try again.');
   }
   return new Error(msg);
 }
@@ -54,19 +77,17 @@ export const supabaseAuthService: IAuthService = {
 
   async register(input: RegisterInput): Promise<RegisterResult> {
     assertSupabaseConfigured();
-    const email = input.email.trim().toLowerCase();
+    const phone = normalizeIndianPhone(input.mobileNumber);
     const fullName = input.fullName.trim();
-    const mobileNumber = input.mobileNumber?.trim() || undefined;
 
     const { data, error } = await supabase.auth.signUp({
-      email,
+      phone,
       password: input.password,
       options: {
         data: {
           full_name: fullName,
-          mobile_number: mobileNumber,
+          mobile_number: phone,
         },
-        emailRedirectTo: `${window.location.origin}/login`,
       },
     });
 
@@ -78,31 +99,47 @@ export const supabaseAuthService: IAuthService = {
       throw new Error('Registration failed. Please try again.');
     }
 
-    // If email confirmation is enabled, session will be null until verified
-    const requiresEmailConfirmation = !data.session;
+    const requiresPhoneConfirmation = !data.session;
     return {
       user: data.session ? mapSupabaseUser(data.user) : null,
-      requiresEmailConfirmation,
+      requiresPhoneConfirmation,
     };
+  },
+
+  async verifyPhoneOtp(mobileNumber: string, token: string): Promise<AuthUser> {
+    assertSupabaseConfigured();
+    const phone = normalizeIndianPhone(mobileNumber);
+
+    const { data, error } = await supabase.auth.verifyOtp({
+      phone,
+      token: token.trim(),
+      type: 'sms',
+    });
+
+    if (error) {
+      throw normalizeAuthError(error);
+    }
+    if (!data.user) {
+      throw new Error('OTP verification failed. Please try again.');
+    }
+    return mapSupabaseUser(data.user);
   },
 
   async login(input: LoginInput): Promise<AuthUser> {
     assertSupabaseConfigured();
-    const email = input.email.trim().toLowerCase();
+    const phone = normalizeIndianPhone(input.mobileNumber);
 
     const { data, error } = await supabase.auth.signInWithPassword({
-      email,
+      phone,
       password: input.password,
     });
 
     if (error) {
       throw normalizeAuthError(error);
     }
-
     if (!data.user) {
       throw new Error('Login failed. Please try again.');
     }
-
     return mapSupabaseUser(data.user);
   },
 
@@ -114,14 +151,31 @@ export const supabaseAuthService: IAuthService = {
     }
   },
 
-  async resetPasswordForEmail(email: string, redirectTo?: string): Promise<void> {
+  async sendPasswordResetOtp(mobileNumber: string): Promise<void> {
     assertSupabaseConfigured();
-    const { error } = await supabase.auth.resetPasswordForEmail(
-      email.trim().toLowerCase(),
-      {
-        redirectTo: redirectTo || `${window.location.origin}/forgot-password?mode=reset`,
-      }
-    );
+    const phone = normalizeIndianPhone(mobileNumber);
+    const { error } = await supabase.auth.signInWithOtp({
+      phone,
+      options: {
+        shouldCreateUser: false,
+      },
+    });
+    if (error) {
+      throw normalizeAuthError(error);
+    }
+  },
+
+  async verifyPasswordResetOtp(
+    mobileNumber: string,
+    token: string
+  ): Promise<void> {
+    assertSupabaseConfigured();
+    const phone = normalizeIndianPhone(mobileNumber);
+    const { error } = await supabase.auth.verifyOtp({
+      phone,
+      token: token.trim(),
+      type: 'sms',
+    });
     if (error) {
       throw normalizeAuthError(error);
     }

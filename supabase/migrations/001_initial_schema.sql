@@ -303,7 +303,7 @@ BEGIN
     NEW.id,
     COALESCE(NEW.raw_user_meta_data->>'full_name', ''),
     COALESCE(NEW.email, ''),
-    NEW.raw_user_meta_data->>'mobile_number'
+    COALESCE(NEW.phone, NEW.raw_user_meta_data->>'mobile_number')
   )
   ON CONFLICT (id) DO NOTHING;
 
