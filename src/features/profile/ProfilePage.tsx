@@ -49,7 +49,7 @@ const profileSchema = z.object({
 type ProfileFormValues = z.infer<typeof profileSchema>;
 
 export const ProfilePage: React.FC = () => {
-  const { settings, updateSettings } = useHomeFinance();
+  const { settings, updateSettings, uploadAvatar } = useHomeFinance();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [isEditing, setIsEditing] = useState(false);
@@ -95,7 +95,7 @@ export const ProfilePage: React.FC = () => {
     setTimeout(() => setFeedback(null), 3500);
   };
 
-  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
@@ -106,24 +106,33 @@ export const ProfilePage: React.FC = () => {
       showFeedback('error', 'Image size must be under 2 MB.');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateSettings({ avatarUrl: reader.result });
-        showFeedback('success', 'Profile picture updated.');
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      await uploadAvatar(file);
+      showFeedback('success', 'Profile picture updated.');
+    } catch (err) {
+      showFeedback(
+        'error',
+        err instanceof Error ? err.message : 'Failed to upload profile picture.'
+      );
+    }
     e.target.value = '';
   };
 
-  const handleRemoveAvatar = () => {
-    updateSettings({ avatarUrl: '' });
-    showFeedback('success', 'Profile picture removed.');
+  const handleRemoveAvatar = async () => {
+    try {
+      await updateSettings({ avatarUrl: '' });
+      showFeedback('success', 'Profile picture removed.');
+    } catch (err) {
+      showFeedback(
+        'error',
+        err instanceof Error ? err.message : 'Failed to remove profile picture.'
+      );
+    }
   };
 
-  const onSaveProfile = (data: ProfileFormValues) => {
-    updateSettings({
+  const onSaveProfile = async (data: ProfileFormValues) => {
+    try {
+      await updateSettings({
       profileName: data.profileName,
       profileEmail: data.profileEmail,
       mobileNumber: data.mobileNumber,
@@ -132,6 +141,12 @@ export const ProfilePage: React.FC = () => {
     });
     setIsEditing(false);
     showFeedback('success', 'Personal information updated successfully.');
+    } catch (err) {
+      showFeedback(
+        'error',
+        err instanceof Error ? err.message : 'Failed to update profile.'
+      );
+    }
   };
 
   const handleCancelEdit = () => {

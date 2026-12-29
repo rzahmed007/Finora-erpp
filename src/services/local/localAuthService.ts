@@ -1,6 +1,5 @@
 import type { AuthUser } from '../../types/finance';
 import type {
-  IAuthService,
   LoginInput,
   RegisterInput,
 } from '../interfaces/authService';
@@ -35,7 +34,7 @@ function toAuthUser(record: StoredUserRecord): AuthUser {
   };
 }
 
-export const localAuthService: IAuthService = {
+export const localAuthService = {
   getCurrentUser(): AuthUser | null {
     try {
       const raw =

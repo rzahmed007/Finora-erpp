@@ -35,10 +35,10 @@ export const LoginPage: React.FC = () => {
     },
   });
 
-  const onSubmit = (data: LoginFormValues) => {
+  const onSubmit = async (data: LoginFormValues) => {
     setAuthError(null);
     try {
-      login({
+      await login({
         email: data.email,
         password: data.password,
         rememberMe: data.rememberMe,

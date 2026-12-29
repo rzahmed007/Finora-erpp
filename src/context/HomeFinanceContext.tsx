@@ -6,7 +6,7 @@ import type {
   CreateTransactionInput,
   UpdateTransactionInput,
 } from '../services/interfaces/financeService';
-import { localFinanceService } from '../services/local/localFinanceService';
+import { supabaseFinanceService } from '../services/supabase/supabaseFinanceService';
 import type {
   Category,
   ModuleType,
@@ -21,20 +21,25 @@ interface HomeFinanceContextValue {
   categories: Category[];
   settings: UserSettings;
   isLoading: boolean;
+  error: string | null;
+  refreshData: () => Promise<void>;
   addTransaction: (
     input: Omit<CreateTransactionInput, 'moduleType'>
-  ) => Transaction;
+  ) => Promise<Transaction>;
   updateTransaction: (
     id: string,
     updates: UpdateTransactionInput
-  ) => Transaction;
-  deleteTransaction: (id: string) => void;
-  addCategory: (input: Omit<CreateCategoryInput, 'moduleType'>) => Category;
-  updateCategory: (id: string, name: string) => Category;
-  deleteCategory: (id: string, reassignToCategoryId?: string) => void;
-  updateSettings: (updates: Partial<UserSettings>) => void;
-  deleteAllTransactions: () => void;
-  resetDemoData: () => void;
+  ) => Promise<Transaction>;
+  deleteTransaction: (id: string) => Promise<void>;
+  addCategory: (
+    input: Omit<CreateCategoryInput, 'moduleType'>
+  ) => Promise<Category>;
+  updateCategory: (id: string, name: string) => Promise<Category>;
+  deleteCategory: (id: string, reassignToCategoryId?: string) => Promise<void>;
+  updateSettings: (updates: Partial<UserSettings>) => Promise<UserSettings>;
+  uploadAvatar: (file: File) => Promise<string>;
+  deleteAllTransactions: () => Promise<void>;
+  resetDemoData: () => Promise<void>;
   getCategoryName: (categoryId: string) => string;
 }
 
@@ -45,8 +50,7 @@ export const HomeFinanceContext = createContext<HomeFinanceContextValue | null>(
 export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const { user } = useAuth();
-  const userId = user?.id;
+  const { user, isAuthenticated } = useAuth();
 
   const [activeModule, setActiveModuleState] = useState<ModuleType>(() => {
     const saved = localStorage.getItem('finora_active_module_v1');
@@ -57,114 +61,155 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
   const [categories, setCategories] = useState<Category[]>([]);
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_USER_SETTINGS);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const setActiveModule = useCallback((module: ModuleType) => {
     localStorage.setItem('finora_active_module_v1', module);
     setActiveModuleState(module);
   }, []);
 
-  const loadAll = useCallback(() => {
-    setTransactions(localFinanceService.getTransactions(activeModule, userId));
-    setCategories(localFinanceService.getCategories(activeModule, userId));
-    setSettings(localFinanceService.getSettings(user));
-    setIsLoading(false);
-  }, [activeModule, userId, user]);
+  const loadAll = useCallback(async () => {
+    if (!isAuthenticated || !user) {
+      setTransactions([]);
+      setCategories([]);
+      setSettings(DEFAULT_USER_SETTINGS);
+      setIsLoading(false);
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    try {
+      const [txs, cats, userSettings] = await Promise.all([
+        supabaseFinanceService.getTransactions(activeModule),
+        supabaseFinanceService.getCategories(activeModule),
+        supabaseFinanceService.getSettings(user),
+      ]);
+      setTransactions(txs);
+      setCategories(cats);
+      setSettings(userSettings);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Failed to load financial data.'
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }, [activeModule, isAuthenticated, user]);
 
   useEffect(() => {
     loadAll();
   }, [loadAll]);
 
   const addTransaction = useCallback(
-    (input: Omit<CreateTransactionInput, 'moduleType'>) => {
-      const created = localFinanceService.addTransaction(
-        {
-          ...input,
-          moduleType: activeModule,
-        },
-        userId
+    async (input: Omit<CreateTransactionInput, 'moduleType'>) => {
+      const created = await supabaseFinanceService.addTransaction({
+        ...input,
+        moduleType: activeModule,
+      });
+      const updatedList = await supabaseFinanceService.getTransactions(
+        activeModule
       );
-      setTransactions(localFinanceService.getTransactions(activeModule, userId));
+      setTransactions(updatedList);
       return created;
     },
-    [activeModule, userId]
+    [activeModule]
   );
 
   const updateTransaction = useCallback(
-    (id: string, updates: UpdateTransactionInput) => {
-      const updated = localFinanceService.updateTransaction(
+    async (id: string, updates: UpdateTransactionInput) => {
+      const updated = await supabaseFinanceService.updateTransaction(
         id,
-        updates,
-        userId
+        updates
       );
-      setTransactions(localFinanceService.getTransactions(activeModule, userId));
+      const updatedList = await supabaseFinanceService.getTransactions(
+        activeModule
+      );
+      setTransactions(updatedList);
       return updated;
     },
-    [activeModule, userId]
+    [activeModule]
   );
 
   const deleteTransaction = useCallback(
-    (id: string) => {
-      localFinanceService.deleteTransaction(id, userId);
-      setTransactions(localFinanceService.getTransactions(activeModule, userId));
+    async (id: string) => {
+      await supabaseFinanceService.deleteTransaction(id);
+      const updatedList = await supabaseFinanceService.getTransactions(
+        activeModule
+      );
+      setTransactions(updatedList);
     },
-    [activeModule, userId]
+    [activeModule]
   );
 
   const addCategory = useCallback(
-    (input: Omit<CreateCategoryInput, 'moduleType'>) => {
-      const created = localFinanceService.addCategory(
-        {
-          ...input,
-          moduleType: activeModule,
-        },
-        userId
+    async (input: Omit<CreateCategoryInput, 'moduleType'>) => {
+      const created = await supabaseFinanceService.addCategory({
+        ...input,
+        moduleType: activeModule,
+      });
+      const updatedCats = await supabaseFinanceService.getCategories(
+        activeModule
       );
-      setCategories(localFinanceService.getCategories(activeModule, userId));
+      setCategories(updatedCats);
       return created;
     },
-    [activeModule, userId]
+    [activeModule]
   );
 
   const updateCategory = useCallback(
-    (id: string, name: string) => {
-      const updated = localFinanceService.updateCategory(id, name, userId);
-      setCategories(localFinanceService.getCategories(activeModule, userId));
+    async (id: string, name: string) => {
+      const updated = await supabaseFinanceService.updateCategory(id, name);
+      const updatedCats = await supabaseFinanceService.getCategories(
+        activeModule
+      );
+      setCategories(updatedCats);
       return updated;
     },
-    [activeModule, userId]
+    [activeModule]
   );
 
   const deleteCategory = useCallback(
-    (id: string, reassignToCategoryId?: string) => {
+    async (id: string, reassignToCategoryId?: string) => {
       if (reassignToCategoryId) {
-        localFinanceService.reassignCategory(id, reassignToCategoryId, userId);
-        setTransactions(
-          localFinanceService.getTransactions(activeModule, userId)
+        await supabaseFinanceService.reassignCategory(id, reassignToCategoryId);
+        const updatedTxs = await supabaseFinanceService.getTransactions(
+          activeModule
         );
+        setTransactions(updatedTxs);
       }
-      localFinanceService.deleteCategory(id, userId);
-      setCategories(localFinanceService.getCategories(activeModule, userId));
+      await supabaseFinanceService.deleteCategory(id);
+      const updatedCats = await supabaseFinanceService.getCategories(
+        activeModule
+      );
+      setCategories(updatedCats);
     },
-    [activeModule, userId]
+    [activeModule]
   );
 
   const updateSettings = useCallback(
-    (updates: Partial<UserSettings>) => {
-      const updated = localFinanceService.updateSettings(updates, userId);
+    async (updates: Partial<UserSettings>) => {
+      const updated = await supabaseFinanceService.updateSettings(updates);
       setSettings(updated);
+      return updated;
     },
-    [userId]
+    []
   );
 
-  const deleteAllTransactions = useCallback(() => {
-    localFinanceService.deleteAllTransactions(activeModule, userId);
-    setTransactions([]);
-  }, [activeModule, userId]);
+  const uploadAvatar = useCallback(async (file: File) => {
+    const publicUrl = await supabaseFinanceService.uploadAvatar(file);
+    setSettings((prev) => ({ ...prev, avatarUrl: publicUrl }));
+    return publicUrl;
+  }, []);
 
-  const resetDemoData = useCallback(() => {
-    localFinanceService.resetDemoData(user);
-    loadAll();
-  }, [user, loadAll]);
+  const deleteAllTransactions = useCallback(async () => {
+    await supabaseFinanceService.deleteAllTransactions(activeModule);
+    setTransactions([]);
+  }, [activeModule]);
+
+  const resetDemoData = useCallback(async () => {
+    await loadAll();
+  }, [loadAll]);
 
   const getCategoryName = useCallback(
     (categoryId: string) => {
@@ -184,6 +229,8 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
         categories,
         settings,
         isLoading,
+        error,
+        refreshData: loadAll,
         addTransaction,
         updateTransaction,
         deleteTransaction,
@@ -191,6 +238,7 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
         updateCategory,
         deleteCategory,
         updateSettings,
+        uploadAvatar,
         deleteAllTransactions,
         resetDemoData,
         getCategoryName,

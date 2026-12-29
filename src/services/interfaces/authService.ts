@@ -13,9 +13,17 @@ export interface LoginInput {
   rememberMe?: boolean;
 }
 
+export interface RegisterResult {
+  user: AuthUser | null;
+  requiresEmailConfirmation: boolean;
+}
+
 export interface IAuthService {
-  getCurrentUser(): AuthUser | null;
-  register(input: RegisterInput): AuthUser;
-  login(input: LoginInput): AuthUser;
-  logout(): void;
+  getCurrentUser(): Promise<AuthUser | null>;
+  register(input: RegisterInput): Promise<RegisterResult>;
+  login(input: LoginInput): Promise<AuthUser>;
+  logout(): Promise<void>;
+  resetPasswordForEmail(email: string, redirectTo?: string): Promise<void>;
+  updatePassword(newPassword: string): Promise<void>;
+  onAuthStateChange(callback: (user: AuthUser | null) => void): () => void;
 }

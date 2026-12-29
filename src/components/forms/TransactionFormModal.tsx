@@ -78,10 +78,10 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
     }
   }, [isOpen, editingTransaction, type]);
 
-  const handleCreateCategory = () => {
+  const handleCreateCategory = async () => {
     const trimmed = newCategoryName.trim();
     if (!trimmed) return;
-    const created = addCategory({ type, name: trimmed });
+    const created = await addCategory({ type, name: trimmed });
     setValue('categoryId', created.id, { shouldValidate: true });
     setNewCategoryName('');
     setIsAddingCategory(false);

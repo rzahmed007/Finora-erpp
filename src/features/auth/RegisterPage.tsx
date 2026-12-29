@@ -53,15 +53,24 @@ export const RegisterPage: React.FC = () => {
     },
   });
 
-  const onSubmit = (data: RegisterFormValues) => {
+  const [confirmationMessage, setConfirmationMessage] = useState<string | null>(null);
+
+  const onSubmit = async (data: RegisterFormValues) => {
     setAuthError(null);
+    setConfirmationMessage(null);
     try {
-      registerUser({
+      const result = await registerUser({
         fullName: data.fullName,
         email: data.email,
         mobileNumber: data.mobileNumber,
         password: data.password,
       });
+      if (result.requiresEmailConfirmation) {
+        setConfirmationMessage(
+          'Account created! Please check your email inbox and click the confirmation link before signing in.'
+        );
+        return;
+      }
       navigate('/modules', { replace: true });
     } catch (err) {
       setAuthError(
@@ -91,6 +100,12 @@ export const RegisterPage: React.FC = () => {
           {authError && (
             <div className="mb-4 px-3.5 py-2.5 rounded-[10px] bg-[#FDF2F2] border border-[#D14343]/20 text-xs text-[#D14343]">
               {authError}
+            </div>
+          )}
+
+          {confirmationMessage && (
+            <div className="mb-4 p-3 rounded-[10px] bg-[#F2F7F3] border border-[#1B4720]/20 text-xs text-[#1B4720]">
+              {confirmationMessage}
             </div>
           )}
 

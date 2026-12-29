@@ -16,12 +16,26 @@ import { TransactionsPage } from '../features/transactions/TransactionsPage';
 import { useAuth } from '../hooks/useAuth';
 
 const ProtectedRoute: React.FC = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f6f7f9] text-[#556173] text-sm font-medium">
+        Restoring session...
+      </div>
+    );
+  }
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 };
 
 const PublicOnlyRoute: React.FC = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f6f7f9] text-[#556173] text-sm font-medium">
+        Loading...
+      </div>
+    );
+  }
   return isAuthenticated ? <Navigate to="/modules" replace /> : <Outlet />;
 };
 
