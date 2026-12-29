@@ -4,6 +4,7 @@ import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { Modal } from '../../components/common/Modal';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
 import type { UserSettings } from '../../types/finance';
 
@@ -14,7 +15,9 @@ export const SettingsPage: React.FC = () => {
     transactions,
     updateSettings,
     deleteAllTransactions,
+    clearModuleData,
     resetDemoData,
+    activeModule,
   } = useHomeFinance();
 
   const [profileName, setProfileName] = useState(settings.profileName);
@@ -26,6 +29,37 @@ export const SettingsPage: React.FC = () => {
   const [saved, setSaved] = useState(false);
   const [deleteTxOpen, setDeleteTxOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+  const [clearModuleOpen, setClearModuleOpen] = useState(false);
+  const [clearConfirmText, setClearConfirmText] = useState('');
+  const [isClearingModule, setIsClearingModule] = useState(false);
+  const [clearError, setClearError] = useState<string | null>(null);
+  const [clearSuccess, setClearSuccess] = useState<string | null>(null);
+
+  const requiredClearPhrase =
+    activeModule === 'home' ? 'CLEAR HOME' : 'CLEAR PERSONAL';
+  const moduleLabel =
+    activeModule === 'home' ? 'Home Finance' : 'Personal Finance';
+
+  const handleClearModuleData = async () => {
+    if (clearConfirmText !== requiredClearPhrase || isClearingModule) return;
+    setIsClearingModule(true);
+    setClearError(null);
+    setClearSuccess(null);
+    try {
+      const res = await clearModuleData(activeModule);
+      setClearModuleOpen(false);
+      setClearConfirmText('');
+      setClearSuccess(
+        `${moduleLabel} data cleared (${res.transactions_deleted} transactions, ${res.categories_deleted} categories removed).`
+      );
+    } catch (err) {
+      setClearError(
+        err instanceof Error ? err.message : 'Failed to clear module data.'
+      );
+    } finally {
+      setIsClearingModule(false);
+    }
+  };
 
   const handleExportData = () => {
     const payload = {
@@ -232,7 +266,24 @@ export const SettingsPage: React.FC = () => {
             <RotateCcw className="w-4 h-4" />
             Clear All Local Data
           </Button>
+          <Button
+            variant="danger"
+            onClick={() => {
+              setClearConfirmText('');
+              setClearError(null);
+              setClearModuleOpen(true);
+            }}
+          >
+            <Trash2 className="w-4 h-4" />
+            Clear {moduleLabel} Data
+          </Button>
         </div>
+
+        {clearSuccess && (
+          <div className="mt-4 p-3 rounded-[10px] bg-[#F2F7F3] border border-[#1B4720]/20 text-xs text-[#1B4720]">
+            {clearSuccess}
+          </div>
+        )}
       </Card>
 
       <ConfirmDialog
@@ -252,6 +303,69 @@ export const SettingsPage: React.FC = () => {
         message="This will permanently delete all locally stored transactions and restore default categories and settings."
         confirmLabel="Clear Everything"
       />
+
+      <Modal
+        isOpen={clearModuleOpen}
+        onClose={() => {
+          if (!isClearingModule) {
+            setClearModuleOpen(false);
+            setClearConfirmText('');
+            setClearError(null);
+          }
+        }}
+        title={`Clear ${moduleLabel} Data?`}
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-[#555555] leading-relaxed">
+            All {moduleLabel} transactions and categories will be permanently
+            deleted. This action cannot be undone.
+          </p>
+
+          <div>
+            <label className="block text-xs font-medium text-[#333333] mb-1.5">
+              Type <strong className="text-[#111111]">{requiredClearPhrase}</strong>{' '}
+              to confirm
+            </label>
+            <input
+              type="text"
+              value={clearConfirmText}
+              onChange={(e) => setClearConfirmText(e.target.value)}
+              placeholder={requiredClearPhrase}
+              disabled={isClearingModule}
+              className="w-full h-10 px-3 text-sm bg-white border border-[#E5E7E5] rounded-[10px] focus:outline-none focus:border-[#D14343]"
+            />
+          </div>
+
+          {clearError && (
+            <div className="p-3 rounded-[10px] bg-red-50 border border-red-200 text-xs text-red-700">
+              {clearError}
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-2 pt-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setClearModuleOpen(false);
+                setClearConfirmText('');
+                setClearError(null);
+              }}
+              disabled={isClearingModule}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              onClick={handleClearModuleData}
+              disabled={
+                clearConfirmText !== requiredClearPhrase || isClearingModule
+              }
+            >
+              {isClearingModule ? 'Clearing...' : 'Clear Data'}
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

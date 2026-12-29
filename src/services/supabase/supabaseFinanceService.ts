@@ -385,4 +385,27 @@ export const supabaseFinanceService = {
     const modules = (data || []).map((row) => row.module_type as ModuleType);
     return modules.length > 0 ? modules : ['home'];
   },
+
+  async clearModuleData(moduleType: ModuleType): Promise<{
+    success: boolean;
+    module: ModuleType;
+    transactions_deleted: number;
+    categories_deleted: number;
+  }> {
+    await requireUserId();
+    const { data, error } = await supabase.rpc('clear_module_data', {
+      p_module_type: moduleType,
+    });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data as {
+      success: boolean;
+      module: ModuleType;
+      transactions_deleted: number;
+      categories_deleted: number;
+    };
+  },
 };

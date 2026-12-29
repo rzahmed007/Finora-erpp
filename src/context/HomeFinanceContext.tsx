@@ -49,6 +49,12 @@ interface HomeFinanceContextValue {
   updateSettings: (updates: Partial<UserSettings>) => Promise<UserSettings>;
   uploadAvatar: (file: File) => Promise<string>;
   deleteAllTransactions: () => Promise<void>;
+  clearModuleData: (moduleType?: ModuleType) => Promise<{
+    success: boolean;
+    module: ModuleType;
+    transactions_deleted: number;
+    categories_deleted: number;
+  }>;
   resetDemoData: () => Promise<void>;
   getCategoryName: (categoryId: string) => string;
 }
@@ -307,6 +313,22 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
     setTransactions([]);
   }, [activeModule]);
 
+  const clearModuleData = useCallback(
+    async (targetModule: ModuleType = activeModule) => {
+      const result = await supabaseFinanceService.clearModuleData(targetModule);
+      if (user?.id) {
+        moduleCacheRef.current.delete(`${user.id}:${targetModule}`);
+      }
+      if (targetModule === activeModule) {
+        setTransactions([]);
+        setCategories([]);
+        await loadAll();
+      }
+      return result;
+    },
+    [activeModule, user?.id, loadAll]
+  );
+
   const resetDemoData = useCallback(async () => {
     await loadAll();
   }, [loadAll]);
@@ -344,6 +366,7 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
         updateSettings,
         uploadAvatar,
         deleteAllTransactions,
+        clearModuleData,
         resetDemoData,
         getCategoryName,
       }}
