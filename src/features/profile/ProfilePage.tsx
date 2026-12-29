@@ -201,33 +201,37 @@ export const ProfilePage: React.FC = () => {
         </div>
       )}
 
-      {/* A. Profile Overview */}
-      <Card>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="relative w-20 h-20 shrink-0">
-              {settings.avatarUrl ? (
-                <img
-                  src={settings.avatarUrl}
-                  alt={settings.profileName}
-                  className="w-20 h-20 rounded-[14px] object-cover border border-[#EAEAEA]"
-                />
-              ) : (
-                <div className="w-20 h-20 rounded-[14px] bg-[#252323] text-white text-2xl font-bold flex items-center justify-center">
-                  {initials || 'HU'}
-                </div>
-              )}
+      {/* A. Profile Overview Hero */}
+      <Card padding="none" className="overflow-hidden">
+        <div className="h-20 bg-[#252323] relative">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:16px_16px]" />
+        </div>
+        <div className="px-6 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 -mt-10 relative z-10">
+            <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+              <div className="relative w-20 h-20 shrink-0">
+                {settings.avatarUrl ? (
+                  <img
+                    src={settings.avatarUrl}
+                    alt={settings.profileName}
+                    className="w-20 h-20 rounded-[14px] object-cover border-4 border-white bg-white shadow-sm"
+                  />
+                ) : (
+                  <div className="w-20 h-20 rounded-[14px] bg-[#252323] text-white text-2xl font-bold flex items-center justify-center border-4 border-white shadow-sm">
+                    {initials || 'HU'}
+                  </div>
+                )}
 
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-[8px] bg-white border border-[#EAEAEA] text-[#252323] hover:bg-[#F5F5F5] flex items-center justify-center shadow-sm"
-                title="Upload profile picture"
-                aria-label="Upload profile picture"
-              >
-                <Camera className="w-3.5 h-3.5" />
-              </button>
-              <input
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-[8px] bg-white border border-[#EAEAEA] text-[#252323] hover:bg-[#F5F5F5] flex items-center justify-center shadow-sm"
+                  title="Upload profile picture"
+                  aria-label="Upload profile picture"
+                >
+                  <Camera className="w-3.5 h-3.5" />
+                </button>
+                <input
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
@@ -276,6 +280,7 @@ export const ProfilePage: React.FC = () => {
               Edit Profile
             </Button>
           )}
+          </div>
         </div>
       </Card>
 

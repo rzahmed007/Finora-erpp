@@ -1,4 +1,4 @@
-import { Check, Download, RotateCcw, Trash2 } from 'lucide-react';
+import { Check, Download, Globe, RotateCcw, Trash2, User } from 'lucide-react';
 import React, { useState } from 'react';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
@@ -96,22 +96,37 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl">
-      <div>
-        <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
-          Settings
-        </h2>
-        <p className="text-sm text-[#666666]">
-          Manage your profile, formatting preferences, and default categories.
-        </p>
+    <div className="space-y-6 max-w-6xl">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-[#EAEAEA]">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
+            Settings
+          </h2>
+          <p className="text-sm text-[#666666]">
+            Manage your profile, formatting preferences, and workspace data.
+          </p>
+        </div>
+        <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-[8px] bg-[#F5F5F5] border border-[#EAEAEA] text-xs font-medium text-[#252323]">
+          {moduleLabel}
+        </span>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Profile Information */}
         <Card>
-          <h3 className="text-base font-semibold text-[#252323] mb-4">
-            Profile Information
-          </h3>
+          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-[#EAEAEA]">
+            <div className="w-9 h-9 rounded-[10px] bg-[#F5F5F5] border border-[#EAEAEA] flex items-center justify-center text-[#252323]">
+              <User className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-[#252323]">
+                Profile Information
+              </h3>
+              <p className="text-xs text-[#666666]">
+                Update your account identity and household label.
+              </p>
+            </div>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-[#252323] mb-1.5">
@@ -151,9 +166,19 @@ export const SettingsPage: React.FC = () => {
 
         {/* Preferences */}
         <Card>
-          <h3 className="text-base font-semibold text-[#252323] mb-4">
-            Preferences
-          </h3>
+          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-[#EAEAEA]">
+            <div className="w-9 h-9 rounded-[10px] bg-[#F5F5F5] border border-[#EAEAEA] flex items-center justify-center text-[#252323]">
+              <Globe className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-[#252323]">
+                Regional &amp; Formatting Preferences
+              </h3>
+              <p className="text-xs text-[#666666]">
+                Configure currency, date formatting, and time zone defaults.
+              </p>
+            </div>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-medium text-[#252323] mb-1.5">
