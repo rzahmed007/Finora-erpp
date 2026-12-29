@@ -1,4 +1,10 @@
-import React, { createContext, useCallback, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { DEFAULT_USER_SETTINGS } from '../data/defaults/homeFinanceDefaults';
 import { useAuth } from '../hooks/useAuth';
 import type {
@@ -69,7 +75,28 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // In-memory cache keyed by `${userId}:${moduleType}` to prevent cross-user leakage
+  const moduleCacheRef = useRef<
+    Map<string, { transactions: Transaction[]; categories: Category[] }>
+  >(new Map());
+  const settingsCacheRef = useRef<Map<string, UserSettings>>(new Map());
+  const prevUserIdRef = useRef<string | undefined>(undefined);
+
   const hasPersonalAccess = moduleAccess.includes('personal');
+
+  // Clear caches when user logs out or switches accounts
+  useEffect(() => {
+    const currentUserId = user?.id;
+    if (prevUserIdRef.current && prevUserIdRef.current !== currentUserId) {
+      moduleCacheRef.current.clear();
+      settingsCacheRef.current.clear();
+    }
+    if (!isAuthenticated) {
+      moduleCacheRef.current.clear();
+      settingsCacheRef.current.clear();
+    }
+    prevUserIdRef.current = currentUserId;
+  }, [user?.id, isAuthenticated]);
 
   const setActiveModule = useCallback(
     (module: ModuleType) => {
@@ -93,6 +120,9 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
       const access = await supabaseFinanceService.getModuleAccess();
       setModuleAccess(access);
       if (activeModule === 'personal' && !access.includes('personal')) {
+        if (user?.id) {
+          moduleCacheRef.current.delete(`${user.id}:personal`);
+        }
         localStorage.setItem('finora_active_module_v1', 'home');
         setActiveModuleState('home');
       }
@@ -124,21 +154,44 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
       return;
     }
 
-    setIsLoading(true);
+    const cacheKey = `${user.id}:${activeModule}`;
+    const cachedModule = moduleCacheRef.current.get(cacheKey);
+    const cachedSettings = settingsCacheRef.current.get(user.id);
+
+    if (cachedModule) {
+      setTransactions(cachedModule.transactions);
+      setCategories(cachedModule.categories);
+      if (cachedSettings) {
+        setSettings(cachedSettings);
+      }
+      setIsLoading(false);
+    } else {
+      setIsLoading(true);
+    }
+
     setError(null);
     try {
       const [txs, cats, userSettings] = await Promise.all([
         supabaseFinanceService.getTransactions(activeModule),
         supabaseFinanceService.getCategories(activeModule),
-        supabaseFinanceService.getSettings(user),
+        cachedSettings
+          ? Promise.resolve(cachedSettings)
+          : supabaseFinanceService.getSettings(user),
       ]);
+      moduleCacheRef.current.set(cacheKey, {
+        transactions: txs,
+        categories: cats,
+      });
+      settingsCacheRef.current.set(user.id, userSettings);
       setTransactions(txs);
       setCategories(cats);
       setSettings(userSettings);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to load financial data.'
-      );
+      if (!cachedModule) {
+        setError(
+          err instanceof Error ? err.message : 'Failed to load financial data.'
+        );
+      }
     } finally {
       setIsLoading(false);
     }
