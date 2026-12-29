@@ -178,23 +178,6 @@ export const supabaseFinanceService = {
       .order('created_at', { ascending: true });
 
     if (error) throw new Error(error.message);
-
-    // Ensure default categories exist if user has none yet
-    if (!data || data.length === 0) {
-      await supabase.rpc('initialize_default_categories', {
-        target_user_id: userId,
-      });
-      const { data: retryData, error: retryError } = await supabase
-        .from('categories')
-        .select('*')
-        .eq('user_id', userId)
-        .eq('module_type', moduleType)
-        .order('created_at', { ascending: true });
-
-      if (retryError) throw new Error(retryError.message);
-      return (retryData as DbCategoryRow[]).map(mapCategory);
-    }
-
     return (data as DbCategoryRow[]).map(mapCategory);
   },
 

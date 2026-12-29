@@ -118,8 +118,16 @@ export const CategoriesPage: React.FC = () => {
       {items.length === 0 ? (
         <EmptyState
           icon={<FolderKanban className="w-5 h-5" />}
-          title="No categories found"
-          description="Try adjusting your search or add a new category."
+          title={
+            search.trim()
+              ? 'No categories found'
+              : 'No categories yet. Create your first category to get started.'
+          }
+          description={
+            search.trim()
+              ? 'Try adjusting your search or add a new category.'
+              : `Create your first ${type} category for this module.`
+          }
         />
       ) : (
         <div className="divide-y divide-[#EFEFEF]">
