@@ -93,7 +93,7 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8F7] flex flex-col justify-center items-center p-4 py-8">
+    <div className="min-h-screen bg-white flex flex-col justify-center items-center p-4 py-8 sm:p-6">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-6">
           <div className="w-11 h-11 rounded-[12px] bg-[#1B4720] text-white font-bold text-lg flex items-center justify-center shadow-sm">

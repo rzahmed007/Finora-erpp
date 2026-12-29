@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "./styles/design-system.css";
 
+html,
+body {
+  background-color: #FFFFFF;
+  color: #111111;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
 @layer base {
   html,
   body {

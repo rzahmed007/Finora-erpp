@@ -1,26 +1,26 @@
 import {
   ArrowLeftRight,
   BarChart3,
-  LayoutDashboard,
-  TrendingDown,
-  TrendingUp,
+  FolderKanban,
+  Home,
+  Settings,
 } from 'lucide-react';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { cn } from '../../utils/cn';
 
 const MOBILE_NAV_ITEMS = [
-  { label: 'Overview', to: '/', icon: LayoutDashboard },
-  { label: 'Income', to: '/income', icon: TrendingUp },
-  { label: 'Expenses', to: '/expenses', icon: TrendingDown },
+  { label: 'Home', to: '/', icon: Home },
+  { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
-  { label: 'History', to: '/transactions', icon: ArrowLeftRight },
+  { label: 'Categories', to: '/categories', icon: FolderKanban },
+  { label: 'Settings', to: '/settings', icon: Settings },
 ];
 
 export const MobileBottomNav: React.FC = () => {
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 h-16 bg-white border-t border-[#E5E7E5] flex items-center justify-around px-1 lg:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EAEAEA] flex items-center justify-around px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] lg:hidden"
       aria-label="Mobile bottom navigation"
     >
       {MOBILE_NAV_ITEMS.map((item) => {
@@ -32,14 +32,14 @@ export const MobileBottomNav: React.FC = () => {
             end={item.to === '/'}
             className={({ isActive }) =>
               cn(
-                'flex flex-col items-center justify-center gap-1 px-2.5 py-1.5 rounded-[10px] text-[11px] font-medium transition-colors min-w-[56px]',
+                'flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-[10px] text-[11px] font-medium transition-all min-w-[58px] min-h-[48px]',
                 isActive
-                  ? 'text-[#1B4720] bg-[#F2F7F3]'
-                  : 'text-[#777777] hover:text-[#111111]'
+                  ? 'text-[#1B4720] bg-[#F2F7F3] font-semibold'
+                  : 'text-[#666666] hover:text-[#111111] active:scale-95'
               )
             }
           >
-            <Icon className="w-4 h-4 shrink-0" />
+            <Icon className="w-[18px] h-[18px] shrink-0" />
             <span className="truncate">{item.label}</span>
           </NavLink>
         );
