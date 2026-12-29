@@ -1,5 +1,5 @@
-import { ArrowRight, Home, LogOut, User } from 'lucide-react';
-import React from 'react';
+import { ArrowRight, Home, Lock, LogOut, RefreshCw, ShieldAlert, User } from 'lucide-react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
@@ -10,9 +10,18 @@ import type { ModuleType } from '../../types/finance';
 export const ModuleSelectionPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const { setActiveModule } = useHomeFinance();
+  const {
+    setActiveModule,
+    hasPersonalAccess,
+    moduleAccessLoading,
+    refreshModuleAccess,
+  } = useHomeFinance();
+  const [requestSent, setRequestSent] = useState(false);
 
   const handleSelectModule = (module: ModuleType) => {
+    if (module === 'personal' && !hasPersonalAccess) {
+      return;
+    }
     setActiveModule(module);
     navigate('/', { replace: true });
   };
@@ -91,28 +100,85 @@ export const ModuleSelectionPage: React.FC = () => {
           {/* Card 2 — Personal Finance */}
           <Card
             padding="lg"
-            className="flex flex-col justify-between hover:border-[#1B4720]/40 transition-colors"
+            className={`flex flex-col justify-between transition-colors ${
+              hasPersonalAccess
+                ? 'hover:border-[#1B4720]/40'
+                : 'opacity-90 border-[#E5E7EB]'
+            }`}
           >
             <div>
-              <div className="w-12 h-12 rounded-[12px] bg-[#F2F7F3] text-[#1B4720] flex items-center justify-center mb-4">
-                <User className="w-6 h-6" />
+              <div className="flex items-center justify-between mb-4">
+                <div
+                  className={`w-12 h-12 rounded-[12px] flex items-center justify-center ${
+                    hasPersonalAccess
+                      ? 'bg-[#F2F7F3] text-[#1B4720]'
+                      : 'bg-[#F3F4F6] text-[#6B7280]'
+                  }`}
+                >
+                  {hasPersonalAccess ? (
+                    <User className="w-6 h-6" />
+                  ) : (
+                    <Lock className="w-6 h-6" />
+                  )}
+                </div>
+                {!hasPersonalAccess && !moduleAccessLoading && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                    <ShieldAlert className="w-3 h-3" />
+                    Locked
+                  </span>
+                )}
               </div>
               <h2 className="text-lg font-bold text-[#111111]">
                 Personal Finance
               </h2>
               <p className="mt-2 text-sm text-[#777777] leading-relaxed">
-                Manage your personal income, spending and financial activities.
+                {hasPersonalAccess
+                  ? 'Manage your personal income, spending and financial activities.'
+                  : 'Personal Finance access requires administrator approval.'}
               </p>
+              {!hasPersonalAccess && requestSent && (
+                <p className="mt-2 text-xs text-[#1B4720] bg-[#F2F7F3] p-2.5 rounded-[8px]">
+                  Access request noted. Please contact your administrator with
+                  your registered mobile number ({user?.mobileNumber || user?.id})
+                  to enable Personal Finance.
+                </p>
+              )}
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#EFEFEF]">
-              <Button
-                className="w-full justify-between"
-                onClick={() => handleSelectModule('personal')}
-              >
-                <span>Open Personal Finance</span>
-                <ArrowRight className="w-4 h-4" />
-              </Button>
+              {hasPersonalAccess ? (
+                <Button
+                  className="w-full justify-between"
+                  onClick={() => handleSelectModule('personal')}
+                >
+                  <span>Open Personal Finance</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    className="flex-1"
+                    onClick={() => setRequestSent(true)}
+                    disabled={moduleAccessLoading}
+                  >
+                    Request Access
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => refreshModuleAccess()}
+                    disabled={moduleAccessLoading}
+                    title="Refresh permissions"
+                  >
+                    <RefreshCw
+                      className={`w-4 h-4 ${
+                        moduleAccessLoading ? 'animate-spin' : ''
+                      }`}
+                    />
+                  </Button>
+                </div>
+              )}
             </div>
           </Card>
         </div>

@@ -17,6 +17,10 @@ import type {
 interface HomeFinanceContextValue {
   activeModule: ModuleType;
   setActiveModule: (module: ModuleType) => void;
+  moduleAccess: ModuleType[];
+  hasPersonalAccess: boolean;
+  moduleAccessLoading: boolean;
+  refreshModuleAccess: () => Promise<void>;
   transactions: Transaction[];
   categories: Category[];
   settings: UserSettings;
@@ -60,13 +64,56 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_USER_SETTINGS);
+  const [moduleAccess, setModuleAccess] = useState<ModuleType[]>(['home']);
+  const [moduleAccessLoading, setModuleAccessLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const setActiveModule = useCallback((module: ModuleType) => {
-    localStorage.setItem('finora_active_module_v1', module);
-    setActiveModuleState(module);
-  }, []);
+  const hasPersonalAccess = moduleAccess.includes('personal');
+
+  const setActiveModule = useCallback(
+    (module: ModuleType) => {
+      if (module === 'personal' && !moduleAccess.includes('personal')) {
+        return;
+      }
+      localStorage.setItem('finora_active_module_v1', module);
+      setActiveModuleState(module);
+    },
+    [moduleAccess]
+  );
+
+  const refreshModuleAccess = useCallback(async () => {
+    if (!isAuthenticated || !user) {
+      setModuleAccess(['home']);
+      setModuleAccessLoading(false);
+      return;
+    }
+    setModuleAccessLoading(true);
+    try {
+      const access = await supabaseFinanceService.getModuleAccess();
+      setModuleAccess(access);
+      if (activeModule === 'personal' && !access.includes('personal')) {
+        localStorage.setItem('finora_active_module_v1', 'home');
+        setActiveModuleState('home');
+      }
+    } catch {
+      setModuleAccess(['home']);
+    } finally {
+      setModuleAccessLoading(false);
+    }
+  }, [isAuthenticated, user, activeModule]);
+
+  useEffect(() => {
+    refreshModuleAccess();
+  }, [refreshModuleAccess]);
+
+  useEffect(() => {
+    const onFocus = () => {
+      refreshModuleAccess();
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [refreshModuleAccess]);
 
   const loadAll = useCallback(async () => {
     if (!isAuthenticated || !user) {
@@ -225,6 +272,10 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
       value={{
         activeModule,
         setActiveModule,
+        moduleAccess,
+        hasPersonalAccess,
+        moduleAccessLoading,
+        refreshModuleAccess,
         transactions,
         categories,
         settings,

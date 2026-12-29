@@ -46,7 +46,7 @@ export const LoginPage: React.FC = () => {
         password: data.password,
         rememberMe: data.rememberMe,
       });
-      navigate('/modules', { replace: true });
+      navigate('/', { replace: true });
     } catch (err) {
       setAuthError(
         err instanceof Error

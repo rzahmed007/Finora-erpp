@@ -1,5 +1,5 @@
 import { format } from 'date-fns';
-import { Bell, Menu } from 'lucide-react';
+import { Bell, Lock, Menu } from 'lucide-react';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
@@ -33,7 +33,8 @@ const ROUTE_TITLES: Record<string, { title: string; breadcrumb: string }> = {
 
 export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const location = useLocation();
-  const { settings, activeModule, setActiveModule } = useHomeFinance();
+  const { settings, activeModule, setActiveModule, hasPersonalAccess } =
+    useHomeFinance();
   const moduleLabel =
     activeModule === 'home' ? 'Home Finance' : 'Personal Finance';
 
@@ -87,13 +88,22 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           </button>
           <button
             type="button"
-            onClick={() => setActiveModule('personal')}
-            className={`px-2.5 py-1 text-xs font-medium rounded-[8px] transition-colors ${
-              activeModule === 'personal'
+            disabled={!hasPersonalAccess}
+            onClick={() => hasPersonalAccess && setActiveModule('personal')}
+            title={
+              hasPersonalAccess
+                ? 'Switch to Personal Finance'
+                : 'Personal Finance is locked. Contact your administrator to request access.'
+            }
+            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-[8px] transition-colors ${
+              !hasPersonalAccess
+                ? 'text-[#9CA3AF] cursor-not-allowed'
+                : activeModule === 'personal'
                 ? 'bg-[#1B4720] text-white'
                 : 'text-[#777777] hover:text-[#111111]'
             }`}
           >
+            {!hasPersonalAccess && <Lock className="w-3 h-3" />}
             Personal
           </button>
         </div>

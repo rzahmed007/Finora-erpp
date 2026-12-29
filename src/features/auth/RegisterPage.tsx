@@ -65,7 +65,7 @@ export const RegisterPage: React.FC = () => {
         setPendingPhone(fullPhone);
         return;
       }
-      navigate('/modules', { replace: true });
+      navigate('/', { replace: true });
     } catch (err) {
       setAuthError(
         err instanceof Error
@@ -82,7 +82,7 @@ export const RegisterPage: React.FC = () => {
     setVerifyingOtp(true);
     try {
       await verifyPhoneOtp(pendingPhone, otpCode.trim());
-      navigate('/modules', { replace: true });
+      navigate('/', { replace: true });
     } catch (err) {
       setAuthError(
         err instanceof Error ? err.message : 'OTP verification failed.'

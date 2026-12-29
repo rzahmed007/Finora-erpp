@@ -8,7 +8,6 @@ import { CategoriesPage } from '../features/categories/CategoriesPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { ExpensesPage } from '../features/expenses/ExpensesPage';
 import { IncomePage } from '../features/income/IncomePage';
-import { ModuleSelectionPage } from '../features/modules/ModuleSelectionPage';
 import { ProfilePage } from '../features/profile/ProfilePage';
 import { ReportsPage } from '../features/reports/ReportsPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
@@ -36,7 +35,7 @@ const PublicOnlyRoute: React.FC = () => {
       </div>
     );
   }
-  return isAuthenticated ? <Navigate to="/modules" replace /> : <Outlet />;
+  return isAuthenticated ? <Navigate to="/" replace /> : <Outlet />;
 };
 
 export const AppRoutes: React.FC = () => {
@@ -51,7 +50,7 @@ export const AppRoutes: React.FC = () => {
 
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
-        <Route path="/modules" element={<ModuleSelectionPage />} />
+        <Route path="/modules" element={<Navigate to="/" replace />} />
         <Route element={<AppLayout />}>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/income" element={<IncomePage />} />

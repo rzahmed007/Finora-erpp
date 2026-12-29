@@ -373,4 +373,16 @@ export const supabaseFinanceService = {
 
     if (error) throw new Error(error.message);
   },
+
+  async getModuleAccess(): Promise<ModuleType[]> {
+    const userId = await requireUserId();
+    const { data, error } = await supabase
+      .from('user_module_access')
+      .select('module_type')
+      .eq('user_id', userId);
+
+    if (error) throw new Error(error.message);
+    const modules = (data || []).map((row) => row.module_type as ModuleType);
+    return modules.length > 0 ? modules : ['home'];
+  },
 };
