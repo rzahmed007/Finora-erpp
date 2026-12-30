@@ -11,6 +11,7 @@ import React, { useMemo, useState } from 'react';
 import { MonthlyTrendChart } from '../../components/charts/MonthlyTrendChart';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
+import { DatePicker } from '../../components/common/DatePicker';
 import { Card } from '../../components/common/Card';
 import { EmptyState } from '../../components/common/EmptyState';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
@@ -179,18 +180,17 @@ export const ReportsPage: React.FC = () => {
 
           {range === 'custom' && (
             <div className="flex items-center gap-2">
-              <input
-                type="date"
+              <DatePicker
                 value={customStart}
-                onChange={(e) => setCustomStart(e.target.value)}
-                className="h-10 px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
+                onChange={setCustomStart}
+                className="w-[150px]"
               />
               <span className="text-xs text-[#666666]">to</span>
-              <input
-                type="date"
+              <DatePicker
                 value={customEnd}
-                onChange={(e) => setCustomEnd(e.target.value)}
-                className="h-10 px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
+                onChange={setCustomEnd}
+                className="w-[150px]"
+                align="right"
               />
             </div>
           )}

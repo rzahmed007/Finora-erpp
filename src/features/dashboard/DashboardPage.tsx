@@ -110,11 +110,7 @@ export const DashboardPage: React.FC = () => {
           <MonthPicker value={selectedMonth} onChange={setSelectedMonth} />
           <Button onClick={() => openAddModal('income')}>
             <Plus className="w-4 h-4" />
-            Add Income
-          </Button>
-          <Button variant="outline" onClick={() => openAddModal('expense')}>
-            <Plus className="w-4 h-4" />
-            Add Expense
+            Add Transaction
           </Button>
         </div>
       </div>

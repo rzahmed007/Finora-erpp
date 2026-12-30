@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
 import type { Transaction, TransactionType } from '../../types/finance';
 import { Button } from '../common/Button';
+import { DatePicker } from '../common/DatePicker';
 import { Modal } from '../common/Modal';
 
 const transactionSchema = z.object({
@@ -35,16 +36,18 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
 }) => {
   const { categories, addTransaction, updateTransaction, addCategory } =
     useHomeFinance();
+  const [activeType, setActiveType] = useState<TransactionType>(type);
   const [isAddingCategory, setIsAddingCategory] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState('');
 
-  const filteredCategories = categories.filter((c) => c.type === type);
+  const filteredCategories = categories.filter((c) => c.type === activeType);
 
   const {
     register,
     handleSubmit,
     reset,
     setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionSchema),
@@ -58,6 +61,8 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
+      setActiveType(type);
+      const initialCategories = categories.filter((c) => c.type === type);
       if (editingTransaction) {
         reset({
           amount: editingTransaction.amount,
@@ -68,7 +73,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
       } else {
         reset({
           amount: undefined,
-          categoryId: filteredCategories[0]?.id ?? '',
+          categoryId: initialCategories[0]?.id ?? '',
           transactionDate: format(new Date(), 'yyyy-MM-dd'),
           description: '',
         });
@@ -78,10 +83,18 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
     }
   }, [isOpen, editingTransaction, type]);
 
+  const handleTypeChange = (nextType: TransactionType) => {
+    setActiveType(nextType);
+    const nextCategories = categories.filter((c) => c.type === nextType);
+    setValue('categoryId', nextCategories[0]?.id ?? '', { shouldValidate: true });
+    setIsAddingCategory(false);
+    setNewCategoryName('');
+  };
+
   const handleCreateCategory = async () => {
     const trimmed = newCategoryName.trim();
     if (!trimmed) return;
-    const created = await addCategory({ type, name: trimmed });
+    const created = await addCategory({ type: activeType, name: trimmed });
     setValue('categoryId', created.id, { shouldValidate: true });
     setNewCategoryName('');
     setIsAddingCategory(false);
@@ -97,7 +110,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
       });
     } else {
       addTransaction({
-        transactionType: type,
+        transactionType: activeType,
         amount: data.amount,
         categoryId: data.categoryId,
         transactionDate: data.transactionDate,
@@ -107,7 +120,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
     onClose();
   };
 
-  const isIncome = type === 'income';
+  const isIncome = activeType === 'income';
   const title = editingTransaction
     ? `Edit ${isIncome ? 'Income' : 'Expense'}`
     : `Add ${isIncome ? 'Income' : 'Expense'}`;
@@ -120,6 +133,32 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
       subtitle={`Home Finance • ${isIncome ? 'Income Record' : 'Expense Record'}`}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        {!editingTransaction && (
+          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F5F5F5] border border-[#EAEAEA] rounded-[10px]">
+            <button
+              type="button"
+              onClick={() => handleTypeChange('income')}
+              className={`py-1.5 text-xs font-semibold rounded-[8px] transition-all ${
+                activeType === 'income'
+                  ? 'bg-[#252323] text-white shadow-sm'
+                  : 'text-[#666666] hover:text-[#252323]'
+              }`}
+            >
+              Income
+            </button>
+            <button
+              type="button"
+              onClick={() => handleTypeChange('expense')}
+              className={`py-1.5 text-xs font-semibold rounded-[8px] transition-all ${
+                activeType === 'expense'
+                  ? 'bg-[#252323] text-white shadow-sm'
+                  : 'text-[#666666] hover:text-[#252323]'
+              }`}
+            >
+              Expense
+            </button>
+          </div>
+        )}
         <div>
           <label className="block text-xs font-medium text-[#252323] mb-1.5">
             Amount (₹) <span className="text-[#C93B3B]">*</span>
@@ -196,10 +235,11 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
           <label className="block text-xs font-medium text-[#252323] mb-1.5">
             Date <span className="text-[#C93B3B]">*</span>
           </label>
-          <input
-            type="date"
-            {...register('transactionDate')}
-            className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323] focus:ring-2 focus:ring-[#252323]/15"
+          <DatePicker
+            value={watch('transactionDate')}
+            onChange={(val) =>
+              setValue('transactionDate', val, { shouldValidate: true })
+            }
           />
           {errors.transactionDate && (
             <p className="mt-1 text-xs text-[#C93B3B]">
