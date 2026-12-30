@@ -43,7 +43,6 @@ export const DashboardPage: React.FC = () => {
     deleteTransaction,
     getCategoryName,
     isHomeUser,
-    homeUsers,
   } = useHomeFinance();
   const isHome = activeModule === 'home';
   const moduleLabel = isHome ? 'Home Finance' : 'Personal Finance';
@@ -604,89 +603,11 @@ export const DashboardPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Home Users Overview (Owner Only) */}
+      {/* Home Users Overview (Owner Only) - commented out
       {isHome && !isHomeUser && (
-        <Card>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
-            <div>
-              <h3 className="text-base font-semibold text-[#252323]">
-                Home Users Overview
-              </h3>
-              <p className="text-xs text-[#666666]">
-                Registered household members and their transaction activity
-              </p>
-            </div>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => navigate('/home-users')}
-            >
-              Manage Users
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-            <div className="p-3 rounded-[10px] bg-[#F5F5F5]">
-              <p className="text-xs text-[#666666]">Registered Users</p>
-              <p className="mt-1 text-lg font-bold text-[#252323]">
-                {homeUsers.length}
-              </p>
-            </div>
-            <div className="p-3 rounded-[10px] bg-[#F5F5F5]">
-              <p className="text-xs text-[#666666]">Active Users</p>
-              <p className="mt-1 text-lg font-bold text-[#252323]">
-                {homeUsers.filter((u) => u.status === 'active').length}
-              </p>
-            </div>
-            <div className="p-3 rounded-[10px] bg-[#F5F5F5]">
-              <p className="text-xs text-[#666666]">Total Income</p>
-              <p className="mt-1 text-lg font-bold text-[#252323]">
-                {formatCurrency(summary.totalIncome)}
-              </p>
-            </div>
-            <div className="p-3 rounded-[10px] bg-[#F5F5F5]">
-              <p className="text-xs text-[#666666]">Total Expenses</p>
-              <p className="mt-1 text-lg font-bold text-[#252323]">
-                {formatCurrency(summary.totalExpenses)}
-              </p>
-            </div>
-          </div>
-
-          {homeUsers.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              {homeUsers.map((hu) => {
-                const count = transactions.filter(
-                  (t) => t.createdBy === hu.memberUserId
-                ).length;
-                return (
-                  <div
-                    key={hu.id}
-                    className="flex items-center justify-between p-3 rounded-[10px] border border-[#EAEAEA] bg-white"
-                  >
-                    <div>
-                      <p className="text-sm font-medium text-[#252323]">
-                        {hu.fullName}
-                      </p>
-                      <p className="text-xs text-[#666666]">
-                        {count} {count === 1 ? 'transaction' : 'transactions'}
-                      </p>
-                    </div>
-                    <span
-                      className={`text-xs font-medium px-2 py-0.5 rounded-[8px] ${
-                        hu.status === 'active'
-                          ? 'bg-[#252323] text-white'
-                          : 'bg-[#F5F5F5] text-[#666666]'
-                      }`}
-                    >
-                      {hu.status === 'active' ? 'Active' : 'Inactive'}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </Card>
+        ...
       )}
+      */}
 
       {/* Relatives Overview */}
       <Card>
