@@ -20,15 +20,17 @@ import { Card } from '../../components/common/Card';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { EmptyState } from '../../components/common/EmptyState';
 import { MonthPicker } from '../../components/common/MonthPicker';
-import { TransactionFormModal } from '../../components/forms/TransactionFormModal';
-import { RelativeTransactionModal } from '../../components/relatives/RelativeTransactionModal';
+import {
+  TransactionFormModal,
+  type TransactionModalMode,
+} from '../../components/forms/TransactionFormModal';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
 import { useRelatives } from '../../hooks/useRelatives';
 import {
   computeDashboardSummary,
   computeMonthlyTrend,
 } from '../../services/local/analyticsService';
-import type { Transaction, TransactionType } from '../../types/finance';
+import type { Transaction } from '../../types/finance';
 import { formatCurrency, formatDate, formatMonthLabel } from '../../utils/format';
 
 export const DashboardPage: React.FC = () => {
@@ -44,13 +46,12 @@ export const DashboardPage: React.FC = () => {
   const isHome = activeModule === 'home';
   const moduleLabel = isHome ? 'Home Finance' : 'Personal Finance';
   const { overviewSummary, getRelativeName } = useRelatives();
-  const [relativeModalOpen, setRelativeModalOpen] = useState(false);
 
   const [selectedMonth, setSelectedMonth] = useState<string>(
     format(new Date(), 'yyyy-MM')
   );
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalType, setModalType] = useState<TransactionType>('income');
+  const [modalType, setModalType] = useState<TransactionModalMode>('income');
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
   const [deletingTx, setDeletingTx] = useState<Transaction | null>(null);
 
@@ -74,7 +75,7 @@ export const DashboardPage: React.FC = () => {
     [transactions]
   );
 
-  const openAddModal = (type: TransactionType) => {
+  const openAddModal = (type: TransactionModalMode) => {
     setEditingTx(null);
     setModalType(type);
     setModalOpen(true);
@@ -112,10 +113,6 @@ export const DashboardPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <MonthPicker value={selectedMonth} onChange={setSelectedMonth} />
-          <Button variant="outline" onClick={() => setRelativeModalOpen(true)}>
-            <Plus className="w-4 h-4" />
-            Relative Tx
-          </Button>
           <Button onClick={() => openAddModal('income')}>
             <Plus className="w-4 h-4" />
             Add Transaction
@@ -618,7 +615,7 @@ export const DashboardPage: React.FC = () => {
             >
               View all
             </Button>
-            <Button size="sm" onClick={() => setRelativeModalOpen(true)}>
+            <Button size="sm" onClick={() => openAddModal('relatives')}>
               <Plus className="w-3.5 h-3.5" />
               Add
             </Button>
@@ -687,11 +684,6 @@ export const DashboardPage: React.FC = () => {
         onClose={() => setModalOpen(false)}
         type={modalType}
         editingTransaction={editingTx}
-      />
-
-      <RelativeTransactionModal
-        isOpen={relativeModalOpen}
-        onClose={() => setRelativeModalOpen(false)}
       />
 
       <ConfirmDialog
