@@ -5,8 +5,6 @@ import {
   LayoutDashboard,
   LogOut,
   Settings,
-  TrendingDown,
-  TrendingUp,
   User,
   X,
 } from 'lucide-react';
@@ -23,11 +21,9 @@ interface SidebarProps {
 
 const NAV_ITEMS = [
   { label: 'Overview', to: '/', icon: LayoutDashboard },
-  { label: 'Income', to: '/income', icon: TrendingUp },
-  { label: 'Expenses', to: '/expenses', icon: TrendingDown },
+  { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
   { label: 'Categories', to: '/categories', icon: FolderKanban },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
-  { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
   { label: 'My Profile', to: '/profile', icon: User },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];

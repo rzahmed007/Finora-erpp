@@ -1,5 +1,6 @@
 import { ArrowUpDown, Eye, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
@@ -15,9 +16,22 @@ import { formatCurrency, formatDate, getMonthKey } from '../../utils/format';
 export const TransactionsPage: React.FC = () => {
   const { transactions, categories, settings, deleteTransaction, getCategoryName } =
     useHomeFinance();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const initialType = searchParams.get('type');
+  const typeFilter: 'all' | TransactionType =
+    initialType === 'income' || initialType === 'expense' ? initialType : 'all';
+
+  const setTypeFilter = (next: 'all' | TransactionType) => {
+    if (next === 'all') {
+      searchParams.delete('type');
+    } else {
+      searchParams.set('type', next);
+    }
+    setSearchParams(searchParams, { replace: true });
+  };
 
   const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState<'all' | TransactionType>('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [monthFilter, setMonthFilter] = useState('');
   const [sortBy, setSortBy] = useState<'date_desc' | 'date_asc' | 'amount_desc'>('date_desc');
@@ -73,15 +87,25 @@ export const TransactionsPage: React.FC = () => {
     getCategoryName,
   ]);
 
+  const summary = useMemo(() => {
+    let income = 0;
+    let expense = 0;
+    for (const tx of filtered) {
+      if (tx.transactionType === 'income') income += tx.amount;
+      else expense += tx.amount;
+    }
+    return { income, expense, net: income - expense };
+  }, [filtered]);
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
             Transactions
           </h2>
           <p className="text-sm text-[#666666]">
-            Complete transaction history for Home Finance.
+            Income, expenses, and transaction history in one place.
           </p>
         </div>
 
@@ -110,6 +134,65 @@ export const TransactionsPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Minimal Segmented Tabs + Compact Summary */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div
+          className="inline-flex p-1 bg-[#F5F5F5] border border-[#EAEAEA] rounded-[12px] self-start"
+          role="tablist"
+          aria-label="Transaction type"
+        >
+          {(
+            [
+              { key: 'all', label: 'All' },
+              { key: 'income', label: 'Income' },
+              { key: 'expense', label: 'Expenses' },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={typeFilter === tab.key}
+              onClick={() => setTypeFilter(tab.key)}
+              className={`px-4 py-1.5 text-sm font-medium rounded-[9px] transition-all ${
+                typeFilter === tab.key
+                  ? 'bg-[#252323] text-white shadow-sm'
+                  : 'text-[#666666] hover:text-[#252323]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 text-sm">
+          {typeFilter !== 'expense' && (
+            <div className="flex items-center gap-1.5">
+              <span className="text-[#666666]">Income:</span>
+              <span className="font-semibold text-[#16A34A]">
+                {formatCurrency(summary.income)}
+              </span>
+            </div>
+          )}
+          {typeFilter !== 'income' && (
+            <div className="flex items-center gap-1.5">
+              <span className="text-[#666666]">Expenses:</span>
+              <span className="font-semibold text-[#C93B3B]">
+                {formatCurrency(summary.expense)}
+              </span>
+            </div>
+          )}
+          {typeFilter === 'all' && (
+            <div className="flex items-center gap-1.5">
+              <span className="text-[#666666]">Net:</span>
+              <span className="font-semibold text-[#252323]">
+                {formatCurrency(summary.net)}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+
       <Card padding="none">
         <div className="p-4 border-b border-[#EAEAEA] flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
           <div className="relative flex-1 max-w-sm">
@@ -124,19 +207,6 @@ export const TransactionsPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <select
-              value={typeFilter}
-              onChange={(e) =>
-                setTypeFilter(e.target.value as typeof typeFilter)
-              }
-              className="h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
-              aria-label="Filter by type"
-            >
-              <option value="all">All Types</option>
-              <option value="income">Income Only</option>
-              <option value="expense">Expense Only</option>
-            </select>
-
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}

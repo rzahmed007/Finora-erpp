@@ -337,7 +337,7 @@ export const DashboardPage: React.FC = () => {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate('/income')}
+              onClick={() => navigate('/transactions?type=income')}
             >
               View All
             </Button>
@@ -392,7 +392,7 @@ export const DashboardPage: React.FC = () => {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate('/expenses')}
+              onClick={() => navigate('/transactions?type=expense')}
             >
               View All
             </Button>
