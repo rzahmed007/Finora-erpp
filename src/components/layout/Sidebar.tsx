@@ -6,6 +6,7 @@ import {
   LogOut,
   Settings,
   User,
+  Users,
   X,
 } from 'lucide-react';
 import React from 'react';
@@ -22,6 +23,7 @@ interface SidebarProps {
 const MAIN_NAV_ITEMS = [
   { label: 'Overview', to: '/', icon: LayoutDashboard },
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
+  { label: 'Relatives', to: '/relatives', icon: Users },
   { label: 'Categories', to: '/categories', icon: FolderKanban },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
   { label: 'Account', to: '/profile', icon: User },

@@ -18,6 +18,10 @@ const ROUTE_TITLES: Record<string, { title: string; breadcrumb: string }> = {
     title: 'Transactions',
     breadcrumb: 'Home Finance / Transactions',
   },
+  '/relatives': {
+    title: 'Relatives',
+    breadcrumb: 'Home Finance / Relatives',
+  },
   '/profile': {
     title: 'Account',
     breadcrumb: 'Home Finance / Account',

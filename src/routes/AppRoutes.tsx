@@ -7,6 +7,8 @@ import { RegisterPage } from '../features/auth/RegisterPage';
 import { CategoriesPage } from '../features/categories/CategoriesPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { ProfilePage } from '../features/profile/ProfilePage';
+import { RelativeDetailPage } from '../features/relatives/RelativeDetailPage';
+import { RelativesPage } from '../features/relatives/RelativesPage';
 import { ReportsPage } from '../features/reports/ReportsPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { TransactionsPage } from '../features/transactions/TransactionsPage';
@@ -54,6 +56,8 @@ export const AppRoutes: React.FC = () => {
           <Route path="/income" element={<Navigate to="/transactions?type=income" replace />} />
           <Route path="/expenses" element={<Navigate to="/transactions?type=expense" replace />} />
           <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/relatives" element={<RelativesPage />} />
+          <Route path="/relatives/:id" element={<RelativeDetailPage />} />
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
           <Route path="/profile" element={<ProfilePage />} />

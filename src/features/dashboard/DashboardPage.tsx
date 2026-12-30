@@ -21,7 +21,9 @@ import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { EmptyState } from '../../components/common/EmptyState';
 import { MonthPicker } from '../../components/common/MonthPicker';
 import { TransactionFormModal } from '../../components/forms/TransactionFormModal';
+import { RelativeTransactionModal } from '../../components/relatives/RelativeTransactionModal';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
+import { useRelatives } from '../../hooks/useRelatives';
 import {
   computeDashboardSummary,
   computeMonthlyTrend,
@@ -41,6 +43,8 @@ export const DashboardPage: React.FC = () => {
   } = useHomeFinance();
   const isHome = activeModule === 'home';
   const moduleLabel = isHome ? 'Home Finance' : 'Personal Finance';
+  const { overviewSummary, getRelativeName } = useRelatives();
+  const [relativeModalOpen, setRelativeModalOpen] = useState(false);
 
   const [selectedMonth, setSelectedMonth] = useState<string>(
     format(new Date(), 'yyyy-MM')
@@ -108,6 +112,10 @@ export const DashboardPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <MonthPicker value={selectedMonth} onChange={setSelectedMonth} />
+          <Button variant="outline" onClick={() => setRelativeModalOpen(true)}>
+            <Plus className="w-4 h-4" />
+            Relative Tx
+          </Button>
           <Button onClick={() => openAddModal('income')}>
             <Plus className="w-4 h-4" />
             Add Transaction
@@ -591,12 +599,99 @@ export const DashboardPage: React.FC = () => {
         </Card>
       </div>
 
+      {/* Relatives Overview */}
+      <Card>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-[#EBEBEB]">
+          <div>
+            <h3 className="text-sm font-semibold text-[#252323]">
+              Relatives Overview
+            </h3>
+            <p className="text-xs text-[#666666]">
+              Summary of money given, received, and pending with relatives.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => navigate('/relatives')}
+            >
+              View all
+            </Button>
+            <Button size="sm" onClick={() => setRelativeModalOpen(true)}>
+              <Plus className="w-3.5 h-3.5" />
+              Add
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#EBEBEB]">
+            <p className="text-xs text-[#666666]">Total Received</p>
+            <p className="text-base font-bold text-[#16A34A] mt-0.5">
+              {formatCurrency(overviewSummary.totalReceived)}
+            </p>
+          </div>
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#EBEBEB]">
+            <p className="text-xs text-[#666666]">Total Given</p>
+            <p className="text-base font-bold text-[#252323] mt-0.5">
+              {formatCurrency(overviewSummary.totalGiven)}
+            </p>
+          </div>
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#EBEBEB]">
+            <p className="text-xs text-[#666666]">Total Outstanding</p>
+            <p className="text-base font-bold text-[#C93B3B] mt-0.5">
+              {formatCurrency(overviewSummary.totalOutstanding)}
+            </p>
+          </div>
+        </div>
+
+        {overviewSummary.recentTransactions.length > 0 && (
+          <div className="divide-y divide-[#EBEBEB]">
+            {overviewSummary.recentTransactions.map((tx) => {
+              const isInflow =
+                tx.transactionType === 'money_received' ||
+                tx.transactionType === 'repayment_received';
+              return (
+                <div
+                  key={tx.id}
+                  className="py-2.5 flex items-center justify-between gap-3 text-xs"
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium text-[#252323] truncate">
+                      {getRelativeName(tx.relativeId)}
+                    </p>
+                    <p className="text-[#888888]">
+                      {formatDate(tx.transactionDate)}
+                      {tx.description ? ` • ${tx.description}` : ''}
+                    </p>
+                  </div>
+                  <span
+                    className={`font-semibold whitespace-nowrap ${
+                      isInflow ? 'text-[#16A34A]' : 'text-[#252323]'
+                    }`}
+                  >
+                    {isInflow ? '+' : '-'}
+                    {formatCurrency(tx.amount)}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Card>
+
       {/* Modals */}
       <TransactionFormModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         type={modalType}
         editingTransaction={editingTx}
+      />
+
+      <RelativeTransactionModal
+        isOpen={relativeModalOpen}
+        onClose={() => setRelativeModalOpen(false)}
       />
 
       <ConfirmDialog
