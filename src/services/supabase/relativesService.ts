@@ -42,6 +42,9 @@ function mapRelativeTransaction(
     transactionDate: String(row.transaction_date),
     description: row.description ? String(row.description) : '',
     paymentStatus: (row.payment_status as RelativePaymentStatus) || 'completed',
+    ledgerTransactionId: row.ledger_transaction_id
+      ? String(row.ledger_transaction_id)
+      : null,
     createdAt: String(row.created_at),
   };
 }
@@ -111,6 +114,7 @@ export const relativesService = {
     transactionDate: string;
     description?: string;
     paymentStatus?: RelativePaymentStatus;
+    ledgerTransactionId?: string | null;
   }): Promise<RelativeTransaction> {
     const userId = await requireUserId();
     const { data, error } = await supabase
@@ -123,6 +127,7 @@ export const relativesService = {
         transaction_date: input.transactionDate,
         description: input.description?.trim() ?? '',
         payment_status: input.paymentStatus ?? 'completed',
+        ledger_transaction_id: input.ledgerTransactionId ?? null,
       })
       .select()
       .single();

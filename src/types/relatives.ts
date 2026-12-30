@@ -25,6 +25,7 @@ export interface RelativeTransaction {
   transactionDate: string; // YYYY-MM-DD
   description: string;
   paymentStatus: RelativePaymentStatus;
+  ledgerTransactionId?: string | null;
   createdAt: string;
 }
 

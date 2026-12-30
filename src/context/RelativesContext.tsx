@@ -51,7 +51,8 @@ export const RelativesProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { isAuthenticated } = useAuth();
-  const { categories, addCategory, addTransaction } = useHomeFinance();
+  const { categories, addCategory, addTransaction, deleteTransaction } =
+    useHomeFinance();
 
   const [relatives, setRelatives] = useState<Relative[]>([]);
   const [relativeTransactions, setRelativeTransactions] = useState<
@@ -112,10 +113,8 @@ export const RelativesProvider: React.FC<{ children: React.ReactNode }> = ({
       description?: string;
       paymentStatus?: RelativePaymentStatus;
     }) => {
-      const created = await relativesService.createRelativeTransaction(input);
-      setRelativeTransactions((prev) => [created, ...prev]);
-
-      // Sync with main income/expenses & transaction history
+      // 1. Sync with main income/expenses & transaction history first to get ledgerTransactionId
+      let ledgerTransactionId: string | null = null;
       try {
         const isIncome =
           input.transactionType === 'money_received' ||
@@ -144,26 +143,49 @@ export const RelativesProvider: React.FC<{ children: React.ReactNode }> = ({
           ? `${typeLabelMap[input.transactionType]} ${relativeName}: ${input.description.trim()}`
           : `${typeLabelMap[input.transactionType]} ${relativeName}`;
 
-        await addTransaction({
+        const ledgerTx = await addTransaction({
           transactionType: financeType,
           categoryId: relCategory.id,
           amount: input.amount,
           transactionDate: input.transactionDate,
           description: autoDesc,
         });
+        ledgerTransactionId = ledgerTx.id;
       } catch (syncErr) {
         console.warn('[Finora] Failed to sync relative tx to ledger:', syncErr);
       }
+
+      // 2. Create relative_transactions record linked to ledgerTransactionId
+      const created = await relativesService.createRelativeTransaction({
+        ...input,
+        ledgerTransactionId,
+      });
+      setRelativeTransactions((prev) => [created, ...prev]);
 
       return created;
     },
     [categories, addCategory, addTransaction, relatives]
   );
 
-  const deleteRelativeTransaction = useCallback(async (id: string) => {
-    await relativesService.deleteRelativeTransaction(id);
-    setRelativeTransactions((prev) => prev.filter((tx) => tx.id !== id));
-  }, []);
+  const deleteRelativeTransaction = useCallback(
+    async (id: string) => {
+      const target = relativeTransactions.find((tx) => tx.id === id);
+      await relativesService.deleteRelativeTransaction(id);
+      setRelativeTransactions((prev) => prev.filter((tx) => tx.id !== id));
+
+      if (target?.ledgerTransactionId) {
+        try {
+          await deleteTransaction(target.ledgerTransactionId);
+        } catch (syncErr) {
+          console.warn(
+            '[Finora] Failed to delete linked ledger transaction:',
+            syncErr
+          );
+        }
+      }
+    },
+    [relativeTransactions, deleteTransaction]
+  );
 
   const getRelativeName = useCallback(
     (relativeId: string) =>
