@@ -7,6 +7,12 @@ import React, {
 } from 'react';
 import { DEFAULT_USER_SETTINGS } from '../data/defaults/homeFinanceDefaults';
 import { useAuth } from '../hooks/useAuth';
+import { homeUsersService } from '../services/supabase/homeUsersService';
+import type {
+  CreateHomeUserInput,
+  HomeUser,
+  HomeUserStatus,
+} from '../types/homeUsers';
 import type {
   CreateCategoryInput,
   CreateTransactionInput,
@@ -32,6 +38,11 @@ interface HomeFinanceContextValue {
   settings: UserSettings;
   isLoading: boolean;
   error: string | null;
+  isHomeUser: boolean;
+  homeOwnerId: string | null;
+  homeUsers: HomeUser[];
+  createHomeUser: (input: CreateHomeUserInput) => Promise<HomeUser>;
+  toggleHomeUserStatus: (id: string, status: HomeUserStatus) => Promise<void>;
   refreshData: () => Promise<void>;
   addTransaction: (
     input: Omit<CreateTransactionInput, 'moduleType'>
@@ -80,6 +91,9 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
   const [moduleAccessLoading, setModuleAccessLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isHomeUser, setIsHomeUser] = useState(false);
+  const [homeOwnerId, setHomeOwnerId] = useState<string | null>(null);
+  const [homeUsers, setHomeUsers] = useState<HomeUser[]>([]);
 
   // In-memory cache keyed by `${userId}:${moduleType}` to prevent cross-user leakage
   const moduleCacheRef = useRef<
@@ -177,13 +191,24 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
 
     setError(null);
     try {
-      const [txs, cats, userSettings] = await Promise.all([
+      const membership = await homeUsersService
+        .getMembershipForUser(user.id)
+        .catch(() => null);
+      const memberMode = Boolean(membership);
+      setIsHomeUser(memberMode);
+      setHomeOwnerId(membership ? membership.ownerId : user.id);
+
+      const [txs, cats, userSettings, usersList] = await Promise.all([
         supabaseFinanceService.getTransactions(activeModule),
         supabaseFinanceService.getCategories(activeModule),
         cachedSettings
           ? Promise.resolve(cachedSettings)
           : supabaseFinanceService.getSettings(user),
+        !memberMode
+          ? homeUsersService.getHomeUsers(user.id).catch(() => [])
+          : Promise.resolve([]),
       ]);
+      setHomeUsers(usersList);
       moduleCacheRef.current.set(cacheKey, {
         transactions: txs,
         categories: cats,
@@ -212,6 +237,8 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
       const created = await supabaseFinanceService.addTransaction({
         ...input,
         moduleType: activeModule,
+        ownerId: isHomeUser && homeOwnerId ? homeOwnerId : undefined,
+        createdByName: input.createdByName || user?.fullName || 'User',
       });
       const updatedList = await supabaseFinanceService.getTransactions(
         activeModule
@@ -342,6 +369,23 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
     [categories]
   );
 
+  const createHomeUser = useCallback(
+    async (input: CreateHomeUserInput) => {
+      const created = await homeUsersService.createHomeUser(input);
+      setHomeUsers((prev) => [created, ...prev]);
+      return created;
+    },
+    []
+  );
+
+  const toggleHomeUserStatus = useCallback(
+    async (id: string, status: HomeUserStatus) => {
+      const updated = await homeUsersService.updateHomeUserStatus(id, status);
+      setHomeUsers((prev) => prev.map((u) => (u.id === id ? updated : u)));
+    },
+    []
+  );
+
   return (
     <HomeFinanceContext.Provider
       value={{
@@ -356,6 +400,11 @@ export const HomeFinanceProvider: React.FC<{ children: React.ReactNode }> = ({
         settings,
         isLoading,
         error,
+        isHomeUser,
+        homeOwnerId,
+        homeUsers,
+        createHomeUser,
+        toggleHomeUserStatus,
         refreshData: loadAll,
         addTransaction,
         updateTransaction,

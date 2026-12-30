@@ -20,9 +20,12 @@ interface DbTransactionRow {
   module_type: ModuleType;
   transaction_type: TransactionType;
   category_id: string;
+  title?: string;
   amount: number | string;
   description: string;
   transaction_date: string;
+  created_by?: string | null;
+  created_by_name?: string | null;
   created_at: string;
 }
 
@@ -42,9 +45,12 @@ function mapTransaction(row: DbTransactionRow): Transaction {
     moduleType: row.module_type,
     transactionType: row.transaction_type,
     categoryId: row.category_id,
+    title: row.title || '',
     amount: Number(row.amount),
     description: row.description || '',
     transactionDate: row.transaction_date,
+    createdBy: row.created_by || row.user_id,
+    createdByName: row.created_by_name || '',
     createdAt: row.created_at,
   };
 }
@@ -96,13 +102,16 @@ export const supabaseFinanceService = {
     const { data, error } = await supabase
       .from('transactions')
       .insert({
-        user_id: userId,
+        user_id: input.ownerId || userId,
         module_type: input.moduleType,
         transaction_type: input.transactionType,
         category_id: input.categoryId,
+        title: (input.title || '').trim(),
         amount: input.amount,
         description: input.description.trim(),
         transaction_date: input.transactionDate,
+        created_by: userId,
+        created_by_name: (input.createdByName || '').trim(),
       })
       .select('*')
       .single();

@@ -24,6 +24,7 @@ const MAIN_NAV_ITEMS = [
   { label: 'Overview', to: '/', icon: LayoutDashboard },
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
   { label: 'Relatives', to: '/relatives', icon: Users },
+  { label: 'Home Users', to: '/home-users', icon: Users },
   { label: 'Categories', to: '/categories', icon: FolderKanban },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
   { label: 'Account', to: '/profile', icon: User },

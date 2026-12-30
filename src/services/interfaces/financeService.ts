@@ -11,13 +11,17 @@ export interface CreateTransactionInput {
   moduleType: ModuleType;
   transactionType: TransactionType;
   categoryId: string;
+  title?: string;
   amount: number;
   description: string;
   transactionDate: string;
+  ownerId?: string;
+  createdByName?: string;
 }
 
 export interface UpdateTransactionInput {
   categoryId?: string;
+  title?: string;
   amount?: number;
   description?: string;
   transactionDate?: string;

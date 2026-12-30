@@ -14,8 +14,16 @@ import type { Transaction, TransactionType } from '../../types/finance';
 import { formatCurrency, formatDate, getMonthKey } from '../../utils/format';
 
 export const TransactionsPage: React.FC = () => {
-  const { transactions, categories, settings, deleteTransaction, getCategoryName } =
-    useHomeFinance();
+  const {
+    transactions,
+    categories,
+    settings,
+    deleteTransaction,
+    getCategoryName,
+    isHomeUser,
+    homeUsers,
+  } = useHomeFinance();
+  const [userFilter, setUserFilter] = useState<string>('all');
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialType = searchParams.get('type');
@@ -46,6 +54,7 @@ export const TransactionsPage: React.FC = () => {
     const q = search.trim().toLowerCase();
     return transactions
       .filter((tx) => {
+        if (userFilter !== 'all' && tx.createdBy !== userFilter) return false;
         if (typeFilter !== 'all' && tx.transactionType !== typeFilter) {
           return false;
         }
@@ -221,6 +230,22 @@ export const TransactionsPage: React.FC = () => {
               ))}
             </select>
 
+            {!isHomeUser && homeUsers.length > 0 && (
+              <select
+                value={userFilter}
+                onChange={(e) => setUserFilter(e.target.value)}
+                className="h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
+                aria-label="Filter by user"
+              >
+                <option value="all">All Users</option>
+                {homeUsers.map((hu) => (
+                  <option key={hu.id} value={hu.memberUserId}>
+                    {hu.fullName}
+                  </option>
+                ))}
+              </select>
+            )}
+
             <MonthPicker
               value={monthFilter}
               onChange={setMonthFilter}
@@ -291,6 +316,7 @@ export const TransactionsPage: React.FC = () => {
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4">Type</th>
                   <th className="py-3 px-4">Date</th>
+                  <th className="py-3 px-4">Added by</th>
                   <th className="py-3 px-4 text-right">Amount</th>
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
@@ -299,7 +325,7 @@ export const TransactionsPage: React.FC = () => {
                 {filtered.map((tx) => (
                   <tr key={tx.id} className="hover:bg-[#F5F5F5]/60">
                     <td className="py-3 px-5 font-medium text-[#252323] max-w-[240px] truncate">
-                      {tx.description || getCategoryName(tx.categoryId)}
+                      {tx.title || tx.description || getCategoryName(tx.categoryId)}
                     </td>
                     <td className="py-3 px-4 text-[#252323]">
                       {getCategoryName(tx.categoryId)}
@@ -315,6 +341,9 @@ export const TransactionsPage: React.FC = () => {
                     </td>
                     <td className="py-3 px-4 text-[#666666] whitespace-nowrap">
                       {formatDate(tx.transactionDate, settings.dateFormat)}
+                    </td>
+                    <td className="py-3 px-4 text-[#252323] whitespace-nowrap">
+                      {tx.createdByName || settings.profileName || 'Owner'}
                     </td>
                     <td
                       className={`py-3 px-4 text-right font-semibold whitespace-nowrap ${
@@ -334,24 +363,28 @@ export const TransactionsPage: React.FC = () => {
                         >
                           <Eye className="w-3.5 h-3.5" />
                         </button>
-                        <button
-                          onClick={() => {
-                            setEditingTx(tx);
-                            setModalType(tx.transactionType);
-                            setModalOpen(true);
-                          }}
-                          className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
-                          aria-label="Edit"
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => setDeletingTx(tx)}
-                          className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
-                          aria-label="Delete"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        {!isHomeUser && (
+                          <>
+                            <button
+                              onClick={() => {
+                                setEditingTx(tx);
+                                setModalType(tx.transactionType);
+                                setModalOpen(true);
+                              }}
+                              className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
+                              aria-label="Edit"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              onClick={() => setDeletingTx(tx)}
+                              className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
+                              aria-label="Delete"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>

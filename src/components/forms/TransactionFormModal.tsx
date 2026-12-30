@@ -13,6 +13,7 @@ import { DatePicker } from '../common/DatePicker';
 import { Modal } from '../common/Modal';
 
 const transactionSchema = z.object({
+  title: z.string().min(1, 'Please enter a transaction title').max(120, 'Title is too long'),
   amount: z
     .number({ message: 'Please enter a valid amount' })
     .positive('Amount must be greater than 0'),
@@ -50,8 +51,13 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
   type,
   editingTransaction,
 }) => {
-  const { categories, addTransaction, updateTransaction, addCategory } =
-    useHomeFinance();
+  const {
+    categories,
+    addTransaction,
+    updateTransaction,
+    addCategory,
+    isHomeUser,
+  } = useHomeFinance();
   const { relatives, addRelative, addRelativeTransaction } = useRelatives();
   const [activeType, setActiveType] = useState<ModalMode>(type);
   const [isAddingCategory, setIsAddingCategory] = useState(false);
@@ -83,6 +89,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
   } = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionSchema),
     defaultValues: {
+      title: '',
       amount: undefined,
       categoryId: '',
       transactionDate: format(new Date(), 'yyyy-MM-dd'),
@@ -96,6 +103,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
       const initialCategories = categories.filter((c) => c.type === type);
       if (editingTransaction) {
         reset({
+          title: editingTransaction.title || '',
           amount: editingTransaction.amount,
           categoryId: editingTransaction.categoryId,
           transactionDate: editingTransaction.transactionDate,
@@ -103,6 +111,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
         });
       } else {
         reset({
+          title: '',
           amount: undefined,
           categoryId: initialCategories[0]?.id ?? '',
           transactionDate: format(new Date(), 'yyyy-MM-dd'),
@@ -148,6 +157,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
     if (activeType === 'relatives') return;
     if (editingTransaction) {
       updateTransaction(editingTransaction.id, {
+        title: data.title,
         amount: data.amount,
         categoryId: data.categoryId,
         transactionDate: data.transactionDate,
@@ -156,6 +166,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
     } else {
       addTransaction({
         transactionType: activeType,
+        title: data.title,
         amount: data.amount,
         categoryId: data.categoryId,
         transactionDate: data.transactionDate,
@@ -227,7 +238,9 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} subtitle={subtitle}>
       {!editingTransaction && (
-        <div className="grid grid-cols-3 gap-1.5 p-1 mb-4 bg-[#F5F5F5] border border-[#EAEAEA] rounded-[10px]">
+        <div
+          className={`grid ${isHomeUser ? 'grid-cols-2' : 'grid-cols-3'} gap-1.5 p-1 mb-4 bg-[#F5F5F5] border border-[#EAEAEA] rounded-[10px]`}
+        >
           <button
             type="button"
             onClick={() => handleTypeChange('income')}
@@ -250,17 +263,19 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
           >
             Expense
           </button>
-          <button
-            type="button"
-            onClick={() => handleTypeChange('relatives')}
-            className={`py-1.5 text-xs font-semibold rounded-[8px] transition-all ${
-              activeType === 'relatives'
-                ? 'bg-[#252323] text-white shadow-sm'
-                : 'text-[#666666] hover:text-[#252323]'
-            }`}
-          >
-            Relatives
-          </button>
+          {!isHomeUser && (
+            <button
+              type="button"
+              onClick={() => handleTypeChange('relatives')}
+              className={`py-1.5 text-xs font-semibold rounded-[8px] transition-all ${
+                activeType === 'relatives'
+                  ? 'bg-[#252323] text-white shadow-sm'
+                  : 'text-[#666666] hover:text-[#252323]'
+              }`}
+            >
+              Relatives
+            </button>
+          )}
         </div>
       )}
 
@@ -377,6 +392,22 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
         </form>
       ) : (
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div>
+          <label className="block text-xs font-medium text-[#252323] mb-1.5">
+            Title <span className="text-[#C93B3B]">*</span>
+          </label>
+          <input
+            type="text"
+            placeholder="e.g. Grocery, Electricity, Salary"
+            {...register('title')}
+            className="w-full px-3 py-2 text-sm bg-white border border-[#EAEAEA] rounded-[10px] text-[#252323] focus:outline-none focus:border-[#252323]"
+          />
+          {errors.title && (
+            <p className="mt-1 text-xs text-[#C93B3B]">
+              {errors.title.message}
+            </p>
+          )}
+        </div>
         <div>
           <label className="block text-xs font-medium text-[#252323] mb-1.5">
             Amount (₹) <span className="text-[#C93B3B]">*</span>
