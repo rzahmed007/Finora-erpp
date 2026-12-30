@@ -109,8 +109,8 @@ export const CategoriesPage: React.FC = () => {
             {items.length}
           </Badge>
         </div>
-        <Button size="sm" onClick={() => openAdd(type)}>
-          <Plus className="w-3.5 h-3.5" />
+        <Button size="sm" className="whitespace-nowrap shrink-0" onClick={() => openAdd(type)}>
+          <Plus className="w-3.5 h-3.5 shrink-0" />
           Add {type === 'income' ? 'Income' : 'Expense'} Category
         </Button>
       </div>

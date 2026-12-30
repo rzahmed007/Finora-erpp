@@ -43,11 +43,11 @@ export const Modal: React.FC<ModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#252323]/40">
       <div
-        className={`w-full ${widths[maxWidth]} bg-white border border-[#EAEAEA] rounded-[12px] shadow-[0_10px_25px_-5px_rgba(37,35,35,0.12)] overflow-hidden`}
+        className={`w-full ${widths[maxWidth]} max-h-[90vh] flex flex-col bg-white border border-[#EAEAEA] rounded-[12px] shadow-[0_10px_25px_-5px_rgba(37,35,35,0.12)] overflow-hidden`}
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-start justify-between px-6 py-4 border-b border-[#EAEAEA]">
+        <div className="flex items-start justify-between px-4 sm:px-6 py-4 border-b border-[#EAEAEA] shrink-0">
           <div>
             <h2 className="text-base font-semibold text-[#252323]">{title}</h2>
             {subtitle && (
@@ -62,7 +62,7 @@ export const Modal: React.FC<ModalProps> = ({
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-6">{children}</div>
+        <div className="p-4 sm:p-6 overflow-y-auto">{children}</div>
       </div>
     </div>
   );

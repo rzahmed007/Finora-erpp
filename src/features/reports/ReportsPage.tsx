@@ -196,10 +196,11 @@ export const ReportsPage: React.FC = () => {
           )}
           <Button
             variant="outline"
+            className="whitespace-nowrap shrink-0"
             onClick={handleExportPdf}
             disabled={isExportingPdf}
           >
-            <FileDown className="w-4 h-4" />
+            <FileDown className="w-4 h-4 shrink-0" />
             {isExportingPdf ? 'Exporting...' : 'Export PDF'}
           </Button>
         </div>

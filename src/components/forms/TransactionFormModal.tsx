@@ -345,7 +345,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-[#252323] mb-1.5">
                 Amount (₹) <span className="text-[#C93B3B]">*</span>

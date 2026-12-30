@@ -98,7 +98,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       {open && (
         <div
           className={cn(
-            'absolute z-50 mt-2 w-[296px] bg-white border border-[#EAEAEA] rounded-[16px] shadow-[0_16px_40px_rgba(37,35,35,0.14)] p-3.5',
+            'absolute z-50 mt-2 w-[296px] max-w-[calc(100vw-2rem)] bg-white border border-[#EAEAEA] rounded-[16px] shadow-[0_16px_40px_rgba(37,35,35,0.14)] p-3.5',
             align === 'right' ? 'right-0' : 'left-0'
           )}
         >

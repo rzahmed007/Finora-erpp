@@ -120,24 +120,26 @@ export const TransactionsPage: React.FC = () => {
 
         <div className="flex items-center gap-2.5">
           <Button
+            className="flex-1 sm:flex-none whitespace-nowrap"
             onClick={() => {
               setEditingTx(null);
               setModalType('income');
               setModalOpen(true);
             }}
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             Add Income
           </Button>
           <Button
             variant="outline"
+            className="flex-1 sm:flex-none whitespace-nowrap"
             onClick={() => {
               setEditingTx(null);
               setModalType('expense');
               setModalOpen(true);
             }}
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             Add Expense
           </Button>
         </div>
@@ -215,11 +217,11 @@ export const TransactionsPage: React.FC = () => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
+              className="h-9 w-full sm:w-auto px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
               aria-label="Filter by category"
             >
               <option value="all">All Categories</option>
@@ -234,7 +236,7 @@ export const TransactionsPage: React.FC = () => {
               <select
                 value={userFilter}
                 onChange={(e) => setUserFilter(e.target.value)}
-                className="h-9 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
+                className="h-9 w-full sm:w-auto px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
                 aria-label="Filter by user"
               >
                 <option value="all">All Users</option>
@@ -252,12 +254,12 @@ export const TransactionsPage: React.FC = () => {
               allowClear
             />
 
-            <div className="inline-flex items-center gap-1.5">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#666666]" />
+            <div className="inline-flex items-center gap-1.5 w-full sm:w-auto">
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#666666] shrink-0" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="h-9 px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
+                className="h-9 w-full sm:w-auto px-2.5 text-sm bg-white border border-[#EAEAEA] rounded-[10px]"
                 aria-label="Sort transactions"
               >
                 <option value="date_desc">Newest First</option>
