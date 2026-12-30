@@ -1,8 +1,6 @@
-import { Check, Download, Globe, RotateCcw, Trash2, User } from 'lucide-react';
+import { Check, Download, RotateCcw, Trash2 } from 'lucide-react';
 import React, { useState } from 'react';
-import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
-import { Card } from '../../components/common/Card';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Modal } from '../../components/common/Modal';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
@@ -20,6 +18,7 @@ export const SettingsPage: React.FC = () => {
     activeModule,
   } = useHomeFinance();
 
+  const [activeTab, setActiveTab] = useState<'general' | 'data'>('general');
   const [profileName, setProfileName] = useState(settings.profileName);
   const [profileEmail, setProfileEmail] = useState(settings.profileEmail);
   const [householdName, setHouseholdName] = useState(settings.householdName);
@@ -64,7 +63,7 @@ export const SettingsPage: React.FC = () => {
   const handleExportData = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
-      module: 'home',
+      module: activeModule,
       settings,
       categories,
       transactions,
@@ -75,13 +74,10 @@ export const SettingsPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `finora-home-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `finora-${activeModule}-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
-
-  const incomeCategories = categories.filter((c) => c.type === 'income');
-  const expenseCategories = categories.filter((c) => c.type === 'expense');
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,297 +92,302 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-6xl">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-[#EAEAEA]">
+    <div className="max-w-3xl space-y-6 pb-10">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#252323] tracking-tight">
             Settings
           </h2>
-          <p className="text-sm text-[#666666]">
-            Manage your profile, formatting preferences, and workspace data.
+          <p className="text-sm text-[#666666] mt-0.5">
+            Manage your workspace preferences and data.
           </p>
         </div>
-        <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-[8px] bg-[#F5F5F5] border border-[#EAEAEA] text-xs font-medium text-[#252323]">
+        <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-lg bg-[#F5F5F5] text-xs font-medium text-[#252323]">
           {moduleLabel}
         </span>
       </div>
 
-      <form onSubmit={handleSave} className="space-y-6">
-        {/* Profile Information */}
-        <Card>
-          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-[#EAEAEA]">
-            <div className="w-9 h-9 rounded-[10px] bg-[#F5F5F5] border border-[#EAEAEA] flex items-center justify-center text-[#252323]">
-              <User className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-[#252323]">
-                Profile Information
-              </h3>
-              <p className="text-xs text-[#666666]">
-                Update your account identity and household label.
+      {/* Feedback */}
+      {saved && (
+        <div className="px-4 py-2.5 rounded-lg border border-[#252323]/20 bg-[#F5F5F5] text-sm text-[#252323] flex items-center gap-2">
+          <Check className="w-4 h-4 shrink-0" />
+          <span>Settings saved successfully.</span>
+        </div>
+      )}
+      {clearSuccess && (
+        <div className="px-4 py-2.5 rounded-lg border border-[#16A34A]/20 bg-[#F0FDF4] text-sm text-[#16A34A] flex items-center gap-2">
+          <Check className="w-4 h-4 shrink-0" />
+          <span>{clearSuccess}</span>
+        </div>
+      )}
+
+      {/* Underline Tabs */}
+      <div className="border-b border-[#EBEBEB] flex items-center gap-6">
+        <button
+          type="button"
+          onClick={() => setActiveTab('general')}
+          className={`pb-2.5 text-sm font-medium border-b-2 transition-colors ${
+            activeTab === 'general'
+              ? 'border-[#252323] text-[#252323]'
+              : 'border-transparent text-[#888888] hover:text-[#252323]'
+          }`}
+        >
+          General
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('data')}
+          className={`pb-2.5 text-sm font-medium border-b-2 transition-colors ${
+            activeTab === 'data'
+              ? 'border-[#252323] text-[#252323]'
+              : 'border-transparent text-[#888888] hover:text-[#252323]'
+          }`}
+        >
+          Data & Danger Zone
+        </button>
+      </div>
+
+      {activeTab === 'general' ? (
+        <form onSubmit={handleSave} className="divide-y divide-[#EBEBEB]">
+          {/* Workspace / Household Name */}
+          <div className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div className="sm:col-span-5">
+              <label className="block text-sm font-medium text-[#252323]">
+                Workspace name
+              </label>
+              <p className="text-xs text-[#888888] mt-0.5">
+                Name of your household or personal ledger
               </p>
             </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-medium text-[#252323] mb-1.5">
-                Full Name
-              </label>
-              <input
-                type="text"
-                value={profileName}
-                onChange={(e) => setProfileName(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#252323] mb-1.5">
-                Email Address
-              </label>
-              <input
-                type="email"
-                value={profileEmail}
-                onChange={(e) => setProfileEmail(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-[#252323] mb-1.5">
-                Household Name
-              </label>
+            <div className="sm:col-span-7">
               <input
                 type="text"
                 value={householdName}
                 onChange={(e) => setHouseholdName(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EBEBEB] rounded-lg focus:outline-none focus:border-[#252323]"
               />
             </div>
           </div>
-        </Card>
 
-        {/* Preferences */}
-        <Card>
-          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-[#EAEAEA]">
-            <div className="w-9 h-9 rounded-[10px] bg-[#F5F5F5] border border-[#EAEAEA] flex items-center justify-center text-[#252323]">
-              <Globe className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-[#252323]">
-                Regional &amp; Formatting Preferences
-              </h3>
-              <p className="text-xs text-[#666666]">
-                Configure currency, date formatting, and time zone defaults.
+          {/* Profile Name */}
+          <div className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div className="sm:col-span-5">
+              <label className="block text-sm font-medium text-[#252323]">
+                Display name
+              </label>
+              <p className="text-xs text-[#888888] mt-0.5">
+                Shown in the dashboard greeting
               </p>
             </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-medium text-[#252323] mb-1.5">
-                Currency
-              </label>
+            <div className="sm:col-span-7">
               <input
                 type="text"
-                value="Indian Rupee (₹)"
-                disabled
-                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] text-[#666666] border border-[#EAEAEA] rounded-[10px]"
+                value={profileName}
+                onChange={(e) => setProfileName(e.target.value)}
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EBEBEB] rounded-lg focus:outline-none focus:border-[#252323]"
               />
             </div>
-            <div>
-              <label className="block text-xs font-medium text-[#252323] mb-1.5">
-                Date Format
+          </div>
+
+          {/* Email */}
+          <div className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div className="sm:col-span-5">
+              <label className="block text-sm font-medium text-[#252323]">
+                Email address
               </label>
+              <p className="text-xs text-[#888888] mt-0.5">
+                Used for reports and account notices
+              </p>
+            </div>
+            <div className="sm:col-span-7">
+              <input
+                type="email"
+                value={profileEmail}
+                onChange={(e) => setProfileEmail(e.target.value)}
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EBEBEB] rounded-lg focus:outline-none focus:border-[#252323]"
+              />
+            </div>
+          </div>
+
+          {/* Date Format */}
+          <div className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div className="sm:col-span-5">
+              <label className="block text-sm font-medium text-[#252323]">
+                Date format
+              </label>
+              <p className="text-xs text-[#888888] mt-0.5">
+                How dates are displayed across tables
+              </p>
+            </div>
+            <div className="sm:col-span-7">
               <select
                 value={dateFormat}
                 onChange={(e) =>
                   setDateFormat(e.target.value as UserSettings['dateFormat'])
                 }
-                className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#252323]"
+                className="w-full h-10 px-3 text-sm bg-white border border-[#EBEBEB] rounded-lg focus:outline-none focus:border-[#252323]"
               >
-                <option value="dd MMM yyyy">27 Dec 2026</option>
-                <option value="dd/MM/yyyy">27/12/2026</option>
-                <option value="yyyy-MM-dd">2026-12-27</option>
+                <option value="DD MMM YYYY">30 Dec 2026 (DD MMM YYYY)</option>
+                <option value="DD/MM/YYYY">30/12/2026 (DD/MM/YYYY)</option>
+                <option value="YYYY-MM-DD">2026-12-30 (YYYY-MM-DD)</option>
               </select>
             </div>
+          </div>
+
+          {/* Save */}
+          <div className="pt-5 flex justify-end">
+            <Button type="submit">Save changes</Button>
+          </div>
+        </form>
+      ) : (
+        <div className="divide-y divide-[#EBEBEB]">
+          {/* Export */}
+          <div className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#252323] mb-1.5">
-                Theme
-              </label>
-              <input
-                type="text"
-                value="Light (Finora Minimal)"
-                disabled
-                className="w-full h-10 px-3 text-sm bg-[#F5F5F5] text-[#666666] border border-[#EAEAEA] rounded-[10px]"
-              />
+              <p className="text-sm font-medium text-[#252323]">
+                Export workspace backup
+              </p>
+              <p className="text-xs text-[#888888] mt-0.5">
+                Download all {transactions.length} transactions and{' '}
+                {categories.length} categories as JSON
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={handleExportData}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#252323] bg-[#F5F5F5] hover:bg-[#EBEBEB] rounded-lg transition-colors self-start sm:self-center"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export JSON
+            </button>
           </div>
 
-          <div className="mt-5 flex items-center gap-3">
-            <Button type="submit">
-              {saved ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  Saved
-                </>
-              ) : (
-                'Save Preferences'
-              )}
-            </Button>
+          {/* Reset Demo Data */}
+          <div className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-[#252323]">
+                Reset demo data
+              </p>
+              <p className="text-xs text-[#888888] mt-0.5">
+                Restore default sample transactions and categories
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setResetOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#252323] bg-[#F5F5F5] hover:bg-[#EBEBEB] rounded-lg transition-colors self-start sm:self-center"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset data
+            </button>
           </div>
-        </Card>
-      </form>
 
-      {/* Default Categories Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card>
-          <h3 className="text-sm font-semibold text-[#252323] mb-3">
-            Income Categories ({incomeCategories.length})
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {incomeCategories.map((c) => (
-              <Badge key={c.id} variant="income">
-                {c.name}
-              </Badge>
-            ))}
+          {/* Delete All Transactions */}
+          <div className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-[#C93B3B]">
+                Delete all transactions
+              </p>
+              <p className="text-xs text-[#888888] mt-0.5">
+                Permanently remove all transactions in {moduleLabel}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDeleteTxOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#C93B3B] bg-[#FDF2F2] hover:bg-[#FCE4E4] rounded-lg transition-colors self-start sm:self-center"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              Delete all
+            </button>
           </div>
-        </Card>
 
-        <Card>
-          <h3 className="text-sm font-semibold text-[#252323] mb-3">
-            Expense Categories ({expenseCategories.length})
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {expenseCategories.map((c) => (
-              <Badge key={c.id} variant="neutral">
-                {c.name}
-              </Badge>
-            ))}
+          {/* Clear Module Data */}
+          <div className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-[#C93B3B]">
+                Clear {moduleLabel}
+              </p>
+              <p className="text-xs text-[#888888] mt-0.5">
+                Delete all transactions and categories for {moduleLabel}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setClearError(null);
+                setClearConfirmText('');
+                setClearModuleOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#C93B3B] bg-[#FDF2F2] hover:bg-[#FCE4E4] rounded-lg transition-colors self-start sm:self-center"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              Clear module
+            </button>
           </div>
-        </Card>
-      </div>
-
-      {/* Data Management */}
-      <Card>
-        <h3 className="text-base font-semibold text-[#252323] mb-1">
-          Data Management
-        </h3>
-        <p className="text-xs text-[#666666] mb-4">
-          Export a backup of your local data, delete all transactions, or reset
-          everything to defaults.
-        </p>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="outline" onClick={handleExportData}>
-            <Download className="w-4 h-4" />
-            Export Data (JSON)
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => setDeleteTxOpen(true)}
-            disabled={transactions.length === 0}
-          >
-            <Trash2 className="w-4 h-4 text-[#C93B3B]" />
-            Delete All Transactions
-          </Button>
-          <Button variant="danger" onClick={() => setResetOpen(true)}>
-            <RotateCcw className="w-4 h-4" />
-            Clear All Local Data
-          </Button>
-          <Button
-            variant="danger"
-            onClick={() => {
-              setClearConfirmText('');
-              setClearError(null);
-              setClearModuleOpen(true);
-            }}
-          >
-            <Trash2 className="w-4 h-4" />
-            Clear {moduleLabel} Data
-          </Button>
         </div>
+      )}
 
-        {clearSuccess && (
-          <div className="mt-4 p-3 rounded-[10px] bg-[#F5F5F5] border border-[#252323]/20 text-xs text-[#252323]">
-            {clearSuccess}
-          </div>
-        )}
-      </Card>
-
+      {/* Dialogs */}
       <ConfirmDialog
         isOpen={deleteTxOpen}
         onClose={() => setDeleteTxOpen(false)}
-        onConfirm={deleteAllTransactions}
+        onConfirm={() => {
+          deleteAllTransactions();
+          setDeleteTxOpen(false);
+        }}
         title="Delete All Transactions"
-        message="This will permanently delete all income and expense transactions while keeping your custom categories and profile settings."
-        confirmLabel="Delete Transactions"
+        message={`Are you sure you want to delete all transactions in ${moduleLabel}? This action cannot be undone.`}
       />
 
       <ConfirmDialog
         isOpen={resetOpen}
         onClose={() => setResetOpen(false)}
-        onConfirm={resetDemoData}
-        title="Clear All Local Data"
-        message="This will permanently delete all locally stored transactions and restore default categories and settings."
-        confirmLabel="Clear Everything"
+        onConfirm={() => {
+          resetDemoData();
+          setResetOpen(false);
+        }}
+        title="Reset Demo Data"
+        message="This will replace your current data with the default sample dataset. Continue?"
       />
 
       <Modal
         isOpen={clearModuleOpen}
-        onClose={() => {
-          if (!isClearingModule) {
-            setClearModuleOpen(false);
-            setClearConfirmText('');
-            setClearError(null);
-          }
-        }}
-        title={`Clear ${moduleLabel} Data?`}
+        onClose={() => setClearModuleOpen(false)}
+        title={`Clear ${moduleLabel}`}
+        subtitle="This action permanently deletes all transactions and categories in this module."
       >
         <div className="space-y-4">
-          <p className="text-sm text-[#555555] leading-relaxed">
-            All {moduleLabel} transactions and categories will be permanently
-            deleted. This action cannot be undone.
+          <p className="text-xs text-[#666666]">
+            Type <span className="font-semibold text-[#252323]">{requiredClearPhrase}</span> to confirm.
           </p>
-
-          <div>
-            <label className="block text-xs font-medium text-[#252323] mb-1.5">
-              Type <strong className="text-[#252323]">{requiredClearPhrase}</strong>{' '}
-              to confirm
-            </label>
-            <input
-              type="text"
-              value={clearConfirmText}
-              onChange={(e) => setClearConfirmText(e.target.value)}
-              placeholder={requiredClearPhrase}
-              disabled={isClearingModule}
-              className="w-full h-10 px-3 text-sm bg-white border border-[#EAEAEA] rounded-[10px] focus:outline-none focus:border-[#C93B3B]"
-            />
-          </div>
-
+          <input
+            type="text"
+            value={clearConfirmText}
+            onChange={(e) => setClearConfirmText(e.target.value)}
+            placeholder={requiredClearPhrase}
+            className="w-full h-10 px-3 text-sm bg-white border border-[#EBEBEB] rounded-lg focus:outline-none focus:border-[#252323]"
+          />
           {clearError && (
-            <div className="p-3 rounded-[10px] bg-red-50 border border-red-200 text-xs text-red-700">
-              {clearError}
-            </div>
+            <p className="text-xs text-[#C93B3B]">{clearError}</p>
           )}
-
-          <div className="flex items-center justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2 pt-2">
             <Button
+              type="button"
               variant="outline"
-              onClick={() => {
-                setClearModuleOpen(false);
-                setClearConfirmText('');
-                setClearError(null);
-              }}
-              disabled={isClearingModule}
+              onClick={() => setClearModuleOpen(false)}
             >
               Cancel
             </Button>
             <Button
-              variant="danger"
-              onClick={handleClearModuleData}
+              type="button"
               disabled={
                 clearConfirmText !== requiredClearPhrase || isClearingModule
               }
+              onClick={handleClearModuleData}
             >
-              {isClearingModule ? 'Clearing...' : 'Clear Data'}
+              {isClearingModule ? 'Clearing...' : 'Confirm Clear'}
             </Button>
           </div>
         </div>

@@ -6,9 +6,10 @@ import { LoginPage } from '../features/auth/LoginPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
 import { CategoriesPage } from '../features/categories/CategoriesPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
-import { ExpensesPage } from '../features/expenses/ExpensesPage';
-import { IncomePage } from '../features/income/IncomePage';
+// import { HomeUsersPage } from '../features/homeUsers/HomeUsersPage';
 import { ProfilePage } from '../features/profile/ProfilePage';
+import { RelativeDetailPage } from '../features/relatives/RelativeDetailPage';
+import { RelativesPage } from '../features/relatives/RelativesPage';
 import { ReportsPage } from '../features/reports/ReportsPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { TransactionsPage } from '../features/transactions/TransactionsPage';
@@ -53,9 +54,12 @@ export const AppRoutes: React.FC = () => {
         <Route path="/modules" element={<Navigate to="/" replace />} />
         <Route element={<AppLayout />}>
           <Route path="/" element={<DashboardPage />} />
-          <Route path="/income" element={<IncomePage />} />
-          <Route path="/expenses" element={<ExpensesPage />} />
+          <Route path="/income" element={<Navigate to="/transactions?type=income" replace />} />
+          <Route path="/expenses" element={<Navigate to="/transactions?type=expense" replace />} />
           <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/relatives" element={<RelativesPage />} />
+          <Route path="/relatives/:id" element={<RelativeDetailPage />} />
+          {/* <Route path="/home-users" element={<HomeUsersPage />} /> */}
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
           <Route path="/profile" element={<ProfilePage />} />

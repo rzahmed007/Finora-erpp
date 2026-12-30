@@ -15,9 +15,12 @@ export interface Transaction {
   moduleType: ModuleType;
   transactionType: TransactionType;
   categoryId: string;
+  title?: string;
   amount: number;
   description: string;
   transactionDate: string; // YYYY-MM-DD
+  createdBy?: string;
+  createdByName?: string;
   createdAt: string; // ISO string
 }
 

@@ -1,4 +1,3 @@
-import { format } from 'date-fns';
 import { Bell, Lock, Menu } from 'lucide-react';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -10,11 +9,6 @@ interface HeaderProps {
 
 const ROUTE_TITLES: Record<string, { title: string; breadcrumb: string }> = {
   '/': { title: 'Overview', breadcrumb: 'Home Finance / Overview' },
-  '/income': { title: 'Home Income', breadcrumb: 'Home Finance / Income' },
-  '/expenses': {
-    title: 'Home Expenses',
-    breadcrumb: 'Home Finance / Expenses',
-  },
   '/categories': {
     title: 'Categories',
     breadcrumb: 'Home Finance / Categories',
@@ -24,9 +18,13 @@ const ROUTE_TITLES: Record<string, { title: string; breadcrumb: string }> = {
     title: 'Transactions',
     breadcrumb: 'Home Finance / Transactions',
   },
+  '/relatives': {
+    title: 'Relatives',
+    breadcrumb: 'Home Finance / Relatives',
+  },
   '/profile': {
-    title: 'My Profile',
-    breadcrumb: 'Home Finance / My Profile',
+    title: 'Account',
+    breadcrumb: 'Home Finance / Account',
   },
   '/settings': { title: 'Settings', breadcrumb: 'Home Finance / Settings' },
 };
@@ -42,9 +40,6 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
     title: moduleLabel,
     breadcrumb: moduleLabel,
   };
-  const dynamicBreadcrumb = meta.breadcrumb.replace('Home Finance', moduleLabel);
-
-  const todayFormatted = format(new Date(), 'EEE, dd MMM yyyy');
   const initials = settings.profileName
     .split(' ')
     .map((n) => n[0])
@@ -53,32 +48,33 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
     .slice(0, 2);
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#EAEAEA] px-4 sm:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur-sm border-b border-[#EBEBEB] px-4 sm:px-6 flex items-center justify-between gap-4">
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onMenuClick}
-          className="p-2 -ml-2 text-[#252323] hover:bg-[#F5F5F5] rounded-[10px] lg:hidden"
+          className="p-2 -ml-2 text-[#252323] hover:bg-[#F5F5F5] rounded-lg lg:hidden"
           aria-label="Open navigation"
         >
           <Menu className="w-5 h-5" />
         </button>
-        <div className="min-w-0">
-          <h1 className="text-base sm:text-lg font-semibold text-[#252323] truncate">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-xs text-[#888888] hidden sm:inline truncate">
+            {moduleLabel}
+          </span>
+          <span className="text-xs text-[#CCCCCC] hidden sm:inline">/</span>
+          <h1 className="text-sm sm:text-base font-semibold text-[#252323] truncate">
             {meta.title}
           </h1>
-          <p className="text-xs text-[#666666] hidden sm:block truncate">
-            {dynamicBreadcrumb}
-          </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* Module Switcher */}
-        <div className="inline-flex items-center p-0.5 bg-[#F5F5F5] border border-[#EAEAEA] rounded-[10px]">
+        <div className="inline-flex items-center p-0.5 bg-[#F5F5F5] border border-[#EBEBEB] rounded-lg">
           <button
             type="button"
             onClick={() => setActiveModule('home')}
-            className={`px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-[8px] transition-colors ${
+            className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
               activeModule === 'home'
                 ? 'bg-[#252323] text-white'
                 : 'text-[#666666] hover:text-[#252323]'
@@ -95,9 +91,9 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
                 ? 'Switch to Personal Finance'
                 : 'Personal Finance is locked. Contact your administrator to request access.'
             }
-            className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-[8px] transition-colors ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
               !hasPersonalAccess
-                ? 'text-[#D6D6D6] cursor-not-allowed'
+                ? 'text-[#CCCCCC] cursor-not-allowed'
                 : activeModule === 'personal'
                 ? 'bg-[#252323] text-white'
                 : 'text-[#666666] hover:text-[#252323]'
@@ -107,13 +103,10 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
             Personal
           </button>
         </div>
-        <span className="hidden md:inline-block text-xs font-medium text-[#666666] bg-[#F5F5F5] px-3 py-1.5 rounded-[10px] border border-[#EAEAEA]">
-          {todayFormatted}
-        </span>
 
         <button
           type="button"
-          className="relative p-2 text-[#252323] hover:bg-[#F5F5F5] rounded-[10px] border border-transparent hover:border-[#EAEAEA] transition-colors"
+          className="relative p-2 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-lg transition-colors"
           aria-label="Notifications"
           title="No new notifications"
         >

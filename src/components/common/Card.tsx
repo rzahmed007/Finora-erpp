@@ -21,7 +21,7 @@ export const Card: React.FC<CardProps> = ({
   return (
     <div
       className={cn(
-        'bg-white border border-[#EAEAEA] rounded-[12px] shadow-[0_1px_2px_0_rgba(37,35,35,0.04)]',
+        'bg-white border border-[#EBEBEB] rounded-lg',
         paddings[padding],
         className
       )}

@@ -20,13 +20,17 @@ import { Card } from '../../components/common/Card';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { EmptyState } from '../../components/common/EmptyState';
 import { MonthPicker } from '../../components/common/MonthPicker';
-import { TransactionFormModal } from '../../components/forms/TransactionFormModal';
+import {
+  TransactionFormModal,
+  type TransactionModalMode,
+} from '../../components/forms/TransactionFormModal';
 import { useHomeFinance } from '../../hooks/useHomeFinance';
+import { useRelatives } from '../../hooks/useRelatives';
 import {
   computeDashboardSummary,
   computeMonthlyTrend,
 } from '../../services/local/analyticsService';
-import type { Transaction, TransactionType } from '../../types/finance';
+import type { Transaction } from '../../types/finance';
 import { formatCurrency, formatDate, formatMonthLabel } from '../../utils/format';
 
 export const DashboardPage: React.FC = () => {
@@ -38,15 +42,17 @@ export const DashboardPage: React.FC = () => {
     settings,
     deleteTransaction,
     getCategoryName,
+    isHomeUser,
   } = useHomeFinance();
   const isHome = activeModule === 'home';
   const moduleLabel = isHome ? 'Home Finance' : 'Personal Finance';
+  const { overviewSummary, getRelativeName } = useRelatives();
 
   const [selectedMonth, setSelectedMonth] = useState<string>(
     format(new Date(), 'yyyy-MM')
   );
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalType, setModalType] = useState<TransactionType>('income');
+  const [modalType, setModalType] = useState<TransactionModalMode>('income');
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
   const [deletingTx, setDeletingTx] = useState<Transaction | null>(null);
 
@@ -70,7 +76,7 @@ export const DashboardPage: React.FC = () => {
     [transactions]
   );
 
-  const openAddModal = (type: TransactionType) => {
+  const openAddModal = (type: TransactionModalMode) => {
     setEditingTx(null);
     setModalType(type);
     setModalOpen(true);
@@ -110,11 +116,7 @@ export const DashboardPage: React.FC = () => {
           <MonthPicker value={selectedMonth} onChange={setSelectedMonth} />
           <Button onClick={() => openAddModal('income')}>
             <Plus className="w-4 h-4" />
-            Add Income
-          </Button>
-          <Button variant="outline" onClick={() => openAddModal('expense')}>
-            <Plus className="w-4 h-4" />
-            Add Expense
+            Add Transaction
           </Button>
         </div>
       </div>
@@ -337,7 +339,7 @@ export const DashboardPage: React.FC = () => {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate('/income')}
+              onClick={() => navigate('/transactions?type=income')}
             >
               View All
             </Button>
@@ -392,7 +394,7 @@ export const DashboardPage: React.FC = () => {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate('/expenses')}
+              onClick={() => navigate('/transactions?type=expense')}
             >
               View All
             </Button>
@@ -486,15 +488,16 @@ export const DashboardPage: React.FC = () => {
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4">Type</th>
                     <th className="py-3 px-4">Date</th>
+                    <th className="py-3 px-4 text-left">Added by</th>
                     <th className="py-3 px-4 text-right">Amount</th>
-                    <th className="py-3 px-5 text-right">Actions</th>
+                    {!isHomeUser && <th className="py-3 px-5 text-right">Actions</th>}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EFEFEF] text-sm">
                   {recentTransactions.map((tx) => (
                     <tr key={tx.id} className="hover:bg-[#F5F5F5]/60">
                       <td className="py-3 px-5 font-medium text-[#252323] max-w-[220px] truncate">
-                        {tx.description || getCategoryName(tx.categoryId)}
+                        {tx.title || tx.description || getCategoryName(tx.categoryId)}
                       </td>
                       <td className="py-3 px-4 text-[#252323]">
                         {getCategoryName(tx.categoryId)}
@@ -515,6 +518,9 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-3 px-4 text-[#666666] whitespace-nowrap">
                         {formatDate(tx.transactionDate, settings.dateFormat)}
                       </td>
+                      <td className="py-3 px-4 text-[#252323] whitespace-nowrap">
+                        {tx.createdByName || settings.profileName || 'Owner'}
+                      </td>
                       <td
                         className={`py-3 px-4 text-right font-semibold whitespace-nowrap ${
                           tx.transactionType === 'income'
@@ -524,24 +530,26 @@ export const DashboardPage: React.FC = () => {
                       >
                         {formatCurrency(tx.amount)}
                       </td>
-                      <td className="py-3 px-5 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-1">
-                          <button
-                            onClick={() => openEditModal(tx)}
-                            className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
-                            aria-label="Edit transaction"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            onClick={() => setDeletingTx(tx)}
-                            className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
-                            aria-label="Delete transaction"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </td>
+                      {!isHomeUser && (
+                        <td className="py-3 px-5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              onClick={() => openEditModal(tx)}
+                              className="p-1.5 text-[#666666] hover:text-[#252323] hover:bg-[#F5F5F5] rounded-[8px]"
+                              aria-label="Edit transaction"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              onClick={() => setDeletingTx(tx)}
+                              className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px]"
+                              aria-label="Delete transaction"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -594,6 +602,94 @@ export const DashboardPage: React.FC = () => {
           </div>
         </Card>
       </div>
+
+      {/* Home Users Overview (Owner Only) - commented out
+      {isHome && !isHomeUser && (
+        ...
+      )}
+      */}
+
+      {/* Relatives Overview */}
+      <Card>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-[#EBEBEB]">
+          <div>
+            <h3 className="text-sm font-semibold text-[#252323]">
+              Relatives Overview
+            </h3>
+            <p className="text-xs text-[#666666]">
+              Summary of money given, received, and pending with relatives.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => navigate('/relatives')}
+            >
+              View all
+            </Button>
+            <Button size="sm" onClick={() => openAddModal('relatives')}>
+              <Plus className="w-3.5 h-3.5" />
+              Add
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#EBEBEB]">
+            <p className="text-xs text-[#666666]">Total Received</p>
+            <p className="text-base font-bold text-[#16A34A] mt-0.5">
+              {formatCurrency(overviewSummary.totalReceived)}
+            </p>
+          </div>
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#EBEBEB]">
+            <p className="text-xs text-[#666666]">Total Given</p>
+            <p className="text-base font-bold text-[#252323] mt-0.5">
+              {formatCurrency(overviewSummary.totalGiven)}
+            </p>
+          </div>
+          <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#EBEBEB]">
+            <p className="text-xs text-[#666666]">Total Outstanding</p>
+            <p className="text-base font-bold text-[#C93B3B] mt-0.5">
+              {formatCurrency(overviewSummary.totalOutstanding)}
+            </p>
+          </div>
+        </div>
+
+        {overviewSummary.recentTransactions.length > 0 && (
+          <div className="divide-y divide-[#EBEBEB]">
+            {overviewSummary.recentTransactions.map((tx) => {
+              const isInflow =
+                tx.transactionType === 'money_received' ||
+                tx.transactionType === 'repayment_received';
+              return (
+                <div
+                  key={tx.id}
+                  className="py-2.5 flex items-center justify-between gap-3 text-xs"
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium text-[#252323] truncate">
+                      {getRelativeName(tx.relativeId)}
+                    </p>
+                    <p className="text-[#888888]">
+                      {formatDate(tx.transactionDate)}
+                      {tx.description ? ` • ${tx.description}` : ''}
+                    </p>
+                  </div>
+                  <span
+                    className={`font-semibold whitespace-nowrap ${
+                      isInflow ? 'text-[#16A34A]' : 'text-[#252323]'
+                    }`}
+                  >
+                    {isInflow ? '+' : '-'}
+                    {formatCurrency(tx.amount)}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Card>
 
       {/* Modals */}
       <TransactionFormModal
