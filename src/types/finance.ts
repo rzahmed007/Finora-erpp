@@ -79,3 +79,70 @@ export type ReportRange =
   | 'last_6_months'
   | 'this_year'
   | 'custom';
+
+// ============================================================================
+// Relative Money Tracker (Home Finance Module)
+// ============================================================================
+
+export type RelativeRelationship =
+  | 'Mother'
+  | 'Father'
+  | 'Brother'
+  | 'Sister'
+  | 'Aunt'
+  | 'Uncle'
+  | 'Other';
+
+export type RelativeMoneyType = 'borrowed' | 'support';
+
+export interface HomeRelative {
+  id: string;
+  userId: string;
+  name: string;
+  relationship: RelativeRelationship | string;
+  mobileNumber?: string | null;
+  notes?: string | null;
+  isArchived: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HomeRelativeMoneyRecord {
+  id: string;
+  userId: string;
+  relativeId: string;
+  amount: number;
+  moneyType: RelativeMoneyType;
+  receivedDate: string; // YYYY-MM-DD
+  dueDate?: string | null; // YYYY-MM-DD
+  description?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HomeRelativeRepayment {
+  id: string;
+  userId: string;
+  moneyRecordId: string;
+  amount: number;
+  repaymentDate: string; // YYYY-MM-DD
+  notes?: string | null;
+  createdAt: string;
+}
+
+export interface RelativeMoneySummary {
+  totalReceived: number;
+  totalBorrowed: number;
+  totalSupport: number;
+  totalRepaid: number;
+  totalOutstanding: number;
+}
+
+export interface RelativeWiseSummary {
+  relative: HomeRelative;
+  borrowed: number;
+  repaid: number;
+  outstanding: number;
+  support: number;
+  recordCount: number;
+}
