@@ -120,6 +120,7 @@ export const TransactionsPage: React.FC = () => {
 
         <div className="flex items-center gap-2.5">
           <Button
+            size="sm"
             className="flex-1 sm:flex-none whitespace-nowrap"
             onClick={() => {
               setEditingTx(null);
@@ -131,6 +132,7 @@ export const TransactionsPage: React.FC = () => {
             Add Income
           </Button>
           <Button
+            size="sm"
             variant="outline"
             className="flex-1 sm:flex-none whitespace-nowrap"
             onClick={() => {
@@ -248,11 +250,13 @@ export const TransactionsPage: React.FC = () => {
               </select>
             )}
 
-            <MonthPicker
-              value={monthFilter}
-              onChange={setMonthFilter}
-              allowClear
-            />
+            <div className="w-full sm:w-auto [&>div]:w-full [&_button]:w-full [&_button]:justify-between">
+              <MonthPicker
+                value={monthFilter}
+                onChange={setMonthFilter}
+                allowClear
+              />
+            </div>
 
             <div className="inline-flex items-center gap-1.5 w-full sm:w-auto">
               <ArrowUpDown className="w-3.5 h-3.5 text-[#666666] shrink-0" />
