@@ -8,7 +8,6 @@ import {
   TrendingDown,
   TrendingUp,
   User,
-  Users,
   X,
 } from 'lucide-react';
 import React from 'react';
@@ -29,7 +28,6 @@ const NAV_ITEMS = [
   { label: 'Categories', to: '/categories', icon: FolderKanban },
   { label: 'Reports', to: '/reports', icon: BarChart3 },
   { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
-  { label: 'Relative Money', to: '/relatives', icon: Users, homeOnly: true },
   { label: 'My Profile', to: '/profile', icon: User },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];
@@ -82,7 +80,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
         {/* Navigation */}
         <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
-          {NAV_ITEMS.filter((item) => !item.homeOnly || isHome).map((item) => {
+          {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
