@@ -1,8 +1,9 @@
-import { ChevronRight, Plus, Search, Users } from 'lucide-react';
+import { ChevronRight, Plus, Search, Trash2, Users } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
+import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { EmptyState } from '../../components/common/EmptyState';
 import { AddRelativeModal } from '../../components/relatives/AddRelativeModal';
 import { RelativeTransactionModal } from '../../components/relatives/RelativeTransactionModal';
@@ -11,11 +12,19 @@ import { formatCurrency } from '../../utils/format';
 
 export const RelativesPage: React.FC = () => {
   const navigate = useNavigate();
-  const { relativeSummaries, overviewSummary, isLoading } = useRelatives();
+  const { relativeSummaries, overviewSummary, isLoading, deleteRelative } =
+    useRelatives();
 
   const [search, setSearch] = useState('');
   const [addRelativeOpen, setAddRelativeOpen] = useState(false);
   const [addTxOpen, setAddTxOpen] = useState(false);
+  const [deletingRelativeId, setDeletingRelativeId] = useState<string | null>(
+    null
+  );
+  const [toast, setToast] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -175,6 +184,17 @@ export const RelativesPage: React.FC = () => {
                       {formatCurrency(item.overallBalance)}
                     </span>
                   </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDeletingRelativeId(item.relative.id);
+                    }}
+                    className="p-1.5 text-[#666666] hover:text-[#C93B3B] hover:bg-[#FDF2F2] rounded-[8px] shrink-0"
+                    aria-label={`Delete ${item.relative.name}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                   <ChevronRight className="w-4 h-4 text-[#888888] hidden sm:block shrink-0" />
                 </div>
               </button>
@@ -191,6 +211,47 @@ export const RelativesPage: React.FC = () => {
         isOpen={addTxOpen}
         onClose={() => setAddTxOpen(false)}
       />
+
+      <ConfirmDialog
+        isOpen={Boolean(deletingRelativeId)}
+        onClose={() => setDeletingRelativeId(null)}
+        onConfirm={async () => {
+          if (!deletingRelativeId) return;
+          try {
+            await deleteRelative(deletingRelativeId);
+            setToast({
+              type: 'success',
+              message: 'Relative deleted successfully.',
+            });
+          } catch (err) {
+            setToast({
+              type: 'error',
+              message:
+                err instanceof Error
+                  ? err.message
+                  : 'Failed to delete relative.',
+            });
+          } finally {
+            setDeletingRelativeId(null);
+            setTimeout(() => setToast(null), 3500);
+          }
+        }}
+        title="Delete Relative?"
+        message="Are you sure you want to delete this relative? This action cannot be undone."
+        confirmLabel="Delete"
+      />
+
+      {toast && (
+        <div
+          className={`fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-[10px] text-sm font-medium shadow-lg border ${
+            toast.type === 'success'
+              ? 'bg-[#252323] text-white border-[#252323]'
+              : 'bg-[#FDF2F2] text-[#C93B3B] border-[#C93B3B]/30'
+          }`}
+        >
+          {toast.message}
+        </div>
+      )}
     </div>
   );
 };

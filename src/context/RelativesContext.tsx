@@ -51,6 +51,7 @@ export const RelativesProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { isAuthenticated } = useAuth();
+  const { refreshData } = useHomeFinance();
   const { categories, addCategory, addTransaction, deleteTransaction } =
     useHomeFinance();
 
@@ -96,13 +97,17 @@ export const RelativesProvider: React.FC<{ children: React.ReactNode }> = ({
     []
   );
 
-  const deleteRelative = useCallback(async (id: string) => {
-    await relativesService.deleteRelative(id);
-    setRelatives((prev) => prev.filter((r) => r.id !== id));
-    setRelativeTransactions((prev) =>
-      prev.filter((tx) => tx.relativeId !== id)
-    );
-  }, []);
+  const deleteRelative = useCallback(
+    async (id: string) => {
+      await relativesService.deleteRelative(id);
+      setRelatives((prev) => prev.filter((r) => r.id !== id));
+      setRelativeTransactions((prev) =>
+        prev.filter((tx) => tx.relativeId !== id)
+      );
+      await refreshData();
+    },
+    [refreshData]
+  );
 
   const addRelativeTransaction = useCallback(
     async (input: {

@@ -25,9 +25,12 @@ export const RelativeDetailPage: React.FC = () => {
     getRelativeSummary,
     relativeTransactions,
     deleteRelativeTransaction,
+    deleteRelative,
   } = useRelatives();
 
   const [addTxOpen, setAddTxOpen] = useState(false);
+  const [confirmDeleteRelative, setConfirmDeleteRelative] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [deletingTxId, setDeletingTxId] = useState<string | null>(null);
 
   const summary = id ? getRelativeSummary(id) : undefined;
@@ -78,11 +81,27 @@ export const RelativeDetailPage: React.FC = () => {
           )}
         </div>
 
-        <Button onClick={() => setAddTxOpen(true)}>
-          <Plus className="w-4 h-4" />
-          Add Transaction
-        </Button>
+        <div className="flex items-center gap-2.5">
+          <Button
+            variant="outline"
+            onClick={() => setConfirmDeleteRelative(true)}
+            className="text-[#C93B3B] border-[#C93B3B]/30 hover:bg-[#FDF2F2]"
+          >
+            <Trash2 className="w-4 h-4" />
+            Delete
+          </Button>
+          <Button onClick={() => setAddTxOpen(true)}>
+            <Plus className="w-4 h-4" />
+            Add Transaction
+          </Button>
+        </div>
       </div>
+
+      {deleteError && (
+        <div className="rounded-[10px] border border-[#C93B3B]/30 bg-[#FDF2F2] px-3 py-2 text-xs text-[#C93B3B]">
+          {deleteError}
+        </div>
+      )}
 
       {/* 4 Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -216,6 +235,26 @@ export const RelativeDetailPage: React.FC = () => {
         }}
         title="Delete Transaction"
         message="Are you sure you want to delete this relative transaction? This will recalculate the pending balance."
+      />
+
+      <ConfirmDialog
+        isOpen={confirmDeleteRelative}
+        onClose={() => setConfirmDeleteRelative(false)}
+        onConfirm={async () => {
+          try {
+            setDeleteError(null);
+            await deleteRelative(summary.relative.id);
+            navigate('/relatives');
+          } catch (err) {
+            setDeleteError(
+              err instanceof Error ? err.message : 'Failed to delete relative.'
+            );
+            setConfirmDeleteRelative(false);
+          }
+        }}
+        title="Delete Relative?"
+        message="Are you sure you want to delete this relative? This action cannot be undone."
+        confirmLabel="Delete"
       />
     </div>
   );

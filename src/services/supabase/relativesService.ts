@@ -84,12 +84,10 @@ export const relativesService = {
   },
 
   async deleteRelative(id: string): Promise<void> {
-    const userId = await requireUserId();
-    const { error } = await supabase
-      .from('relatives')
-      .delete()
-      .eq('id', id)
-      .eq('user_id', userId);
+    await requireUserId();
+    const { error } = await supabase.rpc('delete_relative_cascade', {
+      target_relative_id: id,
+    });
 
     if (error) throw new Error(error.message);
   },
